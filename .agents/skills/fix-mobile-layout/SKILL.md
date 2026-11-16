@@ -76,6 +76,6 @@ before you say it's fixed.
 
 ## When to stop
 
-Stop when the measurement is clean at 320 and 390, the page reads in a sensible order, and
+Stop when the measurement is clean at 320, 390 and 1440, the page reads in a sensible order, and
 nothing important is hidden. If a number is still failing and you can't fix it, say which one
 and why rather than calling it done.

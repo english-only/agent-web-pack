@@ -72,6 +72,14 @@ else
   link "$PACK/.agents/skills" "$TARGET/.agents/skills" ".agents/skills"
 fi
 
+# The skills and the map reference these by relative path, so they have to resolve from the
+# project root too. Linked rather than copied for the same reason as everything else.
+for dir in standards tokens rulesets scripts schemas; do
+  if [ -d "$PACK/$dir" ]; then
+    link "$PACK/$dir" "$TARGET/$dir" "$dir/"
+  fi
+done
+
 # Cursor reads project rules; a pointer saves maintaining a second copy.
 mkdir -p "$TARGET/.cursor/rules"
 if [ -e "$TARGET/.cursor/rules/agent-web-pack.mdc" ]; then

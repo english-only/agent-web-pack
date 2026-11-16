@@ -8,8 +8,11 @@
     "check:tokens": "node scripts/check-tokens.mjs",
     "check:skills": "node scripts/check-skills.mjs",
     "check:index": "node scripts/check-index.mjs",
+    "check:html": "html-validate samples/**/index.html",
+    "check:samples": "node scripts/measure.mjs samples/landing/index.html --seo && node scripts/measure.mjs samples/form/index.html --seo",
     "selftest": "node scripts/self-test.mjs",
-    "verify": "npm run check:tokens && npm run check:skills && npm run check:index && npm run selftest"
+    "verify": "npm run check:tokens && npm run check:skills && npm run check:index && npm run check:html",
+    "verify:full": "npm run verify && npm run check:samples && npm run selftest"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

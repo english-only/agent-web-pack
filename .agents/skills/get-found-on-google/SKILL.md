@@ -58,10 +58,10 @@ large, or a font weight nobody uses.
 You can verify most of this without a third-party tool:
 
 ```
-node scripts/measure.mjs <url|file>      # one h1, heading order, placeholder content
-curl -s <url> | grep -i "<title>"        # the title is the one you meant
-curl -s <url>/robots.txt                 # exists, points at the sitemap
-curl -s <url>/sitemap.xml                # canonical URLs only
+node scripts/measure.mjs <url|file> --seo   # title, description, canonical, OG, Twitter card
+node scripts/measure.mjs <url|file>         # one h1, heading order, placeholder content
+curl -s <url>/robots.txt                    # exists, points at the sitemap
+curl -s <url>/sitemap.xml                   # canonical URLs only
 ```
 
 Then open the page, view source, and read the head. If you can't explain each tag, it's

@@ -16,7 +16,12 @@ what happens next. "The button calls a function" is not finished.
 ## Labels and fields
 
 **Standard.** Every input has a programmatically associated label: a `<label for>`, a wrapping
-`<label>`, or `aria-labelledby` (WCAG 2.2, 1.3.1 and 3.3.2).
+`<label>`, or `aria-labelledby`. The association is required by 1.3.1 and the accessible name
+by 4.1.2; 3.3.2 covers the visible label and instructions, not the markup that ties them
+together.
+
+**Standard.** Errors are identified in text, explained to the person, and tied to the field
+(3.3.1 and 3.3.3).
 
 **Policy.** A placeholder is not a label. It disappears on focus, it isn't read reliably by
 screen readers, and it can't be styled as instructions. Use it for an example of the format,
@@ -60,6 +65,12 @@ human can type. Log rejections without logging the submitted content.
 for a CAPTCHA only when abuse is real, because it costs every honest user.
 
 ## The notification
+
+**Policy.** Deliver mail through a maintained library or a transactional email provider. Don't
+hand-roll an SMTP client: it is a state machine with TLS, authentication, encoding and retry
+rules, and every line of it is a security surface nobody asked for. If no provider is
+available, write the notification to a log and say clearly that email is not wired — that is
+honest and testable, and a 250-line SMTP implementation is neither.
 
 **Policy.** The email the site owner receives must be usable on a phone, at a glance. That
 means: who it's from, a reply-to address that actually replies, the message body as plain

@@ -17,11 +17,14 @@ for having something worth finding.
 ## Titles and descriptions
 
 **Policy.** One `<title>` per page, unique across the site, describing that specific page.
-Around 50 to 60 characters before search results truncate it.
+Around 50 to 60 characters keeps it readable on a phone, but there is no fixed limit: search
+engines truncate to the width of the result, so the characters that survive depend on the
+device. Front-load the meaning rather than counting characters.
 
-**Policy.** One `<meta name="description">` per page, around 120 to 155 characters. It isn't a
-ranking factor, but it is the pitch in the result, and a missing one means the search engine
-writes it for you from whatever text it finds.
+**Policy.** One `<meta name="description">` per page, around 120 to 155 characters, again as a
+readability guide rather than a limit. It is the pitch under the result when it's used at all.
+Google doesn't document it as a ranking signal, and it replaces a missing or useless one with
+text lifted from the page.
 
 **Heuristic.** Lead with what the page offers, not the brand. "Invoice software for
 freelancers" beats "Home | InvoiceFlow".
@@ -44,8 +47,9 @@ which tells a crawler and a screen-reader user nothing.
 at several addresses — with and without `www`, with tracking parameters, with a trailing
 slash — one canonical wins.
 
-**Standard.** Do not index staging, preview or search-result pages. A staging site that gets
-crawled competes with the real one for its own content.
+**Policy.** Keep staging, preview and internal search-result pages out of the index. This is
+guidance rather than a policed requirement: a crawled staging site mostly competes with the
+real one for selection, and the fix is a `noindex` on the staging host.
 
 ## Structured data
 
@@ -62,7 +66,8 @@ answered on the page.
 ## Sharing
 
 **Policy.** Every page has Open Graph title, description and image, and a Twitter card type.
-The image is at least 1200 by 630 and isn't a logo on white, because it will be shown small.
+Our default image size is 1200 by 630 — that is our choice, not a platform minimum, and it
+isn't a logo on white, because it will be shown small.
 
 **Heuristic.** The share image should make sense at 300 pixels wide, since that's roughly the
 size it appears in most feeds.
@@ -77,8 +82,9 @@ disallow. A disallowed page can still be indexed from links; a `noindex` page ca
 
 ## Performance as SEO
 
-**Policy.** Core Web Vitals are part of ranking. Largest Contentful Paint under 2.5 seconds,
-Interaction to Next Paint under 200 milliseconds, Cumulative Layout Shift under 0.1.
+**Policy.** Core Web Vitals are part of ranking. Largest Contentful Paint 2.5 seconds or less,
+Interaction to Next Paint 200 milliseconds or less, Cumulative Layout Shift 0.1 or less —
+measured at the 75th percentile of real visits, not on one fast laptop.
 
 **Policy.** Images are sized, compressed and lazy-loaded below the fold; fonts are limited to
 the weights actually used. Most of a slow page is usually one of those two.

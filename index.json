@@ -123,8 +123,7 @@
       "evidence": "node scripts/measure.mjs <url|file> (sizes, steps, line length)"
     },
     {
-      "id": "ui-copy",
-      "phrases": [
+      "id": "ui-copy",      "phrases": [
         "write the copy",
         "the copy sounds wrong",
         "better wording",
@@ -140,6 +139,24 @@
         { "type": "standard", "path": "standards/content.md" }
       ],
       "evidence": "Read the page as a stranger: does it state what this is, for whom, and what to do next?"
+    },
+    {
+      "id": "accessibility",
+      "phrases": [
+        "accessibility",
+        "wcag",
+        "screen reader",
+        "keyboard users can't use it",
+        "alt text is missing",
+        "an auditor raised it",
+        "is this accessible",
+        "a11y"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/check-accessibility/SKILL.md" },
+        { "type": "standard", "path": "standards/accessibility.md" }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass in the skill."
     }
   ],
   "notCovered": [

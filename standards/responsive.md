@@ -17,8 +17,13 @@ narrow width is the desktop design with smaller text and stacked columns, it isn
 
 **Standard.** Content reflows to a 320 CSS pixel wide viewport without two-dimensional
 scrolling (WCAG 2.2, 1.4.10). The exceptions are content that genuinely needs two dimensions
-— a data table, a map, a video — and even then it scrolls inside its own container, not the
-page.
+— images required for understanding such as maps and diagrams, video, games, presentations,
+and data tables — and the standard permits a page-level scrollbar when an excepted element is
+what causes it.
+
+**Policy.** Even when the standard permits it, put the scrollbar on the excepted element's own
+container rather than the page. A user who has to pan the whole page to reach a table has lost
+the rest of the page.
 
 **Policy.** The page body never scrolls sideways. If something is wider than the viewport,
 it's a bug, and the culprit is almost always a fixed width, a long unbroken string, an
@@ -29,20 +34,26 @@ zooming the browser, not by shrinking the window.
 
 ## Targets
 
-**Standard.** Pointer targets are at least 24 by 24 CSS pixels, with exceptions for inline
-links in a sentence and for cases where spacing already provides the equivalent (WCAG 2.2,
-2.5.8).
+**Standard.** Pointer targets are at least 24 by 24 CSS pixels (WCAG 2.2, 2.5.8). The
+exceptions are narrower than they sound, and there are five of them: the **spacing** exception
+when a 24px circle centred on each target would not overlap another target, the **equivalent**
+exception when the same function is available through a control that passes, the **inline**
+exception for targets inside a sentence or otherwise constrained by line height, **user agent
+control** for targets rendered by the browser unmodified, and the **essential** exception where
+the size is required by the content.
 
-**Policy.** Our default is 44 by 44 for anything a thumb has to hit. That is stricter than
-the standard and should always be described as our rule, not as WCAG.
+**Policy.** Our default is 44 by 44. That matches WCAG 2.5.5, which is the AAA level of the
+same requirement, so describe it as our rule and as stricter than AA — never as something WCAG
+doesn't say.
 
 **Policy.** Space between targets counts. Two 24px buttons touching each other are harder to
 hit than one 44px button, and both are worse than two 44px buttons with a gap.
 
 ## Type on small screens
 
-**Policy.** Body text is at least 16px on mobile. Below that, iOS Safari zooms the page when a
-field is focused and the layout jumps.
+**Policy.** Body text is at least 16px on mobile. Smaller type makes iOS Safari zoom the page
+when a field is focused, and the layout jumps. This is our rule rather than a cited platform
+requirement — Apple doesn't document the threshold — so present it as ours.
 
 **Heuristic.** Fluid type belongs in `clamp()`, with a minimum that survives 320px. Scaling
 that only kicks in above 768px means the phone gets the small end of nothing.

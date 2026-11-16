@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "note": "The numbers measure.mjs enforces. The standards explain why; this file holds the values so the prose and the checker cannot drift apart. Change a number here, then update the sentence that cites it.",
+  "contrast": {
+    "body": 4.5,
+    "large": 3,
+    "largePx": 24,
+    "largeBoldPx": 18.66
+  },
+  "lineLength": {
+    "min": 45,
+    "max": 75,
+    "minViewportForMinimum": 768,
+    "unit": "characters per rendered line"
+  },
+  "type": {
+    "maxDistinctSizes": 5,
+    "minStep": 1.15,
+    "maxStep": 3,
+    "recommended": "3 to 5 with steps you can see"
+  },
+  "bodyText": {
+    "minPxOnMobile": 16,
+    "appliesTo": "paragraphs, not UI labels or table cells"
+  },
+  "accent": {
+    "maxSaturatedColours": 3,
+    "note": "One accent belongs to the primary action; a dark UI colour can add one more."
+  },
+  "targets": {
+    "minPx": 44,
+    "appliesAtViewport": 480,
+    "note": "WCAG 2.2 AA minimum is 24px with five exceptions; 44 matches WCAG AAA 2.5.5 and is the pack's stricter rule."
+  },
+  "headings": {
+    "exactlyOneH1": true,
+    "maxSkippedLevels": 0
+  },
+  "overflow": {
+    "maxPx": 2,
+    "note": "A pixel or two is rounding; anything more is a layout bug."
+  },
+  "motion": {
+    "maxSecondsUnderReducedMotion": 0.2,
+    "note": "Above 200ms is movement, not a state change."
+  },
+  "seo": {
+    "titleMin": 20,
+    "titleMax": 65,
+    "descriptionMin": 70,
+    "descriptionMax": 165,
+    "note": "Guides, not limits: search engines truncate to the width of the result."
+  }
+}

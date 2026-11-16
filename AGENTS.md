@@ -68,12 +68,13 @@ error states isn't finished, even if the happy path looks right.
 | add a feature · fix the bug · refactor this · implement this | `karpathy-guidelines` |
 | pick a font · the type looks off · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `wensity-ui-copy`, then `standards/content.md` |
+| keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `check-accessibility`, then `standards/accessibility.md` |
 
 ### Not covered
 
 Say so plainly, then fall back to the project's conventions. These stay out on purpose:
 authentication and accounts, payments and checkout, database and CMS wiring, deployment and
-domains, accessibility auditing beyond contrast and labels, whole-site performance budgets.
+domains, whole-site performance budgets.
 
 ---
 
@@ -82,9 +83,11 @@ domains, accessibility auditing beyond contrast and labels, whole-site performan
 Before a non-trivial change — a feature, a bug fix, a refactor — load `karpathy-guidelines`.
 It covers assumptions, scope, surgical edits and how to define done.
 
-Before claiming a visual or responsive change is done, run `scripts/measure.mjs`. It reports
-type sizes, line length, spacing tiers, contrast failures, accent count, heading order,
-overflow and tap targets. If you couldn't run it, say so.
+Before claiming a visual, responsive or accessibility change is done, run `scripts/measure.mjs`.
+It reports type sizes and the steps between them, characters per line, spacing tiers, contrast
+failures, accent count, heading order, overflow, tap targets, unlabelled fields, missing alt
+text, images without dimensions, and whether motion still runs under reduced motion. Add
+`--seo` for titles, descriptions, canonical and share cards. If you couldn't run it, say so.
 
 Never invent a colour, spacing value, radius, shadow or font size when the project has
 tokens. Use what's there; if there are none, propose the scale in `tokens/core.tokens.json`
@@ -99,7 +102,7 @@ Never present an unverified claim as checked. If you didn't run it, it isn't tes
 
 ## What's in the pack
 
-Four routes, one discipline skill, and the standards behind them.
+Eight routes and the standards behind them.
 
 `visual-polish` — what people mean by "make it pop", and how to diagnose which of four things
 they meant. `standards/content.md` — the claim, the placeholder tells, what counts as proof.
@@ -114,6 +117,9 @@ notification. `standards/forms.md` — labels, validation, server side, accessib
 `get-found-on-google` — titles, descriptions, structure, canonicals, share cards, structured
 data, crawling, speed. `standards/seo.md` — the same, with the reasoning.
 
+`check-accessibility` — measurement first, then the keyboard, zoom and screen-reader pass a
+script can't do. `standards/accessibility.md` — names, structure, focus, motion, errors.
+
 `karpathy-guidelines` — think before coding, simplicity, surgical changes, goal-driven work.
 
 `wensity-typography` — borrowed. Font choice, type scale, line height, measure, numeric
@@ -123,4 +129,5 @@ styling. Load it whenever text itself is the problem.
 empty states. It owns voice; `standards/content.md` owns the claim.
 
 `tokens/core.tokens.json` — the default scale to propose when a project has none.
-`scripts/measure.mjs` — the arithmetic behind the visual and responsive claims.
+`rulesets/thresholds.json` — the numbers `scripts/measure.mjs` enforces.
+`scripts/measure.mjs` — the arithmetic behind the visual, responsive and accessibility claims.

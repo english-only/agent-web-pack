@@ -40,8 +40,7 @@ what to do when there's nothing to say yet. Read it before writing any copy.
 
 Look at the rendered page — run it. Do not reason about the design from source code alone.
 
-Then get the numbers, because four of the five things you're about to judge have numbers
-behind them:
+Then get the numbers, because most of what you're about to judge has a number behind it:
 
 ```
 node scripts/measure.mjs <url|file>

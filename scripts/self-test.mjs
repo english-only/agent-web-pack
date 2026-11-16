@@ -13,13 +13,14 @@ const FIXTURE = 'fixtures/generic-landing/.work/blue-star/index.html';
 // Written by hand from the before-state, not from the tool's output.
 const expected = [
   '1440px contrast',
+  '1440px spacing tiers',
   '1440px headings',
   '1440px heading order',
   '1440px placeholder content',
   '1440px form labels',
+  '1440px reduced motion',
   '390px tap targets',
   '390px placeholder content',
-  '390px form labels',
 ];
 
 let raw;

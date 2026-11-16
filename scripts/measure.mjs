@@ -2,17 +2,23 @@
 // Measure a rendered page. Arithmetic, not opinion.
 //
 // The standards say "three or four type sizes", "two gap tiers", "measure 45–75
-// characters", "one accent". This turns each of those into a number the agent has to face
-// before it claims the work is done.
+// characters", "one accent", "44px targets", "one h1". This turns each of those into a
+// number the agent has to face before it claims the work is done.
 //
-//   node scripts/measure.mjs <url|file.html> [--width 1440] [--json]
+//   node scripts/measure.mjs <url|file> [--width 1440] [--seo] [--json]
 //
-// Exits non-zero when a measurable threshold is broken, so it can sit in the gate.
+// Thresholds live in rulesets/thresholds.json, so the prose and the checker cannot drift
+// apart. Exits non-zero when a measurable threshold is broken.
 
 import puppeteer from 'puppeteer';
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, extname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Thresholds sit next to the script, not next to whatever directory you happen to run from.
+const HERE = dirname(fileURLToPath(import.meta.url));
+const T = JSON.parse(readFileSync(join(HERE, '..', 'rulesets', 'thresholds.json'), 'utf8'));
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -32,11 +38,12 @@ const MIME = {
 const args = process.argv.slice(2);
 const target = args.find((a) => !a.startsWith('--'));
 const jsonOut = args.includes('--json');
+const seoMode = args.includes('--seo');
 const widthArg = args.indexOf('--width');
-const widths = widthArg > -1 ? [Number(args[widthArg + 1])] : [1440, 390];
+const widths = widthArg > -1 ? [Number(args[widthArg + 1])] : [1440, 390, 320];
 
 if (!target) {
-  console.error('usage: node scripts/measure.mjs <url|file.html> [--width 1440] [--json]');
+  console.error('usage: node scripts/measure.mjs <url|file> [--width 1440] [--seo] [--json]');
   process.exit(2);
 }
 
@@ -84,7 +91,7 @@ for (const width of widths) {
   });
   await new Promise((r) => setTimeout(r, 300));
 
-  const metrics = await page.evaluate(() => {
+  const metrics = await page.evaluate((T) => {
     const out = {};
 
     // ---------- helpers ----------
@@ -108,16 +115,22 @@ for (const width of widths) {
       b: fg.b * fg.a + bg.b * (1 - fg.a),
       a: 1,
     });
+    // Walk ancestors for the first opaque background. Returns { color, unknown } where
+    // unknown means a background image or gradient sits behind the text and a flat sample
+    // would be a guess rather than a measurement.
     const effectiveBg = (el) => {
       let cur = el;
       let acc = null;
+      let unknown = false;
       while (cur && cur !== document.documentElement.parentElement) {
-        const c = parseColor(getComputedStyle(cur).backgroundColor);
+        const cs = getComputedStyle(cur);
+        if (cs.backgroundImage && cs.backgroundImage !== 'none') unknown = true;
+        const c = parseColor(cs.backgroundColor);
         if (c && c.a > 0) acc = acc ? blend(acc, c) : c;
-        if (acc && acc.a >= 1) return acc;
+        if (acc && acc.a >= 1) return { color: acc, unknown };
         cur = cur.parentElement;
       }
-      return acc || { r: 255, g: 255, b: 255, a: 1 };
+      return { color: acc || { r: 255, g: 255, b: 255, a: 1 }, unknown };
     };
     const visible = (el) => {
       const r = el.getBoundingClientRect();
@@ -129,11 +142,18 @@ for (const width of widths) {
       const min = Math.min(c.r, c.g, c.b);
       return max === 0 ? 0 : (max - min) / max;
     };
+    const weightOf = (cs) => {
+      const w = cs.fontWeight;
+      if (/^\d+$/.test(w)) return Number(w);
+      return { normal: 400, bold: 700, bolder: 700, lighter: 300 }[w] ?? 400;
+    };
+    const keyOf = (c) => `rgb(${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)})`;
 
-    // ---------- type ----------
     const texts = [...document.querySelectorAll('body *')].filter(
       (el) => visible(el) && [...el.childNodes].some((n) => n.nodeType === 3 && n.nodeValue.trim().length > 1),
     );
+
+    // ---------- type ----------
     const sizes = new Map();
     for (const el of texts) {
       const px = Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10;
@@ -141,17 +161,32 @@ for (const width of widths) {
       sizes.set(px, (sizes.get(px) || 0) + 1);
     }
     const sortedSizes = [...sizes.entries()].sort((a, b) => a[0] - b[0]);
+    const totalUses = [...sizes.values()].reduce((a, b) => a + b, 0);
+    const bodyPx = sortedSizes.length
+      ? [...sizes.entries()].sort((a, b) => b[1] - a[1])[0][0]
+      : null;
+    // Body copy specifically: the most common size among paragraphs. UI labels and table
+    // cells are allowed to be smaller, and a dense app screen is not a broken page.
+    const paraSizes = [...document.querySelectorAll('p')]
+      .filter(visible)
+      .map((el) => Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10);
+    const paraPx = paraSizes.length
+      ? [...paraSizes.reduce((m, px) => m.set(px, (m.get(px) || 0) + 1), new Map()).entries()].sort((a, b) => b[1] - a[1])[0][0]
+      : null;
+
     out.type = {
       distinctSizes: sortedSizes.map(([px, n]) => ({ px, uses: n })),
       count: sortedSizes.length,
       steps: sortedSizes.slice(1).map(([px], i) => Math.round((px / sortedSizes[i][0]) * 100) / 100),
+      bodyPx,
+      paragraphPx: paraPx,
+      bodyShare: bodyPx && totalUses ? Math.round((sizes.get(bodyPx) / totalUses) * 100) / 100 : null,
     };
 
-    // ---------- measure (line length) ----------
-    // Count characters per rendered line, not element width divided by an average glyph.
-    // A block is often wider than the text inside it, which overstated every paragraph.
+    // ---------- measure (characters per rendered line) ----------
     let longest = null;
-    for (const el of document.querySelectorAll('p, li')) {
+    let outOfRange = 0;
+    for (const el of document.querySelectorAll('p, li, figcaption, dd')) {
       if (!visible(el)) continue;
       const text = (el.innerText || '').trim();
       if (text.length < 40) continue;
@@ -159,11 +194,11 @@ for (const width of widths) {
       range.selectNodeContents(el);
       const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
       const tops = [...new Set(rects.map((r) => Math.round(r.top)))];
-      const lines = Math.max(1, tops.length);
-      const chars = Math.round(text.length / lines);
-      if (!longest || chars > longest.chars) longest = { chars, lines, sample: text.slice(0, 40) };
+      const chars = Math.round(text.length / Math.max(1, tops.length));
+      if (chars > 75) outOfRange++;
+      if (!longest || chars > longest.chars) longest = { chars, lines: tops.length, sample: text.slice(0, 40) };
     }
-    out.measure = longest;
+    out.measure = longest ? { ...longest, outOfRange } : null;
 
     // ---------- spacing tiers ----------
     const sections = [...document.querySelectorAll('main > *, body > section, body > header, body > footer, section')]
@@ -177,21 +212,27 @@ for (const width of widths) {
     out.spacing = {
       distinctSectionPaddings: gaps,
       count: gaps.length,
-      twoTiers: gaps.length >= 2 && gaps.length <= 5,
+      ratio: gaps.length >= 2 ? Math.round((gaps[gaps.length - 1] / gaps[0]) * 10) / 10 : null,
     };
 
     // ---------- contrast ----------
     const failures = [];
+    let skipped = 0;
     for (const el of texts) {
       const cs = getComputedStyle(el);
       const fg = parseColor(cs.color);
       if (!fg) continue;
-      const bg = effectiveBg(el);
+      const bgRes = effectiveBg(el);
+      if (bgRes.unknown) {
+        skipped++;
+        continue;
+      }
+      const bg = bgRes.color;
       const fgOnBg = fg.a < 1 ? blend(fg, bg) : fg;
       const px = parseFloat(cs.fontSize);
-      const bold = Number(cs.fontWeight) >= 700;
-      const large = px >= 24 || (px >= 18.66 && bold);
-      const need = large ? 3 : 4.5;
+      const bold = weightOf(cs) >= 700;
+      const large = px >= T.contrast.largePx || (px >= T.contrast.largeBoldPx && bold);
+      const need = large ? T.contrast.large : T.contrast.body;
       const r = ratio(fgOnBg, bg);
       if (r < need) {
         failures.push({
@@ -202,15 +243,22 @@ for (const width of widths) {
         });
       }
     }
-    out.contrast = { failures: failures.slice(0, 12), failureCount: failures.length };
+    out.contrast = { failures: failures.slice(0, 12), failureCount: failures.length, skipped };
 
-    // ---------- accent discipline ----------
+    // ---------- accent discipline (painted properties, not just text colour) ----------
     const accents = new Map();
-    for (const el of texts) {
-      const c = parseColor(getComputedStyle(el).color);
-      if (!c || saturation(c) < 0.45) continue;
-      const key = `rgb(${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)})`;
-      accents.set(key, (accents.get(key) || 0) + 1);
+    for (const el of document.querySelectorAll('body *')) {
+      if (!visible(el)) continue;
+      const cs = getComputedStyle(el);
+      for (const prop of ['color', 'backgroundColor', 'borderTopColor', 'fill', 'stroke']) {
+        const raw = cs[prop];
+        if (!raw || raw === 'none') continue;
+        const c = parseColor(raw);
+        if (!c || c.a === 0) continue;
+        if (saturation(c) < 0.45) continue;
+        const k = keyOf(c);
+        accents.set(k, (accents.get(k) || 0) + 1);
+      }
     }
     out.accent = { distinct: [...accents.keys()], count: accents.size };
 
@@ -226,13 +274,25 @@ for (const width of widths) {
 
     // ---------- mobile hazards ----------
     out.overflow = document.documentElement.scrollWidth - window.innerWidth;
+    out.hiddenOverflow = ['html', 'body'].some((s) => {
+      const el = document.querySelector(s);
+      return el && getComputedStyle(el).overflowX === 'hidden';
+    });
     const taps = [...document.querySelectorAll('a, button, input, select, textarea, [role="button"]')].filter(visible);
+    // Inline links in a sentence are read, not aimed at. The standards exempt them; so does this.
+    const isInlineLink = (el) => el.tagName === 'A' && getComputedStyle(el).display === 'inline';
+    // A checkbox inside a label is tapped through the label, so measure the label.
+    const targetRect = (el) => {
+      const wrap = el.closest('label');
+      return (wrap || el).getBoundingClientRect();
+    };
     const small = taps.filter((el) => {
-      const r = el.getBoundingClientRect();
-      return r.width < 44 || r.height < 44;
+      if (isInlineLink(el)) return false;
+      const r = targetRect(el);
+      return r.width < T.targets.minPx || r.height < T.targets.minPx;
     });
     out.tapTargets = {
-      total: taps.length,
+      total: taps.filter((el) => !isInlineLink(el)).length,
       under44: small.length,
       samples: small.slice(0, 6).map((el) => ({
         tag: el.tagName.toLowerCase(),
@@ -243,13 +303,9 @@ for (const width of widths) {
     };
 
     // ---------- content tells ----------
-    // Sample content, not real content. Form labels and button text are excluded: "Your name"
-    // is a perfectly good label, and flagging it teaches the agent to rename good labels.
     const body = document.body.innerText || '';
-    const chromeText = [...document.querySelectorAll('label, button, option')]
-      .map((el) => el.innerText || '')
-      .join('\n');
-    const prose = document.body.innerText
+    const chromeText = [...document.querySelectorAll('label, button, option, a')].map((el) => el.innerText || '').join('\n');
+    const prose = body
       .split('\n')
       .filter((line) => line.trim() && !chromeText.includes(line.trim()))
       .join('\n');
@@ -257,17 +313,23 @@ for (const width of widths) {
       [/\blorem ipsum\b/i, 'lorem ipsum'],
       [/\bjohn doe\b/i, 'John Doe'],
       [/\bawesome project\b/i, 'Awesome Project'],
-      [/\byour name\b/i, 'Your Name placeholder'],
       [/\bexample\.com\b/i, 'example.com'],
       [/\bcompany name\b/i, 'company name'],
       [/\btailwind(css)? is\b/i, 'framework explained in body copy'],
-      [/\bplaceholder\b/i, 'the word placeholder'],
     ];
+    // Duplicated sample content: the same caption or title repeated three or more times.
+    const lines = prose.split('\n').map((l) => l.trim()).filter((l) => l.length > 3);
+    const counts = new Map();
+    for (const l of lines) counts.set(l, (counts.get(l) || 0) + 1);
+    const repeated = [...counts.entries()].filter(([, n]) => n >= 3).map(([l]) => l.slice(0, 40));
     out.content = {
-      tells: tellPatterns.filter(([re]) => re.test(prose)).map(([, label]) => label),
+      tells: [...tellPatterns.filter(([re]) => re.test(prose)).map(([, label]) => label), ...repeated.map((r) => `repeated: "${r}"`)],
       words: body.split(/\s+/).filter(Boolean).length,
       images: document.images.length,
       imagesMissingAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).length,
+      imagesDimensions: [...document.images].filter(
+        (i) => !(i.getAttribute('width') && i.getAttribute('height')) && !i.style.aspectRatio && !getComputedStyle(i).aspectRatio,
+      ).length,
     };
 
     // ---------- forms ----------
@@ -278,16 +340,57 @@ for (const width of widths) {
       fields: fields.length,
       unlabelled: fields.filter((el) => {
         if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby')) return false;
-        if (el.id && document.querySelector(`label[for="${CSS.escape(el.id)}"]`)) return false;
-        if (el.closest('label')) return false;
+        if (el.id) {
+          const l = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
+          if (l && l.textContent.trim()) return false;
+        }
+        const wrap = el.closest('label');
+        if (wrap && wrap.textContent.replace(el.value || '', '').trim()) return false;
         return true;
       }).length,
     };
 
-    return out;
-  });
+    // ---------- seo head ----------
+    const meta = (sel, attr = 'content') => document.querySelector(sel)?.getAttribute(attr) || null;
+    out.seo = {
+      title: document.title || null,
+      titleLength: (document.title || '').length,
+      description: meta('meta[name="description"]'),
+      descriptionLength: (meta('meta[name="description"]') || '').length,
+      canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href') || null,
+      ogTitle: meta('meta[property="og:title"]'),
+      ogDescription: meta('meta[property="og:description"]'),
+      ogImage: meta('meta[property="og:image"]'),
+      twitterCard: meta('meta[name="twitter:card"]'),
+    };
 
-  results.push({ width, url: page.url(), ...metrics });
+    return out;
+  }, T);
+
+  // ---------- reduced motion ----------
+  let reducedMotion = null;
+  try {
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    reducedMotion = await page.evaluate((maxSeconds) => {
+      let worst = 0;
+      let count = 0;
+      for (const el of document.querySelectorAll('*')) {
+        const cs = getComputedStyle(el);
+        const durs = [cs.transitionDuration, cs.animationDuration].join(',').split(',').map(parseFloat).filter(Boolean);
+        for (const d of durs) {
+          if (d > maxSeconds) {
+            count++;
+            worst = Math.max(worst, d);
+          }
+        }
+      }
+      return { movingElements: count, worstSeconds: Math.round(worst * 1000) / 1000 };
+    }, T.motion.maxSecondsUnderReducedMotion);
+  } catch {
+    reducedMotion = null;
+  }
+
+  results.push({ width, url: page.url(), ...metrics, reducedMotion });
   await page.close();
 }
 
@@ -300,64 +403,106 @@ const check = (ok, label, detail) => findings.push({ ok: Boolean(ok), label, det
 
 for (const r of results) {
   const where = `${r.width}px`;
+  const mobile = r.width <= 480;
 
-  if (r.type.count > 6) {
-    check(false, `${where} type scale`, `${r.type.count} distinct sizes — a page needs 3–4 with distinct jobs`);
+  if (r.type.count > T.type.maxDistinctSizes) {
+    check(false, `${where} type scale`, `${r.type.count} distinct sizes — ${T.type.recommended}`);
   }
-  if (r.measure && (r.measure.chars < 45 || r.measure.chars > 75)) {
-    check(false, `${where} line length`, `${r.measure.chars} characters — aim 45–75`);
+  const badSteps = r.type.steps.filter((s) => s < T.type.minStep || s > T.type.maxStep);
+  if (badSteps.length > 0) {
+    check(false, `${where} type steps`, `${badSteps.join(', ')} — steps between ${T.type.minStep} and ${T.type.maxStep}`);
+  }
+  if (r.measure) {
+    // Narrow columns legitimately run short; only the upper bound applies on a phone.
+    const min = r.width >= 768 ? T.lineLength.min : 0;
+    if (r.measure.chars > T.lineLength.max || (min && r.measure.chars < min)) {
+      check(false, `${where} line length`, `${r.measure.chars} characters — aim ${min ? `${min}–` : 'under '}${T.lineLength.max}`);
+    }
+  }
+  if (mobile && r.type.paragraphPx !== null && r.type.paragraphPx < T.bodyText.minPxOnMobile) {
+    check(false, `${where} body size`, `body copy is ${r.type.paragraphPx}px — ${T.bodyText.minPxOnMobile}px minimum on phones`);
+  }
+  if (r.spacing.count < 2) {
+    check(false, `${where} spacing tiers`, `${r.spacing.count} section padding value — tight inside a group, generous between groups`);
   }
   if (r.contrast.failureCount > 0) {
     check(false, `${where} contrast`, `${r.contrast.failureCount} text/background pair(s) below threshold`);
   }
-  if (r.accent.count > 3) {
-    check(false, `${where} accent discipline`, `${r.accent.count} distinct saturated colours — one accent belongs to the primary action`);
+  if (r.accent.count > T.accent.maxSaturatedColours) {
+    check(false, `${where} accent discipline`, `${r.accent.count} saturated colour(s) — one accent belongs to the primary action`);
   }
   if (r.headings.h1 !== 1) {
     check(false, `${where} headings`, `${r.headings.h1} h1 element(s) — exactly one`);
   }
-  if (r.headings.skips > 0) {
+  if (r.headings.skips > T.headings.maxSkippedLevels) {
     check(false, `${where} heading order`, `${r.headings.skips} skipped level(s)`);
   }
-  if (r.overflow > 2) {
+  if (r.overflow > T.overflow.maxPx) {
     check(false, `${where} overflow`, `${r.overflow}px wider than the viewport`);
   }
-  if (r.width <= 480 && r.tapTargets.under44 > 0) {
-    check(false, `${where} tap targets`, `${r.tapTargets.under44} of ${r.tapTargets.total} under 44px`);
+  if (r.hiddenOverflow && r.overflow > T.overflow.maxPx) {
+    check(false, `${where} hidden overflow`, 'body has overflow-x: hidden — the symptom is hidden, not fixed');
   }
-  if (r.content.tells.length > 0) {
-    check(false, `${where} placeholder content`, r.content.tells.join(', '));
+  if (mobile && r.tapTargets.under44 > 0) {
+    check(false, `${where} tap targets`, `${r.tapTargets.under44} of ${r.tapTargets.total} under ${T.targets.minPx}px`);
+  }  if (r.content.tells.length > 0) {
+    check(false, `${where} placeholder content`, r.content.tells.join('; '));
   }
   if (r.forms.unlabelled > 0) {
     check(false, `${where} form labels`, `${r.forms.unlabelled} field(s) with no label`);
   }
   if (r.content.imagesMissingAlt > 0) {
-    check(false, `${where} image alt`, `${r.content.imagesMissingAlt} image(s) without alt`);
+    check(false, `${where} image alt`, `${r.content.imagesMissingAlt} image(s) with no alt attribute`);
+  }
+  if (r.content.imagesDimensions > 0 && mobile) {
+    check(false, `${where} image dimensions`, `${r.content.imagesDimensions} image(s) with no width/height, so the page shifts while loading`);
+  }
+  if (r.reducedMotion && r.reducedMotion.movingElements > 0) {
+    check(false, `${where} reduced motion`, `${r.reducedMotion.movingElements} element(s) still animate under prefers-reduced-motion`);
+  }
+
+  if (seoMode) {
+    if (!r.seo.title) check(false, `${where} seo title`, 'no <title>');
+    else if (r.seo.titleLength < T.seo.titleMin || r.seo.titleLength > T.seo.titleMax) {
+      check(false, `${where} seo title`, `${r.seo.titleLength} characters — aim ${T.seo.titleMin}–${T.seo.titleMax}`);
+    }
+    if (!r.seo.description) check(false, `${where} seo description`, 'no meta description');
+    else if (r.seo.descriptionLength < T.seo.descriptionMin || r.seo.descriptionLength > T.seo.descriptionMax) {
+      check(false, `${where} seo description`, `${r.seo.descriptionLength} characters — aim ${T.seo.descriptionMin}–${T.seo.descriptionMax}`);
+    }
+    if (!r.seo.canonical) check(false, `${where} canonical`, 'no link[rel=canonical]');
+    if (!r.seo.ogTitle || !r.seo.ogImage) check(false, `${where} share card`, 'missing og:title or og:image');
+    if (!r.seo.twitterCard) check(false, `${where} twitter card`, 'no twitter:card');
   }
 }
 
 if (jsonOut) {
-  console.log(JSON.stringify({ target: url, results, findings }, null, 2));
+  console.log(JSON.stringify({ target: url, results, findings, thresholds: T }, null, 2));
 } else {
   console.log(`MEASURE  ${url}\n`);
   for (const r of results) {
     console.log(`── ${r.width}px ──`);
-    console.log(
-      `  type      ${r.type.count} sizes: ${r.type.distinctSizes.map((s) => s.px).join(', ')}`,
-    );
+    console.log(`  type      ${r.type.count} sizes: ${r.type.distinctSizes.map((s) => s.px).join(', ')} (body ${r.type.bodyPx ?? '—'}px)`);
     console.log(`  steps     ${r.type.steps.length ? r.type.steps.join(', ') : '—'}`);
-    console.log(`  measure   ${r.measure ? `${r.measure.chars} chars` : 'no long paragraphs'}`);
-    console.log(`  spacing   ${r.spacing.distinctSectionPaddings.length} section paddings: ${r.spacing.distinctSectionPaddings.join(', ') || '—'}`);
-    console.log(`  contrast  ${r.contrast.failureCount} failing pair(s)`);
+    console.log(`  measure   ${r.measure ? `${r.measure.chars} chars, ${r.measure.outOfRange} block(s) out of range` : 'no long paragraphs'}`);
+    console.log(`  spacing   ${r.spacing.count} section padding(s): ${r.spacing.distinctSectionPaddings.join(', ') || '—'}${r.spacing.ratio ? ` (ratio ${r.spacing.ratio})` : ''}`);
+    console.log(`  contrast  ${r.contrast.failureCount} failing pair(s)${r.contrast.skipped ? `, ${r.contrast.skipped} skipped over imagery` : ''}`);
     for (const f of r.contrast.failures.slice(0, 4)) {
       console.log(`            ${f.ratio}:1 (needs ${f.need}) "${f.text}"`);
     }
-    console.log(`  accent    ${r.accent.count} saturated colour(s)${r.accent.count ? `: ${r.accent.distinct.join(' ')}` : ''}`);
+    console.log(`  accent    ${r.accent.count} saturated colour(s)${r.accent.count ? `: ${r.accent.distinct.slice(0, 6).join(' ')}` : ''}`);
     console.log(`  headings  ${r.headings.count} total, ${r.headings.h1} h1, ${r.headings.skips} skip(s)`);
-    console.log(`  overflow  ${r.overflow > 0 ? `${r.overflow}px` : 'none'}`);
-    if (r.width <= 480) console.log(`  taps      ${r.tapTargets.under44}/${r.tapTargets.total} under 44px`);
-    console.log(`  content   ${r.content.tells.length ? r.content.tells.join(', ') : 'no placeholder tells'}`);
+    console.log(`  overflow  ${r.overflow > 0 ? `${r.overflow}px` : 'none'}${r.hiddenOverflow ? ' (body has overflow-x: hidden)' : ''}`);
+    if (r.width <= 480) console.log(`  taps      ${r.tapTargets.under44}/${r.tapTargets.total} under ${T.targets.minPx}px`);
+    console.log(`  content   ${r.content.tells.length ? r.content.tells.join('; ') : 'no placeholder tells'}`);
+    console.log(`  images    ${r.content.imagesMissingAlt} without alt, ${r.content.imagesDimensions} without dimensions`);
     console.log(`  forms     ${r.forms.unlabelled}/${r.forms.fields} unlabelled`);
+    if (r.reducedMotion) {
+      console.log(`  motion    ${r.reducedMotion.movingElements} element(s) animate under reduced motion`);
+    }
+    if (seoMode) {
+      console.log(`  seo       title ${r.seo.titleLength}ch, description ${r.seo.descriptionLength}ch, canonical ${r.seo.canonical ? 'yes' : 'no'}`);
+    }
     console.log();
   }
 

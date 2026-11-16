@@ -1,5 +1,4 @@
 fixtures/*/.work/
 node_modules/
-.playwright-mcp/
-node_modules/
 .venv/
+.playwright-mcp/

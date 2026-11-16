@@ -22,7 +22,8 @@ Measured, from `node scripts/measure.mjs fixtures/dead-form/index.html`:
 
 - **4 of 4 fields unlabelled.** Every input relies on a placeholder.
 - **One contrast failure at 2.98:1** on the consent line.
-- **88-character line length** on the intro paragraph.
+- **65 characters per line** on the intro paragraph — inside range. (An earlier version of the
+  metric reported 88 here; that was a bug in the metric, fixed in `scripts/measure.mjs`.)
 
 Not measured, checked by reading:
 
