@@ -46,10 +46,13 @@ Then get the numbers, because most of what you're about to judge has a number be
 node scripts/measure.mjs <url|file>
 ```
 
-It reports the distinct type sizes and the steps between them, the line length in characters,
-how many distinct section paddings the page uses, every failing contrast pair with its ratio,
-how many saturated colours are acting as accents, and the heading structure. If you can't run
-it, say so — "looks better to me" is not a measurement.
+It serves the file itself — do not start a separate web server for this, and never wait on one
+in the foreground. If you do need a browser, the script opens its own headless one.
+
+It reports the distinct type sizes and the steps between them, the characters per line, how
+many distinct section paddings the page uses, every failing contrast pair with its ratio, how
+many saturated colours are acting as accents, and the heading structure. If you can't run it,
+say so — "looks better to me" is not a measurement.
 
 Then check four things in this order. The first one that's broken is the fix; the ones after
 it are noise.

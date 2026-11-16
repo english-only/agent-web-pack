@@ -21,6 +21,9 @@ wasn't.
 node scripts/measure.mjs <url|file>
 ```
 
+It serves the file itself and opens its own browser — there is no server to start, and nothing
+to wait on.
+
 It reports contrast failures with ratios, images with no `alt` attribute, unlabelled fields,
 heading structure, target sizes at phone width, horizontal overflow, and whether animation
 still runs under `prefers-reduced-motion`.

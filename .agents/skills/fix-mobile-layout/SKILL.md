@@ -21,6 +21,8 @@ node scripts/measure.mjs <url|file> --width 390
 node scripts/measure.mjs <url|file> --width 320
 ```
 
+It serves the file itself, so there is no server to start and nothing to wait on.
+
 It reports the numbers you'd otherwise guess at: horizontal overflow in pixels, every target
 under 44px, the distinct text sizes, and any text that fails contrast at that width. If you
 can't run it, say so — but don't claim a layout is responsive without it.
