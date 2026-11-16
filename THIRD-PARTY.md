@@ -6,6 +6,7 @@ rewritten and republished as ours.
 | Asset | Upstream | Licence | Pinned at | Local path | Modified |
 |---|---|---|---|---|---|
 | Karpathy guidelines | https://github.com/multica-ai/andrej-karpathy-skills | MIT | commit `2c606141936f1eeef17fa3043a72095b4765b9c2` | `.agents/skills/karpathy-guidelines/SKILL.md` | Upstream text kept verbatim. A clearly separated "Pack overlay" adds two rules: asking always carries a default, and "verified" means a check ran. |
+| DTCG format schema | https://www.designtokens.org/schemas/2025.10/format.json | Not verified — the schema is published by the W3C Design Tokens Community Group; confirm terms before redistribution | fetched 2026-11-16 | `schemas/dtcg-2025.10.schema.json` | Unmodified. Vendored so the token check runs offline. |
 | Blue Star landing page (test fixture) | https://github.com/spacemadev/Free-blue-star-tailwind-landing-page-template | MIT for code; bundled images credited to Freepik and **not** redistributed | commit `d87c4b96e3bc6b9af67d5e0f10ac99b3c12ae38b` | `fixtures/generic-landing/` (fetched at test time, gitignored) | Unmodified. Never committed. |
 
 ## Updating a borrowed asset
