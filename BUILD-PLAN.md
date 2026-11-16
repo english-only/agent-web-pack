@@ -2,8 +2,9 @@
 
 One batch of changes, then one test. No incremental re-runs.
 
-**Status (2026-11-16):** Phases A, B, C and D are implemented. The three-fixture test is
-running; results land in each fixture's `RESULTS.md`.
+**Status (2026-11-16):** V1 released. Phases A–D implemented, nine routes live, two samples
+passing the pack's own checks, gates green. The three-fixture test has run: results in each
+fixture's `RESULTS.md`.
 
 ---
 

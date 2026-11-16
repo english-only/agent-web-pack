@@ -2,3 +2,4 @@ fixtures/*/.work/
 node_modules/
 .venv/
 .playwright-mcp/
+.freebuff/
