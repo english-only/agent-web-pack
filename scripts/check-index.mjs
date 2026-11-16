@@ -51,9 +51,18 @@ for (const dir of skillDirs) {
   }
 }
 
+const notCoveredSection = map.split('### Not covered')[1] || '';
+
 for (const entry of index.notCovered ?? []) {
-  if (!map.toLowerCase().includes(entry.split(' ')[0].toLowerCase())) {
-    problems.push(`"${entry}" is listed as uncovered but the map does not say so`);
+  const key = entry.split(' ')[0].toLowerCase();
+  if (!notCoveredSection.toLowerCase().includes(key)) {
+    problems.push(`"${entry}" is listed as uncovered but the map's Not covered section does not say so`);
+  }
+  // If it's named as uncovered, no route may claim it.
+  for (const route of index.routes ?? []) {
+    if (route.id.includes(key) || (route.phrases ?? []).some((p) => p.toLowerCase().includes(key))) {
+      problems.push(`"${entry}" is listed as uncovered but route "${route.id}" matches it`);
+    }
   }
 }
 

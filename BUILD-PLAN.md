@@ -25,22 +25,26 @@ three aren't, and the three are the ones that make a generated page look generat
 
 ## Capability matrix
 
-Current state. Anything not "backed" is not ready to be tested.
+State at 1.0.0. "Partial" means the standard and the procedure exist and the evidence covers
+some of it, not all — usually because the rest needs a human.
 
 | Check | Standard | Procedure | Evidence | Ready |
 |---|---|---|---|---|
-| The claim / placeholder copy | `standards/content.md` | `visual-polish` step 1 | none — human read | partial |
-| Hierarchy | `standards/visual.md` | `visual-polish` step 2 | none | no |
-| Space | `standards/visual.md` | `visual-polish` step 3 | none | no |
-| Type | `standards/visual.md` | `visual-polish` step 4 | none | no |
-| Contrast | `standards/visual.md` | `visual-polish` step 3 | pa11y / axe | yes |
-| Placeholder detection | `standards/content.md` | `visual-polish` step 1 | none — greppable in principle | partial |
-| Mobile layout | none | none | none | no |
-| Contact form | none | none | none | no |
-| SEO basics | none | none | none | no |
+| The claim / placeholder copy | `content.md` | `visual-polish` step 1 | measure: placeholder tells, repeated sample copy | yes |
+| Hierarchy | `visual.md` | `visual-polish` step 2 | measure: type steps, accent count, spacing tiers | partial |
+| Space | `visual.md` | `visual-polish` step 3 | measure: section padding tiers | yes |
+| Type | `visual.md` | `visual-polish` + `wensity-typography` | measure: sizes, steps, characters per line | yes |
+| Contrast | `visual.md` | `visual-polish` | measure + pa11y | yes |
+| Mobile layout | `responsive.md` | `fix-mobile-layout` | measure at 320/390: overflow, targets, body size | yes |
+| Contact form | `forms.md` | `wire-a-form` | measure: labels; manual: submit and read the status | partial |
+| SEO basics | `seo.md` | `get-found-on-google` | measure `--seo` | yes |
+| Accessibility | `accessibility.md` | `check-accessibility` | measure + manual keyboard and zoom pass | partial |
+| Direction / taste | `inspiration.md` | `choose-a-direction` | measure reflects the decisions; judgement of fit is human | partial |
+| Performance | `seo.md` only | none | none | no |
 
-Columns are filled in as work lands. A row with three yeses is testable; anything less is work
-in progress.
+A row with "yes" is testable. "Partial" means an agent can follow it and be checked on part of
+it, and must say which part wasn't checked. "No" means don't build a route on it yet.
+
 
 ---
 

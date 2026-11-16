@@ -183,7 +183,6 @@
     "payments and checkout",
     "database and CMS wiring",
     "deployment and domains",
-    "accessibility auditing beyond contrast and labels",
-    "performance budgets across a whole site"
+    "whole-site performance budgets"
   ]
 }
