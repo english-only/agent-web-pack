@@ -1,0 +1,3 @@
+fixtures/*/.work/
+node_modules/
+.playwright-mcp/

@@ -1,0 +1,21 @@
+# Third-party sources
+
+Everything the pack borrows from someone else, pinned and attributed. Nothing here is
+rewritten and republished as ours.
+
+| Asset | Upstream | Licence | Pinned at | Local path | Modified |
+|---|---|---|---|---|---|
+| Karpathy guidelines | https://github.com/multica-ai/andrej-karpathy-skills | MIT | commit `2c606141936f1eeef17fa3043a72095b4765b9c2` | `.agents/skills/karpathy-guidelines/SKILL.md` | Upstream text kept verbatim. A clearly separated "Pack overlay" adds two rules: asking always carries a default, and "verified" means a check ran. |
+| Blue Star landing page (test fixture) | https://github.com/spacemadev/Free-blue-star-tailwind-landing-page-template | MIT for code; bundled images credited to Freepik and **not** redistributed | commit `d87c4b96e3bc6b9af67d5e0f10ac99b3c12ae38b` | `fixtures/generic-landing/` (fetched at test time, gitignored) | Unmodified. Never committed. |
+
+## Updating a borrowed asset
+
+1. Fetch the upstream at the new commit and diff it against the local copy.
+2. If upstream changed, re-apply only the local overlay, never a hand-merge of prose.
+3. Update the pinned commit in this table and in the file's own source line.
+4. Re-run whatever test covers it before accepting the update.
+
+## Before publishing this repo
+
+- Confirm the licence on each asset still matches what is recorded here.
+- The fixture template's images must not ship. Only our own screenshots are committed.

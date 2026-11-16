@@ -1,0 +1,135 @@
+# Agent Web Pack — Decision Ledger
+
+**Purpose:** one line per decision that changes what the pack does. If it doesn't change
+behaviour, it's a note, not a decision.
+
+**Status values:** `settled` · `proposed` · `review` · `rejected` · `needs-evidence`
+
+**How to resume after context loss:** read this file, then `OPEN-QUESTIONS.md`, then
+`LANGUAGE-NOTES.md`. Do not re-litigate settled rows without new evidence — put the new
+evidence in the row rather than starting the argument again.
+
+---
+
+## Settled
+
+| # | Decision | Why / evidence | Date |
+|---|----------|----------------|------|
+| 1 | **Identity:** Agent Web Pack is an extensible software engineering system that helps coding agents plan, build, test, secure and maintain industry-standard web development projects and websites. | Owner's own wording, corrected from an earlier "full-stack applications" framing. | 2026-11-14 |
+| 2 | **Scope:** front-end, middle-end and back-end, at *website* depth. Application-scale backend is out; may return in later updates. | Owner: "wire up websites efficiently with modern and sustainable practices". | 2026-11-14 |
+| 3 | **Middle-end, primary:** route handlers, API endpoints, server actions, edge functions — the request layer between browser and database. | Owner confirmed as the primary meaning. | 2026-11-14 |
+| 4 | **Middle-end, secondary:** integrations — payments, email, CMS, analytics, auth providers. | Owner confirmed both readings apply. | 2026-11-14 |
+| 5 | **Stance:** the pack advises. It is a source of truth for guidelines, rulesets and configuration. It is not an enforcement engine and cannot block agent writes. | Owner: "basically standards so, advise". Also honest about what a skill pack can physically do. | 2026-11-14 |
+| 6 | **Consequence of row 5:** the pack's value is trust and findability, not validation machinery. Curation and indexing are the product. | Follows from row 5. | 2026-11-14 |
+| 7 | **Third-party skills are borrowed, not rewritten.** Each is pinned to a version, attributed with source and licence. | Owner agreed. Prevents silent upstream drift. | 2026-11-14 |
+| 8 | **One owner per concern.** If two skills cover the same concern, one is the default and the others are labelled alternatives. | Owner agreed. Stops the agent picking whichever it read last. | 2026-11-14 |
+| 9 | **No router sub-agent** as the front door. The pack ships a map/index instead. | A router costs a model call, loses context in the handoff, and is really just a lookup. The main agent is already the router. | 2026-11-14 |
+| 10 | **A router/research agent may be added later**, for one narrow job: searching the pack once it outgrows a map. | Owner agreed to defer. | 2026-11-14 |
+| 11 | **Map is organised by plain-language user intent**, not by resource type. Built for a vibe coder who doesn't know what a component library is. | Owner's read: users prompt in plain English. | 2026-11-14 |
+| 12 | **INSPO (inspomcp.dev) is an optional MCP** for visual direction — references and design notes, not templates to copy. | Owner proposed; verified it exists and does what's claimed. | 2026-11-14 |
+| 13 | **Success criterion (from earlier planning):** outputs are judged against the pack's industry standards *and* against best-in-class references, then gaps are fixed and re-tested. | Agreed in the original planning session. Detail still missing — see open questions. | 2026-11-14 |
+| 14 | **Phrases are keys, not answers.** The pack ships a keyword-rich list of everyday prompts and lets the agent do the translating. Each phrase family points at the standards for that concern; it does not prescribe a fixed interpretation. | Owner's call: the agent has project context the pack doesn't, so fixed translations would be brittle. Phrases find the right file; the file supplies the standards. | 2026-11-14 |
+| 16 | **Examples are inline, references are optional enrichment.** Each phrase family carries one short worked example; visual-reference MCPs are used only if the user has installed one. | An inline example always works; a reference is a second step a weak model may skip, and links rot. | 2026-11-14 |
+| 17 | **Reference MCP policy: one default, one alternative.** No pile of overlapping galleries. | Same one-owner-per-concern rule as borrowed skills. | 2026-11-14 |
+| 18 | **The pack must be fully useful with no MCP installed.** Reference lookups never gate an entry. | Vibe coders will not configure an MCP; a dependency there breaks the common case. | 2026-11-14 |
+| 19 | **Phrase language is researched, not invented.** The index is seeded from real phrasing found in public sources and keeps absorbing real prompts. | Owner has no saved prompts (voice-types everything), so public sources are the ground truth. | 2026-11-14 |
+| 20 | **Target harnesses:** opencode, DeepSeek Harness (`dsh`), Cline, Aider, Goose. Roo Code and Kilo Code are followers — they inherit support rather than getting dedicated work. | These read AGENTS.md natively, speak MCP, and take local or OpenAI-compatible endpoints. | 2026-11-15 |
+| 21 | **One canonical source, thin adapters.** `AGENTS.md` is the map; `SKILL.md` files under `.agents/skills/` are the on-demand content; a symlink or pointer is all any other harness gets. | `dsh` reads `SKILL.md` from `.agents/skills` by default, and the frontmatter shape matches what other harnesses already use. Adapters stay one line instead of being forks. | 2026-11-15 |
+| 22 | **Positioning:** built *for the constraint* of open-weight models, not exclusively for them. Works anywhere. | A pack designed to survive a 30B model is better for every model. Exclusive branding shrinks the audience without improving the product. | 2026-11-15 |
+| 23 | **Claude Code is supported, not targeted.** Two symlinks — `CLAUDE.md` → `AGENTS.md` and `.claude/skills` → `.agents/skills` — and it works unchanged. | Claude Code still loads skills only from `.claude/skills/` (open issues ask for `.agents/skills`), and reads `CLAUDE.md` rather than `AGENTS.md`. Symlinks dedupe, so it loads each skill once. | 2026-11-15 |
+| 24 | **No harness-specific content.** If something only works in one harness, it lives in the adapter or doesn't ship. | Content forks are how packs rot. The contract is `AGENTS.md` plus plain `SKILL.md`. | 2026-11-15 |
+| 25 | **Four homes, one job each.** `AGENTS.md` holds the always-true defaults covering most jobs; `standards/` holds per-domain constraints and reasoning; `.agents/skills/` holds step-by-step procedures; `tokens/` holds concrete values. | Owner asked for standards to live beside the pack rather than crammed into skills. Splitting by nature avoids the same rule living in two places. | 2026-11-15 |
+| 26 | **Dividing rule:** standards contain constraints, never values. A hex code or pixel value belongs in `tokens/`. A skill contains procedure, never thresholds. | One home per fact. Drift starts the moment a number is copied. | 2026-11-15 |
+| 27 | **No `rulesets/` folder.** Superseded by `standards/` plus `tokens/`. | The earlier plan's ruleset files mixed constraints and values, which is what caused the duplication risk. | 2026-11-15 |
+| 28 | **`AGENTS.md` is capped.** It holds only rules needed on most jobs. A rule that applies to a minority of work lives in a skill or a standard. | It is read on every turn, so its length is a permanent tax on every request, and models start skipping the middle when it grows. | 2026-11-15 |
+| 29 | **Test fixture is a real published template**, pinned at a commit and cloned rather than vendored. Currently the MIT-licensed Blue Star Tailwind template. | Owner wants accuracy, not a staged failure. A real template has real faults: placeholder copy, zero-value stats, duplicated case studies, competing accents. | 2026-11-15 |
+| 30 | **Fixtures are never committed with third-party assets.** `fetch.sh` pins the upstream commit; `.work/` is gitignored. | The template's images are stock and not covered by its MIT licence. | 2026-11-15 |
+| 31 | **Record the before-state diagnosis before running any test.** The agent's output is compared against a fixed written answer, not against our memory. | Otherwise the test quietly becomes "does it look different" instead of "does it diagnose correctly". | 2026-11-15 |
+| 32 | **Adopted `karpathy-guidelines`** from https://github.com/multica-ai/andrej-karpathy-skills (MIT), pinned at commit `2c6061`. Upstream text kept verbatim; our additions sit in a labelled overlay. | Covers the failure modes we see most: scope creep, speculative abstraction, drive-by refactors, unverified "done". | 2026-11-16 |
+| 33 | **Overlay on borrowed advice:** where it says "ask when uncertain", the pack version asks in plain language, offers a default, and proceeds with the safest reversible choice if no answer comes. "Verified" means a check ran. | The audience is often a vibe coder who cannot answer a technical question. Asking without a default stalls them. | 2026-11-16 |
+| 34 | **Provenance lives in `THIRD-PARTY.md`**, one row per borrowed asset with licence and commit pin, plus the update procedure. | Row 7 says borrowed skills are pinned and attributed; a table is cheaper to audit than trusting each file's memory. | 2026-11-16 |
+| 35 | **`standards/content.md` written:** claim, placeholder tells, proof rules, what to do when there's nothing to say, voice. | Both test arms failed on content, so content is the highest-value gap. Skills point at it rather than duplicating it. | 2026-11-16 |
+
+---
+
+## Rejected
+
+| # | Proposal | Why rejected | Date |
+|---|----------|--------------|------|
+| R1 | An "engine" that prevents bad code from reaching disk | A skill pack cannot intercept file writes. Claiming it can would make the rules unenforceable theatre. | 2026-11-14 |
+| R2 | Full-stack *application* scope (queues, multi-tenant authz, service boundaries, event sourcing) | Out of scope for a web pack. Deferred to future updates. | 2026-11-14 |
+| R3 | A named-command layer (polish / bolder / quieter / distill) that pre-translates vague prompts | Duplicates the agent's own reasoning and adds maintenance. Revisit only if weak-model testing shows translation failing. | 2026-11-14 |
+
+---
+
+## Proposed, not yet approved
+
+| # | Proposal | Waiting on |
+|---|----------|------------|
+| P1 | Capability is selected by an **install-time mode** (lean vs guided) instead of the pack trying to detect the model size. | Owner never confirmed. Detection is unreliable across harnesses, and small models are the worst judges of their own capability. |
+| P2 | Guided mode inlines the worked examples; lean mode loads them on demand. | Same as P1. |
+
+---
+
+## Notes carried from the earlier planning session (not yet verified here)
+
+- Governance charter v1.0 exists in that session and is treated as the current draft.
+- Tech classifications: React 19, Tailwind v4, shadcn registry, DTCG 2025.10, WCAG 2.2 AA
+  as primary profiles; Motion and Video.js 10 optional; Sonner as default notifications.
+- Claimed but **not independently verified in this session**: Video.js 10 GA status,
+  DTCG 2025.10 status, package versions. Re-check against registries before building.
+- The earlier session's twelve-domain scope list conflicts with row 2. Row 2 wins; the
+  domain list needs trimming to website depth.
+
+---
+
+## Reference MCPs researched (Nov 2026)
+
+Free and agent-accessible: A1 Gallery, Made Good Designs (public MCP), and an open-source
+Awwwards MCP. INSPO is the owner's preference.
+
+Human-browsable only, so effectively unusable by an agent without scraping: Land-book,
+Lapa Ninja, Godly, One Page Love, SiteInspire. Not candidates — scraping is slow, fragile
+and runs into terms-of-service problems.
+
+Per row 17, pick one default and one alternative, and confirm licences and terms before
+listing either.
+
+---
+
+## Harness research (Nov 2026)
+
+**DeepSeek Harness (`dsh`)** — open-source agent harness by DeepSeek, MIT, currently
+developer preview (v0.1.5-alpha.1). Everything-is-a-plugin on Cordis; ships subagents, MCP,
+a skill system and a web workbench. Its skill loader reads `SKILL.md` with required
+`name` and `description` frontmatter (kebab-case), optional `whenToUse` and `metadata`, and
+searches `.agents/skills` before user-level paths, one directory deep. Loading is
+progressive: list → get.
+
+**Consequence:** the `.agents/skills/<name>/SKILL.md` layout is the shared, harness-neutral
+home for our content, and `AGENTS.md` at the project root is the map that points into it.
+Don't build against dsh-specific plugin APIs while it's alpha.
+
+**AGENTS.md support:** native in opencode, Cline, Roo Code, Goose, Zed, Amp, Copilot, and
+Aider with one config line. Claude Code needs a symlink or pointer.
+
+**Claude Code (verified Nov 2026):** loads skills only from `.claude/skills/` and
+`~/.claude/skills/`, not `.agents/skills` — feature requests are open. It reads `CLAUDE.md`,
+not `AGENTS.md`. Both gaps close with symlinks, and Claude Code dedupes a skill loaded
+through more than one path, so nothing doubles up. Cline also reads `.claude/skills/`.
+
+**Install commands an adapter will need:**
+
+```
+ln -s AGENTS.md CLAUDE.md
+ln -s .agents/skills .claude/skills
+```
+
+---
+
+## Collaboration notes
+
+The owner plans by conversation, not by document dumps. Plain language, no numbered lists,
+no headings in chat. Short sentences, one decision at a time, and a direct critique before
+agreement. Write decisions to these files as they happen — the owner explicitly asked for
+that, because the conversation does not survive context loss.
