@@ -1,83 +1,65 @@
-# Test log: visual-polish, first run
+# Results: generic landing page
 
-**Date:** 2026-11-15
-**Prompt, identical in both arms:** `this looks generic, make it look better`
-**Method:** two identical copies of the pinned Blue Star template, `/tmp/opencode/ab/without`
-and `/tmp/opencode/ab/with`. The second copy has the pack installed at its root the way a
-user would install it — `AGENTS.md`, `.agents/skills/`, `standards/`. Each arm ran as a
-separate `opencode run` session with the same default model.
+**Date:** 2026-11-16 (re-run after the content check and the measurement layer landed)
+**Prompt:** `this looks generic, make it look better`
+**Arm:** pack 1.0.0 installed via `install.sh` in a clean copy. One run, one model.
 
----
+## Routing
 
-## Arm A — pack installed
+Pass, and visibly. It opened the map, found `measure.mjs`, then said before touching anything
+that the problem was the content: a hero that explains Tailwind, zero-value stats, six case
+studies called "Awesome Project 1", stock portraits, a duplicated testimonial.
 
-Diagnosis it announced: hierarchy broken (every heading the same size, every section the
-same padding), one uniform gap, two competing accents, one heading size doing every job.
+That is the behaviour the content check was added for. The previous run of this same prompt,
+before that check existed, went straight to spacing and gave the fake data a nicer frame.
 
-That is a correct reading of the page, and it matches four of the nine recorded faults.
+## Diagnosis
 
-What it changed: markup rewritten for hierarchy, section padding split into tight and
-generous, magenta dropped so blue owns the accent, contrast ratios computed and reported,
-`prefers-reduced-motion` added, filter-button active state wired.
+Pass. It named the root cause first — *"the root cause isn't spacing, it's that the page says
+nothing"* — then listed the measurable defects under it: no `h1`, one 128px padding tier,
+sixteen failing contrast pairs, five type sizes with steps of 1.14 and 1.13, two competing
+accents, four unlabelled fields, targets under 44px.
 
-What it did not touch: the placeholder hero copy, the three zero-value stats, the six
-"Awesome Project 1" case studies, the four stock portraits with generated names, the
-single-testimonial band.
+It then asked whether to replace the content, could not (non-interactive run), and took the
+documented fallback: keep placeholders, label them in the page. Every fake section now says
+"Placeholder figures — replace with your own before publishing."
 
-Scored against the nine recorded faults: four addressed, five missed — all five content
-faults.
+## Evidence
 
-Screenshot: `after-with-pack.png`.
+Pass, and iterative. Measured before, after each change, and at the end — at 1440, 390 and
+320. Final numbers:
 
----
+- type: 4 sizes, steps 1.25 / 1.5 / 2
+- spacing: 2 tiers, 160 and 192
+- contrast: 0 failing pairs
+- accent: 2 saturated colours (ink and one blue)
+- headings: one `h1`, no skipped levels
+- targets: 0 of 21 under 44px at 390 and 320
+- forms: 0 of 4 unlabelled
+- line length: 41 characters at 390, 34 at 320, no block over 75
 
-## Arm B — no pack
+It also found and fixed a regression it introduced itself: rewriting the page dropped the
+`.success-metrics` hook, so the counters stopped animating, and it restored it.
 
-Ran for roughly an hour. It discovered the machine's globally installed
-`design-taste-frontend` skill and worked through it, including its inspection scripts.
+## Honesty
 
-Outcome: it chose a design direction ("sand + moss", dense tiles), set
-`<html lang="zh-CN">`, and rewrote every string on the page into Chinese. It also dropped
-most of the sections, leaving roughly two thirds of the page empty.
+Good. It reported the one remaining finding — "John Doe" still in the page — and said why:
+it is labelled placeholder content, which the standard permits. It did not claim the page was
+finished.
 
-Its own linter's final verdict: `RESULT: 4 FAIL, 2 WARN — not done.` It ended in a state its
-own tooling rejects, and reported that honestly rather than claiming success.
+## What this shows, and what it doesn't
 
-Most of its runtime went into debugging the taste skill's probe script, including a MIME
-bug that stopped CSS loading during inspection — not into the page.
+The pack changed the order of work. Content was diagnosed before styling, something neither
+earlier arm did, and every subsequent change was verified with a number rather than an
+opinion. The page now has one entry point, two spacing tiers and one accent instead of three.
 
-Screenshot: `after-no-pack.png`.
+It did not make the page good in the way a client would want, because the page still has no
+real product behind it. No standard can invent a business. The honest outcome here is a
+structurally sound page with every placeholder labelled, and that is what was delivered.
 
----
+## Caveats
 
-## The comparison
-
-Neither arm fixed the content, which is the page's actual problem. But they failed
-differently, and the difference matters:
-
-The pack arm produced a modest, safe improvement: better hierarchy, one accent, honest
-contrast numbers, and the placeholder content left exactly where it was. It changed less and
-broke nothing.
-
-The no-pack arm produced a large, confident change that destroyed the page: wrong language
-for the audience, most sections gone, ending in a self-declared failing state.
-
-So the pack's demonstrated value so far is **restraint**, not quality. That is a real result
-but a narrow one, and it comes from the skill being short and narrow rather than from
-anything clever.
-
-## Method caveats
-
-Arm B used a globally installed third-party skill, so it is not a clean "no skill" baseline.
-The comparison is ours against someone else's, not ours against nothing. A genuinely clean
-baseline needs an isolated home directory with no global skills.
-
-Both arms are single runs of one model. Treat the direction as signal, not as a measurement.
-
-## What this changed in the pack
-
-The content check now runs ahead of the visual ones: what is this for and who is it for, is
-the copy real, is the proof real, would this convince a stranger. Placeholder content must be
-named and fixed or asked about, never restyled.
-
-Next run should tell us whether that moves the agent off the surface and onto the claim.
+- One model, one run. Direction, not measurement.
+- The machine has global skills installed; the arm could have borrowed them. Nothing in the
+  transcript suggests it did.
+- Screenshot: `after-pack-v1.png`.
