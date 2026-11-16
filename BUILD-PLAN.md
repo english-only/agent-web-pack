@@ -2,6 +2,9 @@
 
 One batch of changes, then one test. No incremental re-runs.
 
+**Status (2026-11-16):** Phases A, B, C and D are implemented. The three-fixture test is
+running; results land in each fixture's `RESULTS.md`.
+
 ---
 
 ## The rule this plan now follows

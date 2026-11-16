@@ -148,18 +148,20 @@ for (const width of widths) {
     };
 
     // ---------- measure (line length) ----------
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
+    // Count characters per rendered line, not element width divided by an average glyph.
+    // A block is often wider than the text inside it, which overstated every paragraph.
     let longest = null;
     for (const el of document.querySelectorAll('p, li')) {
       if (!visible(el)) continue;
       const text = (el.innerText || '').trim();
       if (text.length < 40) continue;
-      const cs = getComputedStyle(el);
-      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-      const avg = ctx.measureText('abcdefghijklmnopqrstuvwxyz ').width / 27;
-      const chars = Math.round(el.getBoundingClientRect().width / avg);
-      if (!longest || chars > longest.chars) longest = { chars, sample: text.slice(0, 40) };
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
+      const tops = [...new Set(rects.map((r) => Math.round(r.top)))];
+      const lines = Math.max(1, tops.length);
+      const chars = Math.round(text.length / lines);
+      if (!longest || chars > longest.chars) longest = { chars, lines, sample: text.slice(0, 40) };
     }
     out.measure = longest;
 
@@ -241,19 +243,28 @@ for (const width of widths) {
     };
 
     // ---------- content tells ----------
+    // Sample content, not real content. Form labels and button text are excluded: "Your name"
+    // is a perfectly good label, and flagging it teaches the agent to rename good labels.
     const body = document.body.innerText || '';
+    const chromeText = [...document.querySelectorAll('label, button, option')]
+      .map((el) => el.innerText || '')
+      .join('\n');
+    const prose = document.body.innerText
+      .split('\n')
+      .filter((line) => line.trim() && !chromeText.includes(line.trim()))
+      .join('\n');
     const tellPatterns = [
       [/\blorem ipsum\b/i, 'lorem ipsum'],
       [/\bjohn doe\b/i, 'John Doe'],
       [/\bawesome project\b/i, 'Awesome Project'],
-      [/\byour name\b/i, 'Your Name'],
+      [/\byour name\b/i, 'Your Name placeholder'],
       [/\bexample\.com\b/i, 'example.com'],
       [/\bcompany name\b/i, 'company name'],
       [/\btailwind(css)? is\b/i, 'framework explained in body copy'],
       [/\bplaceholder\b/i, 'the word placeholder'],
     ];
     out.content = {
-      tells: tellPatterns.filter(([re]) => re.test(body)).map(([, label]) => label),
+      tells: tellPatterns.filter(([re]) => re.test(prose)).map(([, label]) => label),
       words: body.split(/\s+/).filter(Boolean).length,
       images: document.images.length,
       imagesMissingAlt: [...document.images].filter((i) => !i.hasAttribute('alt')).length,
