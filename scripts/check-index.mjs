@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// The map and the index must not drift.
+//
+// Checks that every path in index.json exists, that every skill is routed somewhere, that no
+// phrase is claimed by two routes, and that AGENTS.md mentions every skill the index offers.
+
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+
+const index = JSON.parse(readFileSync('index.json', 'utf8'));
+const map = readFileSync('AGENTS.md', 'utf8');
+
+const problems = [];
+const seenPhrases = new Map();
+const routed = new Set();
+let routeCount = 0;
+
+for (const route of index.routes ?? []) {
+  routeCount++;
+  if (!route.id) problems.push('a route has no id');
+  if (!route.load?.length) problems.push(`${route.id}: no load paths`);
+
+  const phrases = route.phrases ?? [];
+  if (phrases.length < 3) problems.push(`${route.id}: fewer than 3 phrases, it will not match`);
+
+  for (const phrase of phrases) {
+    const key = phrase.trim().toLowerCase();
+    if (seenPhrases.has(key)) {
+      problems.push(`phrase "${phrase}" appears in both ${seenPhrases.get(key)} and ${route.id}`);
+    } else {
+      seenPhrases.set(key, route.id);
+    }
+  }
+
+  for (const entry of route.load ?? []) {
+    if (!existsSync(entry.path)) {
+      problems.push(`${route.id}: missing ${entry.path}`);
+      continue;
+    }
+    if (entry.type === 'skill') routed.add(join(entry.path, '..'));
+  }
+}
+
+const skillDirs = readdirSync('.agents/skills').filter((n) => statSync(join('.agents/skills', n)).isDirectory());
+for (const dir of skillDirs) {
+  if (!routed.has(join('.agents/skills', dir))) {
+    problems.push(`skill "${dir}" exists but no route loads it`);
+  }
+  if (!map.includes(dir)) {
+    problems.push(`skill "${dir}" is routed but AGENTS.md never mentions it`);
+  }
+}
+
+for (const entry of index.notCovered ?? []) {
+  if (!map.toLowerCase().includes(entry.split(' ')[0].toLowerCase())) {
+    problems.push(`"${entry}" is listed as uncovered but the map does not say so`);
+  }
+}
+
+if (problems.length) {
+  for (const p of problems) console.error(`✖ ${p}`);
+  console.error(`\n${problems.length} index problem(s).`);
+  process.exit(1);
+}
+
+console.log(`✓ index.json: ${routeCount} routes, ${seenPhrases.size} phrases, ${skillDirs.length} skills all routed.`);

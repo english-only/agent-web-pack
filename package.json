@@ -5,11 +5,11 @@
   "description": "A source of truth for building websites well. Validation tooling only — the pack itself is plain files.",
   "license": "MIT",
   "scripts": {
-    "check:skills": "node scripts/check-skills.mjs",
     "check:tokens": "node scripts/check-tokens.mjs",
-    "check:html": "html-validate fixtures/**/*.html",
-    "check:a11y": "pa11y --standard WCAG2AA",
-    "verify": "npm run check:tokens && npm run check:skills"
+    "check:skills": "node scripts/check-skills.mjs",
+    "check:index": "node scripts/check-index.mjs",
+    "selftest": "node scripts/self-test.mjs",
+    "verify": "npm run check:tokens && npm run check:skills && npm run check:index && npm run selftest"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

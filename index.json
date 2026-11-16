@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. Both are checked against each other by scripts/check-index.mjs.",
+  "routes": [
+    {
+      "id": "looks-generic",
+      "phrases": [
+        "make it pop",
+        "make it look better",
+        "make it look professional",
+        "make it more modern",
+        "it looks generic",
+        "it looks ai-made",
+        "it looks like a template",
+        "it feels flat",
+        "it needs more personality",
+        "make it cleaner",
+        "make it less busy",
+        "it looks cheap",
+        "improve the design",
+        "make it prettier"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/visual-polish/SKILL.md" },
+        { "type": "standard", "path": "standards/content.md" },
+        { "type": "standard", "path": "standards/visual.md" }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file>"
+    },
+    {
+      "id": "mobile-broken",
+      "phrases": [
+        "it looks bad on my phone",
+        "broken on mobile",
+        "it doesn't work on mobile",
+        "things overlap",
+        "the text is too small",
+        "i can't tap the buttons",
+        "it scrolls sideways",
+        "it's fine on desktop but not on mobile",
+        "make it mobile friendly",
+        "responsive",
+        "it looks weird on my phone"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/fix-mobile-layout/SKILL.md" },
+        { "type": "standard", "path": "standards/responsive.md" }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file> --width 390"
+    },
+    {
+      "id": "form-broken",
+      "phrases": [
+        "my contact form doesn't work",
+        "the form doesn't send",
+        "the form is broken",
+        "i'm not getting the emails",
+        "add a contact form",
+        "collect emails",
+        "signup form",
+        "newsletter form",
+        "booking form",
+        "let people get in touch",
+        "the submit button does nothing"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/wire-a-form/SKILL.md" },
+        { "type": "standard", "path": "standards/forms.md" }
+      ],
+      "evidence": "Submit the form yourself and read the network status."
+    },
+    {
+      "id": "search-visibility",
+      "phrases": [
+        "help me rank on google",
+        "seo",
+        "nobody can find my site",
+        "the page title is wrong",
+        "the link preview looks bad",
+        "add meta tags",
+        "do i need a sitemap",
+        "share preview",
+        "google isn't showing my site",
+        "improve seo"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/get-found-on-google/SKILL.md" },
+        { "type": "standard", "path": "standards/seo.md" }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file>; read the rendered head."
+    },
+    {
+      "id": "writing-code",
+      "phrases": [
+        "add a feature",
+        "fix the bug",
+        "refactor this",
+        "implement",
+        "build this"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/karpathy-guidelines/SKILL.md" }
+      ],
+      "evidence": "The task's own acceptance check."
+    },
+    {
+      "id": "typography",
+      "phrases": [
+        "pick a font",
+        "the type looks off",
+        "text is cramped",
+        "the headings look wrong",
+        "font size",
+        "line height",
+        "typography",
+        "text is hard to read",
+        "choose fonts"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/wensity-typography/SKILL.md" },
+        { "type": "standard", "path": "standards/visual.md" }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file> (sizes, steps, line length)"
+    },
+    {
+      "id": "ui-copy",
+      "phrases": [
+        "write the copy",
+        "the copy sounds wrong",
+        "better wording",
+        "error message",
+        "empty state text",
+        "button labels",
+        "microcopy",
+        "it sounds like an ai wrote it",
+        "what should this say"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/wensity-ui-copy/SKILL.md" },
+        { "type": "standard", "path": "standards/content.md" }
+      ],
+      "evidence": "Read the page as a stranger: does it state what this is, for whom, and what to do next?"
+    }
+  ],
+  "notCovered": [
+    "authentication and accounts",
+    "payments and checkout",
+    "database and CMS wiring",
+    "deployment and domains",
+    "accessibility auditing beyond contrast and labels",
+    "performance budgets across a whole site"
+  ]
+}

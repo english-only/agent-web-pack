@@ -1,11 +1,11 @@
 # Agent Web Pack
 
-A source of truth for building websites well. It doesn't enforce anything — it gives you
-the standards, the decisions and the failure modes so you don't have to improvise them.
+A source of truth for building websites well. It doesn't enforce anything — it gives you the
+standards, the procedures and the measurements so you don't have to improvise them.
 
 **Read this file, then load only what the job needs.** Depth lives in `standards/`, step-by-
-step procedures live in `.agents/skills/`, and concrete values live in `tokens/`. Never load
-the whole pack.
+step procedures live in `.agents/skills/`, values live in `tokens/`, and `index.json` is the
+machine-readable version of the map below. Never load the whole pack.
 
 ---
 
@@ -15,12 +15,12 @@ Match the **user's words**, not our file names. People don't say "component libr
 "visual hierarchy" — they say "make it pop" and "it looks bad on my phone". Each line below
 gives the phrases they use, then what to load.
 
-- Load one thing. Load a second only when the work genuinely overlaps.
+- Load one route. Load a second only when the work genuinely overlaps.
 - If nothing matches, say the pack doesn't cover it yet, then use the project's own
   conventions. Never invent a standard and present it as ours.
 - Never load anything speculatively, at the start of a task, or "just in case".
-- The pack advises. It has no hooks and cannot block you. Its material is checked, so when
-  you follow it, say so; when you depart from it, say why.
+- The pack advises. It has no hooks and cannot block you. Its material is checked, so when you
+  follow it, say so; when you depart from it, say why.
 
 ---
 
@@ -29,28 +29,27 @@ gives the phrases they use, then what to load.
 These cover most of what a website needs. Apply them unless the project already decides
 otherwise — a project's own tokens and conventions always win.
 
-**Hierarchy before decoration.** Every screen needs one thing the eye lands on first. If two
-things compete, nothing leads. Fix that before adding shadows, gradients or glow.
-
 **Content before either.** A page that says nothing can't be rescued by spacing. Placeholder
 copy, zero-value stats and duplicated case studies are content faults, not styling faults —
 name them before touching the design.
 
+**Hierarchy before decoration.** Every screen needs one thing the eye lands on first. If two
+things compete, nothing leads.
+
 **Two gaps, not one.** Tight spacing inside a group, generous spacing between groups. Even
 spacing everywhere reads as a form.
 
-**Fewer type sizes, bigger steps.** Three sizes with distinct jobs beat six near-identical
-ones. Body line length lands around 45 to 75 characters.
+**Fewer type sizes, bigger steps.** Three or four sizes with distinct jobs beat six
+near-identical ones. Body line length lands around 45 to 75 characters.
 
-**One accent.** Let the accent colour belong to the primary action. Everything else is
-surface or ink. Never carry meaning in colour alone.
+**One accent.** The accent colour belongs to the primary action. Everything else is surface or
+ink. Never carry meaning in colour alone.
 
 **Motion earns its place.** It shows state, cause or focus, or it doesn't exist. Short
-entrances, shorter exits, nothing longer than half a second. Honour
-`prefers-reduced-motion`.
+entrances, shorter exits, nothing longer than half a second. Honour `prefers-reduced-motion`.
 
-**Every state exists.** Loading, empty, error, disabled, focus. A screen missing its empty
-and error states isn't finished, even if the happy path looks right.
+**Every state exists.** Loading, empty, error, disabled, focus. A screen missing its empty and
+error states isn't finished, even if the happy path looks right.
 
 **Mobile is its own layout.** Not a shrunken desktop. Check the narrow width, don't infer it.
 
@@ -60,21 +59,21 @@ and error states isn't finished, even if the happy path looks right.
 
 ## The map
 
-### Look and feel
-
 | What people say | Load |
 |---|---|
-| make it pop · make it look better · make it look professional · make it more modern · it looks generic · it looks AI-made · it feels flat · it needs more personality · make it cleaner · make it less busy · it looks cheap | skill `visual-polish`, then `standards/content.md` for the claim, then `standards/visual.md` when you need exact thresholds |
-| what should this say · write the copy · this text is placeholder · there's nothing to put here · it doesn't explain what we do | `standards/content.md` |
+| make it pop · make it look better · make it look professional · it looks generic · it looks AI-made · it feels flat · make it cleaner · it looks cheap | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
+| it looks bad on my phone · broken on mobile · things overlap · the text is too small · I can't tap the buttons · it scrolls sideways · make it mobile friendly | `fix-mobile-layout`, then `standards/responsive.md` |
+| my contact form doesn't work · the form doesn't send · add a contact form · collect emails · the submit button does nothing | `wire-a-form`, then `standards/forms.md` |
+| help me rank on Google · SEO · nobody can find my site · the link preview looks bad · add meta tags | `get-found-on-google`, then `standards/seo.md` |
+| add a feature · fix the bug · refactor this · implement this | `karpathy-guidelines` |
+| pick a font · the type looks off · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
+| write the copy · better wording · error message · empty state · sounds like an AI wrote it | `wensity-ui-copy`, then `standards/content.md` |
 
-### Not written yet
+### Not covered
 
-Real requests, but the pack doesn't cover them. If a user asks for one, say so plainly and
-fall back to the project's conventions.
-
-Mobile and responsive fixes · contact forms · sign-in and accounts · payments and checkout ·
-database and CMS wiring · SEO and page metadata · speed and load times · deployment and
-domains · keyboard and screen-reader accessibility.
+Say so plainly, then fall back to the project's conventions. These stay out on purpose:
+authentication and accounts, payments and checkout, database and CMS wiring, deployment and
+domains, accessibility auditing beyond contrast and labels, whole-site performance budgets.
 
 ---
 
@@ -83,12 +82,16 @@ domains · keyboard and screen-reader accessibility.
 Before a non-trivial change — a feature, a bug fix, a refactor — load `karpathy-guidelines`.
 It covers assumptions, scope, surgical edits and how to define done.
 
-Never invent a colour, spacing value, radius, shadow or font size when the project has
-tokens. Use what's there; if there are none, propose a small scale and say you're proposing
-it.
+Before claiming a visual or responsive change is done, run `scripts/measure.mjs`. It reports
+type sizes, line length, spacing tiers, contrast failures, accent count, heading order,
+overflow and tap targets. If you couldn't run it, say so.
 
-Never add a dependency without asking, and never add one that duplicates something the
-project already has.
+Never invent a colour, spacing value, radius, shadow or font size when the project has
+tokens. Use what's there; if there are none, propose the scale in `tokens/core.tokens.json`
+and say you're proposing it.
+
+Never add a dependency without asking, and never add one that duplicates something the project
+already has.
 
 Never present an unverified claim as checked. If you didn't run it, it isn't tested.
 
@@ -96,15 +99,28 @@ Never present an unverified claim as checked. If you didn't run it, it isn't tes
 
 ## What's in the pack
 
-`visual-polish` — what people mean by "make it pop", how to diagnose which of the four
-things they actually meant, and the shapes that make a page read as generated.
+Four routes, one discipline skill, and the standards behind them.
 
-`karpathy-guidelines` — the working rules for any non-trivial code change: state your
-assumptions, build the minimum, touch only what the task needs, and define done before you
-start.
+`visual-polish` — what people mean by "make it pop", and how to diagnose which of four things
+they meant. `standards/content.md` — the claim, the placeholder tells, what counts as proof.
+`standards/visual.md` — contrast, type ratios, measure, spacing, motion, elevation.
 
-`standards/visual.md` — the thresholds behind that: contrast minimums, type scale ratios,
-measure, spacing steps, and the reasoning for each.
+`fix-mobile-layout` — overflow, targets, type, nav, in that order. `standards/responsive.md` —
+reflow, target sizes, fluid type, what not to do.
 
-`standards/content.md` — what a page has to say before its design matters: the claim, the
-placeholder tells, what counts as proof, and what to do when there's nothing to say yet.
+`wire-a-form` — find the real failure, then endpoint, validation, states, spam, the
+notification. `standards/forms.md` — labels, validation, server side, accessibility.
+
+`get-found-on-google` — titles, descriptions, structure, canonicals, share cards, structured
+data, crawling, speed. `standards/seo.md` — the same, with the reasoning.
+
+`karpathy-guidelines` — think before coding, simplicity, surgical changes, goal-driven work.
+
+`wensity-typography` — borrowed. Font choice, type scale, line height, measure, numeric
+styling. Load it whenever text itself is the problem.
+
+`wensity-ui-copy` — borrowed. The words inside the interface: buttons, labels, errors,
+empty states. It owns voice; `standards/content.md` owns the claim.
+
+`tokens/core.tokens.json` — the default scale to propose when a project has none.
+`scripts/measure.mjs` — the arithmetic behind the visual and responsive claims.

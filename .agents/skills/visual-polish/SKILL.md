@@ -39,6 +39,19 @@ what to do when there's nothing to say yet. Read it before writing any copy.
 ## Diagnose before you decorate
 
 Look at the rendered page — run it. Do not reason about the design from source code alone.
+
+Then get the numbers, because four of the five things you're about to judge have numbers
+behind them:
+
+```
+node scripts/measure.mjs <url|file>
+```
+
+It reports the distinct type sizes and the steps between them, the line length in characters,
+how many distinct section paddings the page uses, every failing contrast pair with its ratio,
+how many saturated colours are acting as accents, and the heading structure. If you can't run
+it, say so — "looks better to me" is not a measurement.
+
 Then check four things in this order. The first one that's broken is the fix; the ones after
 it are noise.
 

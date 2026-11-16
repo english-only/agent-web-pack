@@ -72,15 +72,9 @@ the markup is not enough; the person reviewing the page is looking at the page.
 
 ## Voice
 
-**Heuristic.** Plain words, short sentences, active voice. If a sentence needs reading twice,
-it isn't finished.
-
-**Heuristic.** These words usually mean nothing is being said: seamlessly, cutting-edge,
-revolutionise, unleash, empower, elevate, next-generation, game-changing. Replace them with
-the thing they're standing in for.
-
-**Heuristic.** Sentence case for headings. Title Case Everywhere reads as a generated
-template.
+Wording is owned by the `wensity-ui-copy` skill — voice, microcopy, errors, empty states,
+buttons. This file owns the claim and the proof: what the page is allowed to assert, and what
+counts as evidence for it. Load both when rewriting a page; don't restate one inside the other.
 
 ## Worked example
 
