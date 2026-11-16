@@ -1,7 +1,10 @@
 ---
 name: visual-polish
 description: Use when a user says a page looks generic, flat, cheap, AI-made or "like a template", or asks you to make it pop, make it look better, make it look professional, make it more modern, cleaner or less busy. Works out which of four things the request actually means before changing any styling.
-whenToUse: A visual quality complaint about an existing page or component, where the user hasn't named a specific defect.
+license: MIT
+metadata:
+  pack: agent-web-pack
+  version: "0.1.0"
 ---
 
 # Visual polish

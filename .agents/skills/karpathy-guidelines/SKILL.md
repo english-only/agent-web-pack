@@ -2,6 +2,10 @@
 name: karpathy-guidelines
 description: Behavioral guidelines to reduce common LLM coding mistakes. Use when writing, reviewing, or refactoring code to avoid overcomplication, make surgical changes, surface assumptions, and define verifiable success criteria.
 license: MIT
+metadata:
+  pack: agent-web-pack
+  version: "0.1.0"
+  upstream: multica-ai/andrej-karpathy-skills@2c6061
 ---
 
 # Karpathy Guidelines
