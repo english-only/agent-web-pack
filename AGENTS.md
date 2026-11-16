@@ -61,7 +61,8 @@ error states isn't finished, even if the happy path looks right.
 
 | What people say | Load |
 |---|---|
-| make it pop · make it look better · make it look professional · it looks generic · it looks AI-made · it feels flat · make it cleaner · it looks cheap | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
+| make it pop · make it look better · it looks generic · it looks AI-made · make it premium · redesign this · looks boring · make it feel expensive | `taste-engine` (the design engine), then `visual-polish` (guardrails and measurement), then `standards/inspiration.md` |
+| spacing is off · too cramped · contrast is bad · elements are misaligned · the hierarchy is wrong · something feels off | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
 | it looks bad on my phone · broken on mobile · things overlap · the text is too small · I can't tap the buttons · it scrolls sideways · make it mobile friendly | `fix-mobile-layout`, then `standards/responsive.md` |
 | my contact form doesn't work · the form doesn't send · add a contact form · collect emails · the submit button does nothing | `wire-a-form`, then `standards/forms.md` |
 | help me rank on Google · SEO · nobody can find my site · the link preview looks bad · add meta tags | `get-found-on-google`, then `standards/seo.md` |
@@ -69,7 +70,15 @@ error states isn't finished, even if the happy path looks right.
 | pick a font · the type looks off · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `wensity-ui-copy`, then `standards/content.md` |
 | keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `check-accessibility`, then `standards/accessibility.md` |
-| make it feel premium · make it look like this · give me ideas · what should this look like · more editorial | `choose-a-direction`, then `standards/inspiration.md` |
+
+### How a route works
+
+Two kinds of file, and they do different jobs. An **engine** is a borrowed third-party skill that
+decides what to make — `taste-engine` for visual direction, `wensity-typography` for type,
+`wensity-ui-copy` for words, `karpathy-guidelines` for how to change code. A **guardrail** is
+ours: the content check, the standards, and the measurement that says whether the result holds.
+Load the engine, then run the guardrail. Never let a guardrail pretend to be an engine, or an
+engine ship without being measured.
 
 ### Not covered
 
@@ -105,9 +114,13 @@ Never present an unverified claim as checked. If you didn't run it, it isn't tes
 
 Nine routes and the standards behind them.
 
-`visual-polish` — what people mean by "make it pop", and how to diagnose which of four things
-they meant. `standards/content.md` — the claim, the placeholder tells, what counts as proof.
+`visual-polish` — the guardrail for visual work: check the claim first, then measure, then fix one
+thing at a time. `standards/content.md` — the claim, the placeholder tells, what counts as proof.
 `standards/visual.md` — contrast, type ratios, measure, spacing, motion, elevation.
+
+`taste-engine` — borrowed (MIT). The design engine for "make it pop": picks a visual direction from
+named style packs and produces a genuinely visible change. Run `visual-polish` after it, not
+instead of it.
 
 `fix-mobile-layout` — overflow, targets, type, nav, in that order. `standards/responsive.md` —
 reflow, target sizes, fluid type, what not to do.

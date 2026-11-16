@@ -3,27 +3,71 @@
   "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. Both are checked against each other by scripts/check-index.mjs.",
   "routes": [
     {
-      "id": "looks-generic",
+      "id": "redesign",
       "phrases": [
         "make it pop",
         "make it look better",
         "make it look professional",
-        "make it more modern",
         "it looks generic",
         "it looks ai-made",
         "it looks like a template",
         "it feels flat",
         "it needs more personality",
         "make it cleaner",
-        "make it less busy",
         "it looks cheap",
-        "improve the design",
-        "make it prettier"
+        "make it more modern",
+        "make it premium",
+        "redesign this",
+        "restyle it",
+        "looks boring",
+        "looks samey",
+        "make it look different",
+        "make it feel expensive",
+        "give it some personality"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/visual-polish/SKILL.md" },
-        { "type": "standard", "path": "standards/content.md" },
-        { "type": "standard", "path": "standards/visual.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/taste-engine/SKILL.md"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/visual-polish/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/inspiration.md"
+        }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file> — plus before/after at the same width, which must look different."
+    },
+    {
+      "id": "polish-defect",
+      "phrases": [
+        "spacing is off",
+        "too cramped",
+        "too much whitespace",
+        "contrast is bad",
+        "hard to read",
+        "elements are misaligned",
+        "it looks unfinished",
+        "the hierarchy is wrong",
+        "fix the layout",
+        "something feels off"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/visual-polish/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/content.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/visual.md"
+        }
       ],
       "evidence": "node scripts/measure.mjs <url|file>"
     },
@@ -43,8 +87,14 @@
         "it looks weird on my phone"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/fix-mobile-layout/SKILL.md" },
-        { "type": "standard", "path": "standards/responsive.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/fix-mobile-layout/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/responsive.md"
+        }
       ],
       "evidence": "node scripts/measure.mjs <url|file> --width 390"
     },
@@ -64,8 +114,14 @@
         "the submit button does nothing"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/wire-a-form/SKILL.md" },
-        { "type": "standard", "path": "standards/forms.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/wire-a-form/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/forms.md"
+        }
       ],
       "evidence": "Submit the form yourself and read the network status."
     },
@@ -84,8 +140,14 @@
         "improve seo"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/get-found-on-google/SKILL.md" },
-        { "type": "standard", "path": "standards/seo.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/get-found-on-google/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/seo.md"
+        }
       ],
       "evidence": "node scripts/measure.mjs <url|file>; read the rendered head."
     },
@@ -99,7 +161,10 @@
         "build this"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/karpathy-guidelines/SKILL.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/karpathy-guidelines/SKILL.md"
+        }
       ],
       "evidence": "The task's own acceptance check."
     },
@@ -117,13 +182,20 @@
         "choose fonts"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/wensity-typography/SKILL.md" },
-        { "type": "standard", "path": "standards/visual.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/wensity-typography/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/visual.md"
+        }
       ],
       "evidence": "node scripts/measure.mjs <url|file> (sizes, steps, line length)"
     },
     {
-      "id": "ui-copy",      "phrases": [
+      "id": "ui-copy",
+      "phrases": [
         "write the copy",
         "the copy sounds wrong",
         "better wording",
@@ -135,8 +207,14 @@
         "what should this say"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/wensity-ui-copy/SKILL.md" },
-        { "type": "standard", "path": "standards/content.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/wensity-ui-copy/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/content.md"
+        }
       ],
       "evidence": "Read the page as a stranger: does it state what this is, for whom, and what to do next?"
     },
@@ -153,29 +231,16 @@
         "a11y"
       ],
       "load": [
-        { "type": "skill", "path": ".agents/skills/check-accessibility/SKILL.md" },
-        { "type": "standard", "path": "standards/accessibility.md" }
+        {
+          "type": "skill",
+          "path": ".agents/skills/check-accessibility/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/accessibility.md"
+        }
       ],
       "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass in the skill."
-    },
-    {
-      "id": "direction",
-      "phrases": [
-        "make it feel premium",
-        "make it look like this",
-        "give me some ideas",
-        "what should this look like",
-        "more editorial",
-        "more modern",
-        "find inspiration",
-        "design direction",
-        "make it feel expensive"
-      ],
-      "load": [
-        { "type": "skill", "path": ".agents/skills/choose-a-direction/SKILL.md" },
-        { "type": "standard", "path": "standards/inspiration.md" }
-      ],
-      "evidence": "node scripts/measure.mjs <url|file> — the direction should show up as hierarchy, spacing tiers and accent count."
     }
   ],
   "notCovered": [

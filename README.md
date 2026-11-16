@@ -13,7 +13,8 @@ Eight routes, in the user's words rather than ours:
 
 | Someone says | The agent loads |
 |---|---|
-| "make it pop", "it looks generic" | `visual-polish` + the content and visual standards |
+| "make it pop", "it looks generic", "make it premium" | `taste-engine` (design engine) + `visual-polish` (guardrails and measurement) |
+| "the spacing is off", "too cramped", "the hierarchy is wrong" | `visual-polish` + the content and visual standards |
 | "it looks bad on my phone", "it scrolls sideways" | `fix-mobile-layout` + the responsive standard |
 | "my contact form doesn't work", "add a contact form" | `wire-a-form` + the form standard |
 | "help me rank on Google", "the link preview looks bad" | `get-found-on-google` + the SEO standard |

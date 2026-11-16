@@ -25,6 +25,25 @@ around a single claim" is.
 licence governs that, not the fact that it's visible on the web. Copying an image is a licence
 question before it's a design question.
 
+## The engine and the guardrail
+
+**Policy.** Direction is decided by a borrowed engine, not by us. `taste-engine` (MIT) carries the
+style packs and the anti-slop rules; we do not rewrite them and we do not compete with them.
+
+**Policy.** Two different requests, two different behaviours. *Repair* — "the spacing is off", "it
+doesn't fit" — preserves everything and fixes the named defect. *Redesign* — "make it pop", "it
+looks generic" — replaces the look, and a change nobody can see at a glance is not a redesign.
+Refinement that splits the difference is the failure mode.
+
+**Policy.** `taste-engine` asks one style question before building. In a non-interactive run, do
+not fabricate an answer and do not stall: state the one-line product/audience read, choose the
+style that fits it, and say that you chose it provisionally. Then proceed. If the person later
+names a different style, that wins.
+
+**Policy.** Whatever the engine decides, `standards/content.md` and `scripts/measure.mjs` still
+apply. A bold direction does not excuse placeholder copy, one accent, or four failing contrast
+pairs.
+
 ## Where to look
 
 **Agent-accessible (an MCP, so the agent can search rather than guess).**
