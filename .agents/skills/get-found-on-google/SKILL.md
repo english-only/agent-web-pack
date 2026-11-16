@@ -4,7 +4,7 @@ description: Use when a user asks about search visibility or how their site look
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Get found on Google

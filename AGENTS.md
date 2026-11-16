@@ -69,6 +69,7 @@ error states isn't finished, even if the happy path looks right.
 | pick a font · the type looks off · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `wensity-ui-copy`, then `standards/content.md` |
 | keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `check-accessibility`, then `standards/accessibility.md` |
+| make it feel premium · make it look like this · give me ideas · what should this look like · more editorial | `choose-a-direction`, then `standards/inspiration.md` |
 
 ### Not covered
 
@@ -102,7 +103,7 @@ Never present an unverified claim as checked. If you didn't run it, it isn't tes
 
 ## What's in the pack
 
-Eight routes and the standards behind them.
+Nine routes and the standards behind them.
 
 `visual-polish` — what people mean by "make it pop", and how to diagnose which of four things
 they meant. `standards/content.md` — the claim, the placeholder tells, what counts as proof.
@@ -119,6 +120,10 @@ data, crawling, speed. `standards/seo.md` — the same, with the reasoning.
 
 `check-accessibility` — measurement first, then the keyboard, zoom and screen-reader pass a
 script can't do. `standards/accessibility.md` — names, structure, focus, motion, errors.
+
+`choose-a-direction` — turn "make it feel premium" into three defensible decisions instead of
+a copy of someone else's page. `standards/inspiration.md` — which references to use, what to
+take from them, and what is off limits.
 
 `karpathy-guidelines` — think before coding, simplicity, surgical changes, goal-driven work.
 

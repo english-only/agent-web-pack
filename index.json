@@ -157,6 +157,25 @@
         { "type": "standard", "path": "standards/accessibility.md" }
       ],
       "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass in the skill."
+    },
+    {
+      "id": "direction",
+      "phrases": [
+        "make it feel premium",
+        "make it look like this",
+        "give me some ideas",
+        "what should this look like",
+        "more editorial",
+        "more modern",
+        "find inspiration",
+        "design direction",
+        "make it feel expensive"
+      ],
+      "load": [
+        { "type": "skill", "path": ".agents/skills/choose-a-direction/SKILL.md" },
+        { "type": "standard", "path": "standards/inspiration.md" }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file> — the direction should show up as hierarchy, spacing tiers and accent count."
     }
   ],
   "notCovered": [

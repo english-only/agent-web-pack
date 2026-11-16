@@ -1,0 +1,86 @@
+# Inspiration and references
+
+Where to look when the question is "what should this feel like". Reference material is for
+direction, never for copying, and the distinction is the whole point of this file.
+
+- **Standard** — an external requirement.
+- **Policy** — our rule.
+- **Heuristic** — a good default with exceptions.
+
+---
+
+## The rule
+
+**Policy.** A reference tells you what decision someone made; it does not give you permission
+to make their page. Take the decision — the type scale ratio, the amount of space around the
+hero, the way the accent is used once — and rebuild it with the project's own content, tokens
+and brand. Never lift a layout wholesale, never copy copy, and never reproduce someone's
+photography.
+
+**Policy.** Three references maximum, and name what you took from each. "Make it look like
+Linear" is not a direction; "one accent used only on the primary action, and a lot of space
+around a single claim" is.
+
+**Standard.** If a reference's imagery, illustration or iconography is going to be reused, its
+licence governs that, not the fact that it's visible on the web. Copying an image is a licence
+question before it's a design question.
+
+## Where to look
+
+**Agent-accessible (an MCP, so the agent can search rather than guess).**
+
+INSPO — a curated archive of production sites with design notes, over MCP. Our default
+recommendation. Free.
+
+A1 Gallery — curated real sites with structured metadata over MCP. The alternative.
+
+Made Good Designs — a free public MCP over a large inspiration archive. Optional third.
+
+**Human-browsable (use only if the person is driving).**
+
+Land-book, Lapa Ninja, Godly, One Page Love, SiteInspire, Awwwards. Useful to a designer
+looking at a screen; not usable by an agent without scraping, which is slow, fragile and a
+terms-of-service problem. Do not scrape them.
+
+**Policy.** No MCP is required. With none installed, the agent works from the standards and
+from what the project already contains. Reference tools make a direction easier to find; they
+are never the source of a rule.
+
+## How to turn a reference into a decision
+
+**1. What is it for?** Audience, register, and the one thing the page has to achieve. A
+reference chosen before that is a mood, not a decision.
+
+**2. What is the composition doing?** Where does the eye land, how much space surrounds it,
+how many things compete. Write it in a sentence before you write any CSS.
+
+**3. What are the measurable choices?** Type sizes and the step between them, line length,
+spacing tiers, the accent and how often it appears. These translate into tokens; the rest does
+not.
+
+**4. What is the tone?** Plain, editorial, technical, warm. This decides typeface and density,
+and it should be defensible in one sentence.
+
+**5. Build with the project's tokens**, not the reference's. If the project has none, propose
+the pack's scale and say so.
+
+## Anti-patterns
+
+Copying a whole hero because it looked good in a different industry. Choosing "modern" as a
+direction, which means nothing. Stacking three references into a page that reads as three
+pages. Using a reference's exact accent on a brand that has its own. Treating a reference as
+proof that a decision is right for this audience.
+
+## Worked example
+
+*"Can it look more like this?"* — with a screenshot of a dark, spacious site.
+
+The weak response is to copy the layout: dark background, floating cards, gradient border.
+
+The useful response reads the decisions: the page has one dominant element per screen, a
+single accent used only on the primary action, and an enormous amount of space, which is what
+makes it feel calm. Those are reproducible in the existing brand without adopting its
+palette. The gradient border is decoration, and it can go.
+
+Then measure: does the rebuilt page have the same hierarchy and space, or only the same
+colours?

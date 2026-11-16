@@ -4,7 +4,7 @@ description: Behavioral guidelines to reduce common LLM coding mistakes. Use whe
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "0.1.0"
+  version: "1.0.0"
   upstream: multica-ai/andrej-karpathy-skills@2c6061
 ---
 

@@ -18,6 +18,7 @@ Eight routes, in the user's words rather than ours:
 | "my contact form doesn't work", "add a contact form" | `wire-a-form` + the form standard |
 | "help me rank on Google", "the link preview looks bad" | `get-found-on-google` + the SEO standard |
 | "keyboard users can't use it", "WCAG", "alt text is missing" | `check-accessibility` + the accessibility standard |
+| "make it feel premium", "give me ideas", "more editorial" | `choose-a-direction` + the inspiration standard |
 | "pick a font", "the type looks cramped" | `wensity-typography` (borrowed) |
 | "write the copy", "it sounds like an AI wrote it" | `wensity-ui-copy` (borrowed) |
 | "add a feature", "fix the bug", "refactor this" | `karpathy-guidelines` (borrowed) |
@@ -104,6 +105,7 @@ MIT; nothing borrowed is reworded and republished as ours.
 
 ## Status
 
-Version 0.1.0, pre-release. Eight routes, six written here and three borrowed, with a
-measurement layer behind the claims that can be measured. Not covered on purpose: auth,
-payments, CMS, deployment, databases, whole-site performance budgets.
+Version 1.0.0. Nine routes — six written here, three borrowed — with a measurement layer
+behind every claim that can be measured, two samples that pass those measurements, and a gate
+that checks the checker. Not covered on purpose: auth, payments, CMS, deployment, databases,
+whole-site performance budgets.

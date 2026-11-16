@@ -4,7 +4,7 @@ description: Use when someone says the site isn't accessible, that keyboard or s
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Check accessibility

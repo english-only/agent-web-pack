@@ -4,7 +4,7 @@ description: Use when a user says a page looks generic, flat, cheap, AI-made or 
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "0.1.0"
+  version: "1.0.0"
 ---
 
 # Visual polish

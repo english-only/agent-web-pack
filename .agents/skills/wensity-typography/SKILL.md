@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "0.1.0"
+  version: "1.0.0"
   upstream: wensity/skills@ec90193
   vendored: "2026-11-16"
 ---
