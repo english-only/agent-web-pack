@@ -33,19 +33,20 @@ holds, which does mean overruling the engine on a dozen specific points — they
 the overrule is deliberate rather than accidental.
 
 **Policy. The ladder, in order:** safety and accessibility → what the person asked for → the
-project's own design system and tokens → the style pack → the engine's defaults. The engine's
-own precedence puts the pack above project conventions. Ours does not: a project's system is
-non-negotiable, and a pack fills it rather than replacing it.
+project's own design system and tokens → the style pack → the engine's defaults. The engine states
+the same order, with one difference worth naming: it files the project's brand and the pack on the
+same rung, and we do not. A project's system is non-negotiable; a pack fills it.
 
 **Policy.** Two different requests, two different behaviours. *Repair* — "the spacing is off", "it
 doesn't fit" — preserves everything and fixes the named defect. *Redesign* — "make it pop", "it
 looks generic" — replaces the look, and a change nobody can see at a glance is not a redesign.
 Refinement that splits the difference is the failure mode.
 
-**Policy.** `taste-engine` asks one style question before building. A person present gets asked.
-In a non-interactive run, use the engine's own escape hatch — its `SKILL.md` authorises a
-provisional, reversible style — name the style you chose, and continue. Do not fabricate an
-answer and do not stall.
+**Policy.** `taste-engine` asks one style question and stops. A person present gets asked. In a
+non-interactive run, this pack grants the authorisation the engine requires: choose a provisional,
+reversible style, name it, and continue. The authority is ours, not the engine's — its `SKILL.md`
+permits an autonomous default but does not create one. Do not fabricate an answer, and do not
+stall.
 
 **Policy.** Content is checked before the style question, not after it. The engine's sequence
 puts copy at step six; its own anti-slop reference says content comes before ornament. We follow
