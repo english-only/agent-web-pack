@@ -19,7 +19,7 @@ Eleven routes, in the user's words rather than ours:
 | "it looks bad on my phone", "it scrolls sideways" | `fix-mobile-layout` + the responsive standard |
 | "my contact form doesn't work", "add a contact form" | `form-ux-skill` (borrowed) + `wire-a-form` + the form standard |
 | "help me rank on Google", "the link preview looks bad" | `seo` (borrowed) + the SEO standard |
-| "it's slow", "page speed", "core web vitals" | `core-web-vitals` + `performance` (borrowed) |
+| "it's slow", "page speed", "core web vitals" | `core-web-vitals` + `performance` (borrowed) + the performance standard |
 | "keyboard users can't use it", "WCAG" | `accessibility` (borrowed) + the accessibility standard |
 | "pick a font", "text is cramped" | `wensity-typography` (borrowed) |
 | "write the copy", "sounds like an AI wrote it" | `wensity-ui-copy` (borrowed) |

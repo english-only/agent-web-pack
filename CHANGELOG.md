@@ -63,7 +63,7 @@ The pack stopped writing its own design advice and started bridging to people wh
   load different skills and are judged differently.
 - **`AGENTS.md` states the engine/guardrail division** so a borrowed skill is never mistaken for
   a rule, or a rule for a design decision.
-- **GitHub Actions** running `verify` and `verify:full` on every push.
+- **GitHub Actions** running `verify` and `verify:full` on pushes to `master` and on pull requests.
 
 ### Changed
 

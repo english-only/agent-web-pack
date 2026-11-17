@@ -70,7 +70,7 @@ error states isn't finished, even if the happy path looks right.
 | it looks bad on my phone · broken on mobile · things overlap · I can't tap the buttons · it scrolls sideways | `fix-mobile-layout`, then `standards/responsive.md` |
 | my contact form doesn't work · the form doesn't send · add a contact form · the submit button does nothing | `form-ux-skill` (the form itself), then `wire-a-form` (getting it delivered), then `standards/forms.md` |
 | help me rank on Google · SEO · the link preview looks bad · add meta tags | `seo`, then `standards/seo.md` |
-| it's slow · takes forever to load · page speed · core web vitals | `core-web-vitals`, then `performance`, then `standards/seo.md` |
+| it's slow · takes forever to load · page speed · core web vitals | `core-web-vitals`, then `performance`, then `standards/performance.md` |
 | keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `accessibility`, then `standards/accessibility.md` |
 | pick a font · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `wensity-ui-copy`, then `standards/content.md` |
@@ -141,7 +141,7 @@ Eleven routes, built from borrowed engines and our own guardrails.
 `wire-a-form` — the endpoint contract, status codes, spam and the notification email.
 `standards/content.md` — the claim, the placeholder tells, what counts as proof.
 `standards/visual.md` — contrast, type ratios, measure, spacing, motion, elevation.
-`standards/responsive.md`, `forms.md`, `seo.md`, `accessibility.md`, `inspiration.md`.
+`standards/responsive.md`, `forms.md`, `seo.md`, `performance.md`, `accessibility.md`, `inspiration.md`.
 
 `tokens/core.tokens.json` — the default scale to propose when a project has none.
 `rulesets/thresholds.json` — the numbers `scripts/measure.mjs` enforces.

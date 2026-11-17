@@ -201,7 +201,7 @@
         },
         {
           "type": "standard",
-          "path": "standards/seo.md"
+          "path": "standards/performance.md"
         }
       ],
       "evidence": "node scripts/perf.mjs <url|file> — LCP, CLS, TTFB, transfer and JS weight; INP is unmeasured."

@@ -13,10 +13,11 @@
     "check:samples": "node scripts/measure.mjs samples/landing/index.html --seo && node scripts/measure.mjs samples/form/index.html --seo",
     "selftest": "node scripts/self-test.mjs",
     "verify": "npm run check:tokens && npm run check:skills && npm run check:index && npm run check:engine && npm run check:html",
-    "verify:full": "npm run verify && npm run check:samples && npm run check:perf && npm run selftest",
+    "verify:full": "npm run verify && npm run check:samples && npm run check:perf && npm run check:compare && npm run selftest",
     "compare": "node scripts/compare.mjs",
     "check:perf": "node scripts/perf.mjs samples/landing/index.html && node scripts/perf.mjs samples/form/index.html",
-    "perf": "node scripts/perf.mjs"
+    "perf": "node scripts/perf.mjs",
+    "check:compare": "node scripts/compare.mjs samples/landing/index.html samples/landing/index.html --out /tmp/compare-self.png | grep -q '0% of' && echo 'compare self-test ok'"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
