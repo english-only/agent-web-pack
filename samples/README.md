@@ -39,3 +39,6 @@ summary. Success replaces the form and says who replies and when.
 
 Do not copy the log fallback into production. It is a demonstration of the honest state, not a
 delivery mechanism.
+
+`scripts/test-form-sample.mjs` boots this server and checks the status codes — 200, 422 with field
+errors, a silent honeypot and a 429 — so the sample is verified rather than described.

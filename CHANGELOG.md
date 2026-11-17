@@ -27,6 +27,8 @@ permissively licensed upstream states those policies.
   copy is caught rather than discovered later.
 - **`scripts/perf.mjs`** — cold-cache LCP, CLS, TTFB, transfer and JS weight against budgets.
   The original landing fixture fails it with 17.4MB of images and 332KB of JavaScript.
+- **`scripts/test-form-sample.mjs`** boots the form sample and asserts 200, 422 with field errors,
+  a silent honeypot and a 429, so the sample is tested rather than described.
 - **The self-test now covers three fixtures**, not one: landing faults, mobile overflow and tap
   targets, and unlabelled form fields.
 - **Eight bridge rules** reconciling the engine with our standards, including the precedence
