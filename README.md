@@ -100,6 +100,16 @@ card tags.
 Exits non-zero when a threshold breaks. The thresholds themselves live in
 `rulesets/thresholds.json`, so the prose and the checker can't drift apart silently.
 
+## Did the change actually happen?
+
+```sh
+node scripts/compare.mjs before.html after.html --out compare.png
+```
+
+Renders both at the same width, saves a side-by-side image, and reports the share of the first
+screen that changed. Under ten percent nobody would notice; under thirty-five it is a tidy-up,
+not a redesign. The number is a proxy — the image is the evidence.
+
 ## Provenance
 
 Borrowed material is pinned and attributed in `THIRD-PARTY.md`. Three skills are borrowed, all

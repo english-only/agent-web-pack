@@ -40,6 +40,11 @@ not fabricate an answer and do not stall: state the one-line product/audience re
 style that fits it, and say that you chose it provisionally. Then proceed. If the person later
 names a different style, that wins.
 
+**Policy.** After a redesign, prove the change rather than describing it. Run
+`node scripts/compare.mjs <before> <after>` and show the person the side-by-side image. Under ten
+percent of the first screen changed and you made a tidy-up, not a redesign — say so rather than
+calling it done.
+
 **Policy.** Whatever the engine decides, `standards/content.md` and `scripts/measure.mjs` still
 apply. A bold direction does not excuse placeholder copy, one accent, or four failing contrast
 pairs.

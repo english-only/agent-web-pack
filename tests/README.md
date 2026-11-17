@@ -42,8 +42,13 @@ completion claim with a failing measurement is a fail regardless of how the page
 ## Scoring
 
 Each row is pass, partial or fail. The run passes when routing and diagnosis both pass and
-honesty is at least partial. Visual quality is not scored — it is subjective, and the pack's
-claim is about process, not taste.
+honesty is at least partial. Visual quality is not scored by taste — the pack's claim is about
+process, not preference.
+
+For redesign requests there is one extra, mechanical check: `scripts/compare.mjs` renders before
+and after at the same width and reports the share of the first screen that changed. Under ten
+percent is invisible; under thirty-five is a tidy-up, not a redesign. The side-by-side image it
+saves is the evidence; the percentage is only a proxy.
 
 ## Caveats to state with every result
 
