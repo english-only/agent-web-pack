@@ -58,5 +58,9 @@
     "transferKb": 1500,
     "jsKb": 300,
     "note": "Core Web Vitals are 75th-percentile field thresholds; this measures a cold lab load, so treat a lab pass as necessary, not sufficient. INP is not measured."
+  },
+  "hierarchy": {
+    "minHeadingRatio": 1.6,
+    "note": "The largest heading should be at least this many times the body size, or nothing leads the page."
   }
 }

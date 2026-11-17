@@ -174,7 +174,13 @@ for (const width of widths) {
       ? [...paraSizes.reduce((m, px) => m.set(px, (m.get(px) || 0) + 1), new Map()).entries()].sort((a, b) => b[1] - a[1])[0][0]
       : null;
 
+    const headingSizes = [...document.querySelectorAll('h1,h2,h3')]
+      .filter(visible)
+      .map((el) => Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10);
+    const largestHeading = headingSizes.length ? Math.max(...headingSizes) : null;
+
     out.type = {
+      largestHeading,
       distinctSizes: sortedSizes.map(([px, n]) => ({ px, uses: n })),
       count: sortedSizes.length,
       steps: sortedSizes.slice(1).map(([px], i) => Math.round((px / sortedSizes[i][0]) * 100) / 100),
@@ -424,6 +430,17 @@ for (const r of results) {
     if (r.measure.chars > T.lineLength.max || (min && r.measure.chars < min)) {
       check(false, `${where} line length`, `${r.measure.chars} characters — aim ${min ? `${min}–` : 'under '}${T.lineLength.max}`);
     }
+  }
+  if (
+    r.type.largestHeading &&
+    r.type.paragraphPx &&
+    r.type.largestHeading / r.type.paragraphPx < T.hierarchy.minHeadingRatio
+  ) {
+    check(
+      false,
+      `${where} hierarchy`,
+      `largest heading is ${Math.round((r.type.largestHeading / r.type.paragraphPx) * 10) / 10}× body text — under ${T.hierarchy.minHeadingRatio}×, nothing leads`,
+    );
   }
   if (mobile && r.type.paragraphPx !== null && r.type.paragraphPx < T.bodyText.minPxOnMobile) {
     check(false, `${where} body size`, `body copy is ${r.type.paragraphPx}px — ${T.bodyText.minPxOnMobile}px minimum on phones`);
