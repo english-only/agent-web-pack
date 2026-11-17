@@ -3,6 +3,38 @@
 All notable changes to this pack. Versions are semantic: routes and skill names are the
 public interface.
 
+## 1.1.0 — 2026-11-17
+
+The pack stopped writing its own design advice and started bridging to people who do it better.
+
+### Added
+
+- **`taste-engine`** (MIT, vendored, pinned `9373027`) as the redesign engine. Named style packs,
+  anti-slop audit, SEO module. "Make it pop" now routes here.
+- **`wensity-layout`** (MIT, vendored) for spacing, grids, alignment, containers and responsive
+  structure. The third Wensity skill, completing the set.
+- **A route split by intent:** redesign (visible change) versus repair (a named defect). They
+  load different skills and are judged differently.
+- **`AGENTS.md` states the engine/guardrail division** so a borrowed skill is never mistaken for
+  a rule, or a rule for a design decision.
+- **GitHub Actions** running `verify` and `verify:full` on every push.
+
+### Changed
+
+- `visual-polish` is now the guardrail and repair path: content check, diagnosis order,
+  measurement. It no longer claims to be what makes a page look different.
+- `standards/inspiration.md` gained the engine/guardrail rules, including what to do when
+  `taste-engine`'s style question can't be answered in a non-interactive run.
+
+### Removed
+
+- `choose-a-direction` — ours, and superseded by the engine.
+
+### Known limits
+
+- Impeccable (Apache 2.0) is recommended but not vendored: it ships a binary launcher.
+- `design-taste-frontend` (installed on some machines) has no licence and cannot be shipped.
+
 ## 1.0.0 — 2026-11-16
 
 First release. Nine routes, nine skills (six written here, three borrowed), a measurement

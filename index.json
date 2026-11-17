@@ -44,16 +44,14 @@
     {
       "id": "polish-defect",
       "phrases": [
-        "spacing is off",
-        "too cramped",
-        "too much whitespace",
         "contrast is bad",
         "hard to read",
-        "elements are misaligned",
         "it looks unfinished",
         "the hierarchy is wrong",
         "fix the layout",
-        "something feels off"
+        "something feels off",
+        "the hierarchy is broken",
+        "it feels unbalanced"
       ],
       "load": [
         {
@@ -70,6 +68,34 @@
         }
       ],
       "evidence": "node scripts/measure.mjs <url|file>"
+    },
+    {
+      "id": "layout-spacing",
+      "phrases": [
+        "spacing is off",
+        "too cramped",
+        "too much whitespace",
+        "elements are misaligned",
+        "things don't line up",
+        "the grid is broken",
+        "layout looks random",
+        "padding is wrong",
+        "it feels cramped",
+        "too tight",
+        "too loose",
+        "content is too wide"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/wensity-layout/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/visual.md"
+        }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file> (spacing tiers, line length, overflow)"
     },
     {
       "id": "mobile-broken",

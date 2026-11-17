@@ -62,7 +62,8 @@ error states isn't finished, even if the happy path looks right.
 | What people say | Load |
 |---|---|
 | make it pop · make it look better · it looks generic · it looks AI-made · make it premium · redesign this · looks boring · make it feel expensive | `taste-engine` (the design engine), then `visual-polish` (guardrails and measurement), then `standards/inspiration.md` |
-| spacing is off · too cramped · contrast is bad · elements are misaligned · the hierarchy is wrong · something feels off | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
+| spacing is off · too cramped · elements are misaligned · things don't line up · the grid is broken · content is too wide | `wensity-layout`, then `standards/visual.md` |
+| the hierarchy is wrong · something feels off · it feels unbalanced · it looks unfinished | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
 | it looks bad on my phone · broken on mobile · things overlap · the text is too small · I can't tap the buttons · it scrolls sideways · make it mobile friendly | `fix-mobile-layout`, then `standards/responsive.md` |
 | my contact form doesn't work · the form doesn't send · add a contact form · collect emails · the submit button does nothing | `wire-a-form`, then `standards/forms.md` |
 | help me rank on Google · SEO · nobody can find my site · the link preview looks bad · add meta tags | `get-found-on-google`, then `standards/seo.md` |
@@ -112,7 +113,7 @@ Never present an unverified claim as checked. If you didn't run it, it isn't tes
 
 ## What's in the pack
 
-Nine routes and the standards behind them.
+Ten routes and the standards behind them.
 
 `visual-polish` — the guardrail for visual work: check the claim first, then measure, then fix one
 thing at a time. `standards/content.md` — the claim, the placeholder tells, what counts as proof.
@@ -142,6 +143,9 @@ take from them, and what is off limits.
 
 `wensity-typography` — borrowed. Font choice, type scale, line height, measure, numeric
 styling. Load it whenever text itself is the problem.
+
+`wensity-layout` — borrowed. The spacing scale, grouping by distance, alignment, grids,
+containers, responsive structure and touch targets. Load it when the layout is the problem.
 
 `wensity-ui-copy` — borrowed. The words inside the interface: buttons, labels, errors,
 empty states. It owns voice; `standards/content.md` owns the claim.

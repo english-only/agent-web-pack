@@ -14,7 +14,8 @@ Eight routes, in the user's words rather than ours:
 | Someone says | The agent loads |
 |---|---|
 | "make it pop", "it looks generic", "make it premium" | `taste-engine` (design engine) + `visual-polish` (guardrails and measurement) |
-| "the spacing is off", "too cramped", "the hierarchy is wrong" | `visual-polish` + the content and visual standards |
+| "the spacing is off", "too cramped", "the grid is broken" | `wensity-layout` (borrowed) + the visual standard |
+| "the hierarchy is wrong", "something feels off" | `visual-polish` + the content and visual standards |
 | "it looks bad on my phone", "it scrolls sideways" | `fix-mobile-layout` + the responsive standard |
 | "my contact form doesn't work", "add a contact form" | `wire-a-form` + the form standard |
 | "help me rank on Google", "the link preview looks bad" | `get-found-on-google` + the SEO standard |
@@ -106,7 +107,7 @@ MIT; nothing borrowed is reworded and republished as ours.
 
 ## Status
 
-Version 1.0.0. Nine routes — six written here, three borrowed — with a measurement layer
+Version 1.1.0. Ten routes — four written here, six borrowed — with a measurement layer
 behind every claim that can be measured, two samples that pass those measurements, and a gate
 that checks the checker. Not covered on purpose: auth, payments, CMS, deployment, databases,
 whole-site performance budgets.

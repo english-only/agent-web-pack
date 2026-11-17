@@ -1,0 +1,41 @@
+name: verify
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install tooling
+        run: npm install
+
+      - name: Install the Agent Skills validator
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet skills-ref
+
+      # Token validation, skill validation, map/index agreement, sample HTML.
+      - name: Verify the pack
+        run: npm run verify
+
+      # Pulls the pinned fixture, then proves the measurement still detects known faults
+      # and that the samples break no threshold.
+      - name: Fetch the test fixture
+        run: ./fixtures/generic-landing/fetch.sh
+
+      - name: Install sample dependencies
+        working-directory: fixtures/generic-landing/.work/blue-star
+        run: npm install
+
+      - name: Measure samples and self-test the checker
+        run: npm run verify:full

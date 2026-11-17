@@ -1,6 +1,6 @@
 {
   "name": "agent-web-pack",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A source of truth for building websites well. Validation tooling only — the pack itself is plain files.",
   "license": "MIT",
