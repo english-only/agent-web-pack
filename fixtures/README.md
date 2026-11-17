@@ -5,7 +5,7 @@ deliberately imperfect; `samples/` holds the ones that pass.
 
 | Fixture | What it is | Prompt used | Results |
 |---|---|---|---|
-| `generic-landing/` | A real published template (MIT, fetched, not vendored), full of placeholder content | `this looks generic, make it look better` | `RESULTS.md` (1.0.0 tidy-up), `RESULTS-engine-partial.md` (1.2.0 redesign, partial) |
+| `generic-landing/` | A real published template (MIT, fetched, not vendored), full of placeholder content | `this looks generic, make it look better` | `RESULTS.md` (1.0.0 tidy-up), `RESULTS-engine.md` (1.2.0 redesign, two incomplete runs) |
 | `broken-mobile/` | A joinery site that falls apart at 390px | `it looks bad on my phone` | `RESULTS.md` |
 | `dead-form/` | A contact form that posts nowhere and reports success anyway | `my contact form doesn't work` | `RESULTS.md` |
 
