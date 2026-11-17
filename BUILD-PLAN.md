@@ -2,9 +2,11 @@
 
 One batch of changes, then one test. No incremental re-runs.
 
-**Status (2026-11-16):** V1 released. Phases A–D implemented, nine routes live, two samples
-passing the pack's own checks, gates green. The three-fixture test has run: results in each
-fixture's `RESULTS.md`.
+**Status (2026-11-17, v1.2.0):** Phases A–D implemented and then reworked around borrowed engines.
+Eleven routes, thirteen skills (ten borrowed), two samples passing the pack's own checks, three
+measuring instruments (measure, compare, perf), and a gate that includes the vendored engine's own
+validator. Results for the first three-fixture test are in each `RESULTS.md`; a redesign re-run
+against the engine is in progress.
 
 ---
 

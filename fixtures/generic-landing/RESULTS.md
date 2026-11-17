@@ -63,3 +63,17 @@ structurally sound page with every placeholder labelled, and that is what was de
 - The machine has global skills installed; the arm could have borrowed them. Nothing in the
   transcript suggests it did.
 - Screenshot: `after-pack-v1.png`.
+
+## Performance, measured later
+
+`scripts/perf.mjs` was added after this run, and pointed at the original template:
+
+```
+transfer    17491KB total · 332KB JS · 60KB CSS · 17048KB images
+FAIL  transfer — 17491KB — budget 1500KB
+FAIL  JavaScript — 332KB — budget 300KB
+```
+
+Seventeen megabytes of images. No design review would have found that, and neither of the runs
+above looked at it, because nothing was measuring it at the time. The route and the instrument now
+exist; the finding stands as the reason they were needed.
