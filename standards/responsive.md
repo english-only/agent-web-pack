@@ -1,6 +1,6 @@
 # Responsive standards
 
-Constraints and reasoning only. Values live in `tokens/`.
+Constraints and reasoning only. Token values live in `tokens/`; thresholds the checker reads live in `rulesets/`.
 
 - **Standard** — external requirement.
 - **Policy** — our rule.

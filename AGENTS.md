@@ -76,6 +76,7 @@ error states isn't finished, even if the happy path looks right.
 | keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `accessibility`, then `standards/accessibility.md` |
 | pick a font · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `wensity-ui-copy`, then `standards/content.md` |
+| audit my site · review this website · what should I fix first | `web-quality-audit`, then `standards/performance.md` |
 | add a feature · fix the bug · refactor this · implement this | `karpathy-guidelines` |
 
 ### How a route works
@@ -149,6 +150,6 @@ Eleven routes, built from borrowed engines and our own guardrails.
 `standards/responsive.md`, `forms.md`, `seo.md`, `performance.md`, `accessibility.md`, `inspiration.md`.
 
 `tokens/core.tokens.json` — the default scale to propose when a project has none.
-`rulesets/thresholds.json` — the numbers `scripts/measure.mjs` enforces.
+`rulesets/thresholds.json` — the numbers `scripts/measure.mjs` and `scripts/perf.mjs` enforce.
 `scripts/measure.mjs` — the arithmetic behind the visual, responsive and accessibility claims.
 `scripts/compare.mjs` — before/after at the same width, proving a redesign is visible.

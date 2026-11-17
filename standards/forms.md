@@ -1,6 +1,6 @@
 # Form standards
 
-Constraints and reasoning only. Values live in `tokens/`.
+Constraints and reasoning only. Token values live in `tokens/`; thresholds the checker reads live in `rulesets/`.
 
 - **Standard** — external requirement.
 - **Policy** — our rule.
@@ -34,7 +34,7 @@ most forms ask for something they never use.
 
 ## Validation
 
-**Policy.** Validate on submit, not on every keystroke. Typing an email address triggers a
+**Policy.** Validate on submit or on blur, never on every keystroke. Blur is not typing: the borrowed `form-ux-skill` is right that a field can be checked once the person leaves it. Typing an email address triggers a
 dozen "invalid" states before you've finished typing the local part.
 
 **Policy.** Errors are announced, tied to the field, and say how to fix it. "Invalid input"

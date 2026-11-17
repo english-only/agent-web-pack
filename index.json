@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. Both are checked against each other by scripts/check-index.mjs.",
+  "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. check-index.mjs verifies that every path resolves, every phrase is unique, every route has at least three phrases, and every skill is routed and named in AGENTS.md and README.md. It does not compare the two maps' wording.",
   "routes": [
     {
       "id": "redesign",
@@ -48,7 +48,9 @@
         "something feels off",
         "it feels unbalanced",
         "it looks unfinished",
-        "the contrast is bad"
+        "the contrast is bad",
+        "it's hard to read",
+        "hard to read the page"
       ],
       "load": [
         {
@@ -105,7 +107,6 @@
         "it scrolls sideways",
         "it's fine on desktop but not on mobile",
         "make it mobile friendly",
-        "responsive",
         "it looks weird on my phone"
       ],
       "load": [
@@ -188,7 +189,13 @@
         "load time",
         "slow on mobile",
         "lighthouse score",
-        "the site is slow"
+        "the site is slow",
+        "lcp",
+        "cls",
+        "inp",
+        "layout shift",
+        "largest contentful paint",
+        "first input"
       ],
       "load": [
         {
@@ -205,6 +212,29 @@
         }
       ],
       "evidence": "node scripts/perf.mjs <url|file> — LCP, CLS, TTFB, transfer and JS weight; INP is unmeasured."
+    },
+    {
+      "id": "site-audit",
+      "phrases": [
+        "audit my site",
+        "check my whole site",
+        "site review",
+        "how good is my website",
+        "review this website",
+        "site health check",
+        "what should i fix first"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/web-quality-audit/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/performance.md"
+        }
+      ],
+      "evidence": "node scripts/perf.mjs <url>; node scripts/measure.mjs <url> --seo"
     },
     {
       "id": "writing-code",

@@ -31,7 +31,8 @@ Both must exit zero. If a check fails, fix the cause — never weaken the check 
 
 ## Provenance
 
-- [ ] Every borrowed file appears in `THIRD-PARTY.md` with licence and commit.
+- [ ] Every borrowed file appears in `THIRD-PARTY.md` with licence and commit (enforced: `check:skills`
+      fails a vendored skill that is unrecorded or has no licence notice).
 - [ ] No borrowed asset has been silently reworded.
 - [ ] The DTCG schema's redistribution terms are confirmed before publishing.
 - [ ] No fixture ships third-party images; `fixtures/*/.work/` is gitignored.

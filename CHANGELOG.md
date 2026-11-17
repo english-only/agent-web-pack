@@ -13,8 +13,8 @@ permissively licensed upstream states those policies.
 - **`form-ux-skill`** (MIT, vendored) for form semantics, validation, localisation and error
   recovery. `wire-a-form` shrinks to the delivery bridge: endpoint contract, status codes, spam,
   the notification email, and how to verify it.
-- **`seo`, `accessibility`, `performance` and `core-web-vitals`** (MIT, Addy Osmani's
-  `web-quality-skills`, vendored as four skills). Replaces our `get-found-on-google` and
+- **`seo`, `accessibility`, `performance`, `core-web-vitals` and `web-quality-audit`** (MIT, Addy Osmani's
+  `web-quality-skills`, vendored as five skills). Replaces our `get-found-on-google` and
   `check-accessibility`, and adds a performance route the pack previously only talked about.
 - **`wensity-layout`** (MIT, vendored) for spacing, grids, alignment and responsive structure.
 - **A performance route** — "it's slow", "page speed", "core web vitals".

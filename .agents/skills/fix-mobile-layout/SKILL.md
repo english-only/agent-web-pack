@@ -4,7 +4,7 @@ description: Use when a site looks wrong on a phone — "it looks bad on mobile"
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "1.0.0"
+  version: "1.2.0"
 ---
 
 # Fix a mobile layout

@@ -4,7 +4,7 @@ description: Use after `form-ux-skill` when a form has to actually deliver — a
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Wire a form

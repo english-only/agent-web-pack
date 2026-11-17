@@ -1,6 +1,6 @@
 # SEO standards
 
-Constraints and reasoning only. Values live in `tokens/`.
+Constraints and reasoning only. Token values live in `tokens/`; thresholds the checker reads live in `rulesets/`.
 
 - **Standard** — external requirement or a platform policy that gets pages penalised.
 - **Policy** — our rule.
@@ -20,7 +20,8 @@ for having something worth finding.
 Around 50 to 60 characters keeps it readable on a phone, but there is no fixed limit: search
 engines truncate to the width of the result, so the characters that survive depend on the
 device. Our measurement fails below 20 or above 65 characters; treat that as the sanity range
-and 50–60 as the target. Front-load the meaning rather than counting characters.
+and 50–60 as the target. The borrowed `seo` skill is right that 50–60 is a linting proxy rather than
+a quality bar — the checker's band is deliberately wider, and neither number decides ranking. Front-load the meaning rather than counting characters.
 
 **Policy.** One `<meta name="description">` per page, around 120 to 155 characters, again as a
 readability guide rather than a limit. The measurement fails below 70 or above 165. It is the pitch under the result when it's used at all.

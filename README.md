@@ -19,7 +19,8 @@ Eleven routes, in the user's words rather than ours:
 | "it looks bad on my phone", "it scrolls sideways" | `fix-mobile-layout` + the responsive standard |
 | "my contact form doesn't work", "add a contact form" | `form-ux-skill` (borrowed) + `wire-a-form` + the form standard |
 | "help me rank on Google", "the link preview looks bad" | `seo` (borrowed) + the SEO standard |
-| "it's slow", "page speed", "core web vitals" | `core-web-vitals` + `performance` (borrowed) + the performance standard |
+| "it's slow", "page speed", "core web vitals", "fix LCP" | `core-web-vitals` + `performance` (borrowed) + the performance standard |
+| "audit my site", "what should I fix first" | `web-quality-audit` (borrowed) |
 | "keyboard users can't use it", "WCAG" | `accessibility` (borrowed) + the accessibility standard |
 | "pick a font", "text is cramped" | `wensity-typography` (borrowed) |
 | "write the copy", "sounds like an AI wrote it" | `wensity-ui-copy` (borrowed) |
@@ -35,7 +36,7 @@ Wensity trio for layout, type and copy, `form-ux-skill` for forms, `seo` and `ac
 `performance` for the plumbing, `karpathy-guidelines` for how to change code. A **guardrail** is
 ours and decides whether the result holds: the content check, the standards, and the measurement.
 
-Thirteen skills: ten borrowed (all MIT, pinned in `THIRD-PARTY.md`), three written here —
+Fourteen skills: eleven borrowed and pinned in `THIRD-PARTY.md`, three written here —
 `visual-polish`, `fix-mobile-layout`, `wire-a-form` — because no permissive upstream states those
 policies.
 
@@ -125,11 +126,16 @@ finding that no design review would have surfaced.
 
 ## Provenance
 
-Ten skills are borrowed, all MIT, each pinned to a commit in `THIRD-PARTY.md` and kept verbatim
-apart from frontmatter metadata. Two skills that were recommended but not vendored are recorded
-there with the reason.
+Eleven skills are borrowed, each pinned to a commit in `THIRD-PARTY.md` and kept verbatim apart from
+frontmatter metadata and, in two cases, a labelled overlay. Ten are MIT with the notice shipped
+alongside each skill; `karpathy-guidelines` declares MIT but publishes no licence file and names no
+holder, which `THIRD-PARTY-LICENSES.md` states plainly rather than papering over.
+
+Two stronger engines — Impeccable and `design-taste-frontend` — are recommended but not vendored;
+the reasons are in `standards/inspiration.md`, not in the provenance table, because they are
+alternatives rather than assets this repo ships.
 
 ## Status
 
-Version 1.2.0. Eleven routes, thirteen skills, a measurement layer, two passing samples, and a CI
-gate. Known gap: performance is taught but not measured by the pack's own tooling.
+Version 1.2.0. Twelve routes, fourteen skills, three measuring instruments, two passing samples,
+and a CI gate. Known gap: INP is not measured, because it needs real interaction.

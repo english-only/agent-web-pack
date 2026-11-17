@@ -1,6 +1,6 @@
 ---
 name: visual-polish
-description: Use when someone names a visual defect on an existing page — "the hierarchy is wrong", "something feels off", "it looks unfinished", "the contrast is bad", "it's hard to read" — and you need to check the claim before styling, then measure, then fix the one thing that is actually broken. This is the guardrail half of visual work rather than the design engine. For "make it pop" or a redesign, load the engine first and run this afterwards.
+description: Use when someone names a visual defect on an existing page — "the hierarchy is wrong", "something feels off", "it looks unfinished", "the contrast is bad", "it's hard to read" — and you need to check the claim before styling, then measure, then fix the one thing that is actually broken. This is the guardrail half of visual work rather than the design engine. When the request is for a visible change of look rather than a named defect, load the design engine first and run this afterwards.
 license: MIT
 metadata:
   pack: agent-web-pack
@@ -13,8 +13,7 @@ A visual defect is a report that something isn't doing its job. Your job is to w
 job — and to check the page makes a claim before you spend any effort making that claim look
 better.
 
-If the request is "make it pop", "it looks generic" or a redesign, this is the second half of
-that job. A design engine chooses the direction and produces the visible change; this checks
+If the request is for a new look rather than a named defect, this is the second half of that job. A design engine chooses the direction and produces the visible change; this checks
 whether the content deserves the frame, and measures whether the result holds. Do not use this
 alone to answer a redesign request: removing a shadow and adding space is not what was asked
 for.

@@ -3,7 +3,7 @@
 One batch of changes, then one test. No incremental re-runs.
 
 **Status (2026-11-17, v1.2.0):** Phases A–D implemented and then reworked around borrowed engines.
-Eleven routes, thirteen skills (ten borrowed), two samples passing the pack's own checks, three
+Twelve routes, fourteen skills (eleven borrowed), two samples passing the pack's own checks, three
 measuring instruments (measure, compare, perf), and a gate that includes the vendored engine's own
 validator. Results for the first three-fixture test are in each `RESULTS.md`; a redesign re-run
 against the engine is in progress.
@@ -27,7 +27,7 @@ three aren't, and the three are the ones that make a generated page look generat
 
 ## Capability matrix
 
-State at 1.0.0. "Partial" means the standard and the procedure exist and the evidence covers
+State at 1.2.0. "Partial" means the standard and the procedure exist and the evidence covers
 some of it, not all — usually because the rest needs a human.
 
 | Check | Standard | Procedure | Evidence | Ready |
@@ -36,7 +36,7 @@ some of it, not all — usually because the rest needs a human.
 | Hierarchy | `visual.md` | `visual-polish` step 2 | measure: type steps, accent count, spacing tiers | partial |
 | Space | `visual.md` | `visual-polish` step 3 | measure: section padding tiers | yes |
 | Type | `visual.md` | `visual-polish` + `wensity-typography` | measure: sizes, steps, characters per line | yes |
-| Contrast | `visual.md` | `visual-polish` | measure + pa11y | yes |
+| Contrast | `visual.md` | `visual-polish` | measure | yes |
 | Mobile layout | `responsive.md` | `fix-mobile-layout` | measure at 320/390: overflow, targets, body size | yes |
 | Contact form | `forms.md` | `wire-a-form` | measure: labels; manual: submit and read the status | partial |
 | SEO basics | `seo.md` | `seo` (borrowed) | measure `--seo` | yes |
@@ -50,14 +50,22 @@ it, and must say which part wasn't checked. "No" means don't build a route on it
 
 ---
 
-## What exists today
+## What exists at 1.2.0
 
-`AGENTS.md` (110 lines, nine defaults, one working route), two skills (`visual-polish`,
-`karpathy-guidelines`), two standards (`visual.md`, `content.md`), planning docs, one fixture
-with a recorded before-state, and a verification gate that checks skills and tokens.
+`AGENTS.md` is the map: twelve routes, the rules that always apply, and an explicit list of what
+the pack does not cover.
 
-Not present: a real token set, any measurement of a rendered page, an installer, an index,
-and six of the seven skills the map implies.
+Fourteen skills. Ten are borrowed and pinned — `taste-engine`, the three Wensity skills,
+`form-ux-skill`, and Addy Osmani's `seo`, `accessibility`, `performance`, `core-web-vitals` and
+`web-quality-audit`. Three are ours, because no permissive upstream states those policies:
+`visual-polish`, `fix-mobile-layout`, `wire-a-form`. One is borrowed with a labelled overlay:
+`karpathy-guidelines`.
+
+Eight standards, three instruments (`measure`, `compare`, `perf`), a sixteen-check gate with CI,
+two samples that pass all of it, and three fixtures with recorded before-states.
+
+This section used to describe a pack with one route and no tokens. It kept that text long enough
+to be false, which is why the audit that found it is recorded in `DECISIONS.md`.
 
 ---
 
@@ -68,7 +76,7 @@ Found during research, so we don't rebuild it.
 Agent Skills has a published specification and a reference validator (`agentskills` on
 PyPI). The DTCG publishes a JSON Schema for 2025.10, which is the real validator — Terrazzo's
 `check` passes invalid files and was removed. Deque publishes an official axe MCP;
-`pa11y`, `html-validate` and `unlighthouse-ci` cover the CLI side. Design skills are a crowded
+`html-validate` covers markup; `pa11y` and `unlighthouse-ci` were candidates for the CLI side, and pa11y was dropped because nothing used it. Design skills are a crowded
 field (`wensity/skills`, Vercel Labs `frontend-design`, `Dragoon0x/taste-skills`,
 `tens` of marketplace listings), so typography and UX writing get borrowed, not written.
 Design references: INSPO, A1 Gallery, Made Good Designs, Awwwards.
@@ -97,7 +105,7 @@ loads, and a printed summary of what it did.
 rejects it.
 
 Exit criterion: every row in the capability matrix that we intend to test has all three
-columns filled.
+columns filled. (Met for the routes shipped; performance is measured for the lab, not the field.)
 
 ---
 
@@ -128,9 +136,10 @@ differs.
 
 ## Phase D — The gate
 
-`npm run verify` becomes the whole thing: skills against the spec, tokens against the schema,
-fixture HTML, fixture accessibility, and the measurement script's thresholds. Non-zero exit on
-any failure, one command, no second runtime.
+`npm run verify` is the whole thing: tokens against the schema, skills against the spec, index
+against the files, links against the tree, the vendored engine against its own validator, and the
+samples' HTML. `verify:full` adds measurement, performance, comparison and the fixture self-test.
+Non-zero exit on any failure.
 
 ---
 

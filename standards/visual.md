@@ -17,9 +17,6 @@ Each rule is labelled so nobody mistakes a house preference for a legal requirem
 **Standard.** Body text needs at least 4.5:1 against its background. Large text — roughly
 24px and up, or 18.66px and up when bold — needs at least 3:1.
 
-**Policy.** The largest heading is at least 1.5 times the body size; below that nothing leads the
-page, and the measurement fails it as a hierarchy problem rather than a type problem.
-
 **Standard.** Non-text things that carry meaning need at least 3:1 against their
 surroundings: control boundaries where the boundary is what identifies the control, icons
 that convey state, chart series, focus indicators.
@@ -55,6 +52,9 @@ from more; dense data tables from less.
 **Heuristic.** Measure — the width of a line of body text — sits between 45 and 75 characters.
 Over 75 the eye loses its place returning to the margin. Under 45 the rhythm breaks.
 
+**Policy.** The largest heading is at least 1.5 times the body size. Below that nothing leads the
+page, and the measurement fails it as a hierarchy problem rather than a type problem.
+
 **Policy.** Three to five sizes with distinct jobs, and a visible step between each — the
 measurement fails a step under 1.15, because two near-identical sizes are noise rather than
 hierarchy. A sixth size is almost always a hierarchy problem wearing a type problem's clothes.
@@ -71,7 +71,8 @@ When something isn't landing, try giving it room before giving it an accent.
 
 ## Colour roles
 
-**Policy.** Four roles, not a palette: surface, ink, muted ink, accent. Every element takes one.
+**Policy.** Four roles, not a palette: surface, ink, muted ink, accent. Every element takes one,
+unless a chosen style pack needs a role of its own — see `standards/inspiration.md`.
 
 **Policy.** The accent belongs to the primary action. If three things on a screen are accented,
 none of them is the primary action. The measurement allows up to three saturated colours before

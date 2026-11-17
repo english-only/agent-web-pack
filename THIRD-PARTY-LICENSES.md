@@ -1,0 +1,72 @@
+# Third-party licences
+
+Every borrowed skill and schema, with the notice each licence requires. `THIRD-PARTY.md` records
+what was taken and from which commit; this file carries the legal text.
+
+## MIT License
+
+Applies to: `taste-engine`, `wensity-layout`, `wensity-typography`, `wensity-ui-copy`,
+`form-ux-skill`, `seo`, `accessibility`, `performance`, `core-web-vitals`, and the fixture
+template fetched by `fixtures/generic-landing/fetch.sh`.
+
+```
+MIT License
+
+Copyright (c) 2026 Taste Engine contributors            — taste-engine
+Copyright (c) 2026 Wensity Private Limited              — wensity-layout, wensity-typography, wensity-ui-copy
+Copyright (c) 2026 Achraf Ayar                          — form-ux-skill
+Copyright (c) 2026 Addy Osmani                          — seo, accessibility, performance, core-web-vitals
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## `karpathy-guidelines` — licence not verifiable
+
+The upstream repository (`multica-ai/andrej-karpathy-skills`, commit `2c6061`) declares MIT in its
+`README.md` and in `.claude-plugin/plugin.json`, but **has no licence file and names no copyright
+holder** — a check of every commit touching `LICENSE` returns none.
+
+The pack ships it because the text is valuable and the declaration is unambiguous, but it does not
+claim more than the record supports:
+
+- the skill is recorded as "declared MIT, no licence file" rather than "MIT";
+- no copyright line is invented for it, because inventing one would be a false attribution;
+- before redistributing this pack outside a private repository, confirm a licence with upstream, or
+  remove the skill.
+
+## DTCG format schema
+
+`schemas/dtcg-2025.10.schema.json` is byte-identical to the published file at
+`https://www.designtokens.org/schemas/2025.10/format.json` (sha256 `32e93b78…`), fetched 2026-11-16.
+
+The publishing repository (`design-tokens/community-group`) licenses reports under the **W3C
+Software and Document License (2015)** and test suites and other software under the **W3C 3-clause
+BSD License**. The bundled schema is a build artefact and is not classified per file; both candidate
+licences are permissive and both require the notice to travel. The full notice is in
+`schemas/LICENSE-dtcg.txt`, which ships alongside the schema.
+
+The input commit at the time of fetching was `882ebd6716abef9a46d8ef5fb12e82009d6cee2e`. The file
+is generated, so it cannot be pinned by commit; pin the input commit and the file hash instead.
+
+## Fixture template
+
+`fixtures/generic-landing` clones `spacemadev/Free-blue-star-tailwind-landing-page-template` at
+`d87c4b96` and never commits it. Its code is MIT; its bundled images are credited to Freepik by the
+template's own README and are **not** redistributed here — `.work/` is gitignored and only the
+pack's own screenshots are committed.

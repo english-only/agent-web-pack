@@ -29,7 +29,7 @@ question before it's a design question.
 
 **Policy.** Direction is decided by a borrowed engine. `taste-engine` (MIT) carries the style
 packs and the anti-slop rules; we do not rewrite them. Our layer decides whether the result
-holds, which does mean overruling the engine on eight specific points — they are listed below so
+holds, which does mean overruling the engine on a dozen specific points — they are listed below so
 the overrule is deliberate rather than accidental.
 
 **Policy. The ladder, in order:** safety and accessibility → what the person asked for → the

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "The numbers measure.mjs enforces. The standards explain why; this file holds the values so the prose and the checker cannot drift apart. Change a number here, then update the sentence that cites it.",
+  "note": "The numbers the measurement enforces: `measure.mjs` reads everything except the `performance` block, which `perf.mjs` reads. The standards explain why.",
   "contrast": {
     "body": 4.5,
     "large": 3,

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measure a rendered page. Arithmetic, not opinion.
 //
-// The standards say "three or four type sizes", "two gap tiers", "measure 45–75
+// The standards say "three to five type sizes with visible steps", "two gap tiers", "measure 45–75
 // characters", "one accent", "44px targets", "one h1". This turns each of those into a
 // number the agent has to face before it claims the work is done.
 //

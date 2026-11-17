@@ -19,8 +19,9 @@ Four kinds of file, four jobs. Keep them separate or the drift starts.
 
 - `AGENTS.md` — the map and the rules that always apply. Read on every turn by every harness, so it
   is capped: a rule needed on most jobs goes here, everything else goes somewhere else.
-- `standards/` — the opinion: constraints and reasoning. No concrete values; those live in
-  `tokens/` or `rulesets/`.
+- `standards/` — the opinion: constraints and reasoning. No token values (those live in
+  `tokens/`); a threshold may be restated for readability, but `rulesets/thresholds.json` is the
+  copy the checker reads and the two must match.
 - `.agents/skills/` — procedure. Ours are guardrails; borrowed ones are engines.
 - `tokens/`, `rulesets/`, `scripts/` — values, thresholds and instruments.
 
@@ -50,9 +51,9 @@ something in `scripts/`, or it should say it isn't.
 
 ## Changing a threshold
 
-`rulesets/thresholds.json` is the single source for numbers the measurement enforces. Change it
-there, then update the sentence in `standards/` that cites it, in the same commit. A threshold that
-exists only in prose, or only in code, is a future contradiction.
+`rulesets/thresholds.json` is the copy the checker reads. Change it there, then update the sentence
+in `standards/` that cites it, in the same commit. A threshold that exists only in prose, or only in
+code, is a future contradiction.
 
 ## Recording a decision
 
