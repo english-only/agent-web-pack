@@ -61,6 +61,13 @@ and after at the same width and reports the share of the first screen that chang
 percent is invisible; under thirty-five is a tidy-up, not a redesign. The side-by-side image it
 saves is the evidence; the percentage is only a proxy.
 
+## Tooling the agent should reach for
+
+`scripts/measure.mjs`, `scripts/compare.mjs` and `scripts/perf.mjs` each bring their own headless
+browser. An agent that starts by looking for a browser MCP or a `playwright-cli` binary will burn
+its run on that instead of the page — one run of this test did exactly that and never reached the
+edit. The skills say so, and the harness should not have to.
+
 ## Caveats to state with every result
 
 - One model, one run per fixture. Direction, not measurement.
