@@ -110,6 +110,19 @@ Renders both at the same width, saves a side-by-side image, and reports the shar
 screen that changed. Under ten percent nobody would notice; under thirty-five it is a tidy-up, not
 a redesign. The number is a proxy; the image is the evidence.
 
+## Is it slow?
+
+```sh
+node scripts/perf.mjs <url|file> [--width 390]
+```
+
+Cold-cache lab measurement: TTFB, FCP, LCP, CLS, transfer weight split by type, JS weight and DOM
+size, against the budgets in `rulesets/thresholds.json`. INP is reported as unmeasured, because it
+needs real interaction and a guess would be worse than a gap.
+
+On the original landing fixture it reports 17.4MB of images and 332KB of JavaScript — a real
+finding that no design review would have surfaced.
+
 ## Provenance
 
 Ten skills are borrowed, all MIT, each pinned to a commit in `THIRD-PARTY.md` and kept verbatim

@@ -20,6 +20,8 @@ permissively licensed upstream states those policies.
 - **A performance route** — "it's slow", "page speed", "core web vitals".
 - **`check:engine`** in the gate: the vendored `taste-engine` runs its own validator, so a broken
   copy is caught rather than discovered later.
+- **`scripts/perf.mjs`** — cold-cache LCP, CLS, TTFB, transfer and JS weight against budgets.
+  The original landing fixture fails it with 17.4MB of images and 332KB of JavaScript.
 - **Eight bridge rules** reconciling the engine with our standards, including the precedence
   ladder, content-before-style, extra colour roles, serif versus sans, and the engine's SEO module.
 
@@ -42,7 +44,8 @@ permissively licensed upstream states those policies.
 
 ### Known limits
 
-- Performance is taught by a borrowed skill but not measured by the pack's own tooling.
+- `scripts/perf.mjs` measures a cold lab load. Core Web Vitals are field metrics at the 75th
+  percentile, so a lab pass is necessary and not sufficient, and INP is not measured at all.
 - The engine asks one style question before building; in a non-interactive run the pack authorises
   a provisional choice, which is a guess the person may reject.
 

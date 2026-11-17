@@ -1,0 +1,177 @@
+#!/usr/bin/env node
+// Measure what loads and when.
+//
+//   node scripts/perf.mjs <url|file> [--width 1440] [--json]
+//
+// Reports the numbers the performance skills talk about — TTFB, FCP, LCP, CLS, transfer size,
+// JS weight — from a cold cache, at one viewport. It does not measure INP: that needs real
+// interaction, so it is reported as unmeasured rather than estimated.
+//
+// Exits non-zero when a budget in rulesets/thresholds.json is exceeded.
+
+import puppeteer from 'puppeteer';
+import { createServer } from 'node:http';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { dirname, extname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const T = JSON.parse(readFileSync(join(HERE, '..', 'rulesets', 'thresholds.json'), 'utf8')).performance ?? {};
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+};
+
+const args = process.argv.slice(2);
+const target = args.find((a, i) => !a.startsWith('--') && !args[i - 1]?.startsWith('--'));
+const jsonOut = args.includes('--json');
+const width = Number(args[args.indexOf('--width') + 1]) || 1440;
+
+if (!target) {
+  console.error('usage: node scripts/perf.mjs <url|file> [--width 1440] [--json]');
+  process.exit(2);
+}
+
+let server = null;
+let url = target;
+
+if (!/^https?:\/\//.test(target)) {
+  const file = resolve(target);
+  if (!existsSync(file)) {
+    console.error(`no such file: ${target}`);
+    process.exit(2);
+  }
+  const root = statSync(file).isDirectory() ? file : dirname(file);
+  server = createServer((req, res) => {
+    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    if (path === '/') path = '/index.html';
+    const fp = resolve(join(root, path));
+    if (!fp.startsWith(resolve(root)) || !existsSync(fp) || !statSync(fp).isFile()) {
+      res.writeHead(404).end('not found');
+      return;
+    }
+    res.writeHead(200, {
+      'content-type': MIME[extname(fp).toLowerCase()] || 'application/octet-stream',
+      'cache-control': 'no-store',
+    });
+    createReadStream(fp).pipe(res);
+  });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  url = statSync(file).isDirectory() ? `${base}/` : `${base}/${file.slice(root.length).replace(/^\//, '')}`;
+}
+
+const browser = await puppeteer.launch({ args: ['--no-sandbox', '--disable-dev-shm-usage'], headless: 'new' });
+const page = await browser.newPage();
+await page.setCacheEnabled(false);
+await page.setViewport({ width, height: 900 });
+
+// Byte counts come from CDP: header content-length is absent on streamed responses, which
+// made every local page report zero transfer.
+const bytes = { total: 0, js: 0, css: 0, img: 0, font: 0 };
+const client = await page.createCDPSession();
+await client.send('Network.enable');
+const mimeByRequest = new Map();
+client.on('Network.responseReceived', ({ requestId, response }) => {
+  mimeByRequest.set(requestId, (response.mimeType || '').toLowerCase());
+});
+client.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
+  const type = mimeByRequest.get(requestId) || '';
+  const size = Number(encodedDataLength) || 0;
+  bytes.total += size;
+  if (/javascript/.test(type)) bytes.js += size;
+  else if (/css/.test(type)) bytes.css += size;
+  else if (/^image\//.test(type)) bytes.img += size;
+  else if (/font/.test(type)) bytes.font += size;
+});
+
+// Install observers before the page runs, so LCP and CLS are captured from the first frame.
+await page.evaluateOnNewDocument(() => {
+  window.__perf = { lcp: 0, cls: 0, shifts: [] };
+  new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) window.__perf.lcp = Math.max(window.__perf.lcp, entry.startTime);
+  }).observe({ type: 'largest-contentful-paint', buffered: true });
+  new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+      if (!entry.hadRecentInput) {
+        window.__perf.cls += entry.value;
+        window.__perf.shifts.push(entry.value);
+      }
+    }
+  }).observe({ type: 'layout-shift', buffered: true });
+});
+
+await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 }).catch(() => page.goto(url, { waitUntil: 'load' }));
+await new Promise((r) => setTimeout(r, 1200));
+
+const metrics = await page.evaluate(() => {
+  const nav = performance.getEntriesByType('navigation')[0] || {};
+  const paints = performance.getEntriesByType('paint');
+  const fcp = paints.find((p) => p.name === 'first-contentful-paint')?.startTime ?? null;
+  return {
+    ttfb: nav.responseStart ? Math.round(nav.responseStart) : null,
+    domContentLoaded: nav.domContentLoadedEventEnd ? Math.round(nav.domContentLoadedEventEnd) : null,
+    load: nav.loadEventEnd ? Math.round(nav.loadEventEnd) : null,
+    fcp: fcp !== null ? Math.round(fcp) : null,
+    lcp: window.__perf ? Math.round(window.__perf.lcp) : null,
+    cls: window.__perf ? Math.round(window.__perf.cls * 1000) / 1000 : null,
+    elements: document.querySelectorAll('*').length,
+  };
+});
+
+await browser.close();
+if (server) server.close();
+
+const kb = (n) => Math.round(n / 1024);
+const findings = [];
+const check = (ok, label, detail) => findings.push({ ok: Boolean(ok), label, detail });
+
+if (T.lcpMs && metrics.lcp && metrics.lcp > T.lcpMs) {
+  check(false, 'LCP', `${metrics.lcp}ms — budget ${T.lcpMs}ms (real visits, 75th percentile)`);
+}
+if (T.cls !== undefined && metrics.cls !== null && metrics.cls > T.cls) {
+  check(false, 'CLS', `${metrics.cls} — budget ${T.cls}`);
+}
+if (T.ttfbMs && metrics.ttfb && metrics.ttfb > T.ttfbMs) {
+  check(false, 'TTFB', `${metrics.ttfb}ms — budget ${T.ttfbMs}ms`);
+}
+if (T.transferKb && kb(bytes.total) > T.transferKb) {
+  check(false, 'transfer', `${kb(bytes.total)}KB — budget ${T.transferKb}KB`);
+}
+if (T.jsKb && kb(bytes.js) > T.jsKb) {
+  check(false, 'JavaScript', `${kb(bytes.js)}KB — budget ${T.jsKb}KB`);
+}
+
+const report = { url, width, metrics, bytes, budgets: T, findings, unmeasured: ['INP (needs real interaction)'] };
+
+if (jsonOut) {
+  console.log(JSON.stringify(report, null, 2));
+} else {
+  console.log(`PERF  ${url}  (${width}px, cold cache)\n`);
+  console.log(`  TTFB        ${metrics.ttfb ?? '—'}ms`);
+  console.log(`  FCP         ${metrics.fcp ?? '—'}ms`);
+  console.log(`  LCP         ${metrics.lcp ?? '—'}ms${T.lcpMs ? `  (budget ${T.lcpMs})` : ''}`);
+  console.log(`  CLS         ${metrics.cls ?? '—'}${T.cls !== undefined ? `  (budget ${T.cls})` : ''}`);
+  console.log(`  load        ${metrics.load ?? '—'}ms`);
+  console.log(`  transfer    ${kb(bytes.total)}KB total · ${kb(bytes.js)}KB JS · ${kb(bytes.css)}KB CSS · ${kb(bytes.img)}KB images`);
+  console.log(`  DOM         ${metrics.elements} elements`);
+  console.log('  INP         not measured — it needs real interaction');
+  console.log();
+  const failed = findings.filter((f) => !f.ok);
+  if (!failed.length) console.log('No performance budget exceeded.');
+  else {
+    for (const f of failed) console.log(`FAIL  ${f.label} — ${f.detail}`);
+    console.log(`\n${failed.length} budget(s) exceeded.`);
+  }
+}
+
+process.exit(findings.some((f) => !f.ok) ? 1 : 0);

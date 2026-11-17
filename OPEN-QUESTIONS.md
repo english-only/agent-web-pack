@@ -35,6 +35,6 @@ ledger is lost work.
    A1 and Made Good Designs are researched but unrouted; a `find-direction` entry would need a
    clear rule about copying versus referencing.
 
-10. **Performance as its own route.** CWV thresholds are stated in `standards/seo.md` and
-    nothing measures them. Either add a Lighthouse-based check or say plainly that performance
-    is unmeasured.
+10. **~~Performance as its own route.~~ Resolved.** A route exists (`performance`,
+    `core-web-vitals`) and `scripts/perf.mjs` measures LCP, CLS, TTFB and weight. INP remains
+    unmeasured, and the script says so.

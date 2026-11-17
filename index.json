@@ -204,7 +204,7 @@
           "path": "standards/seo.md"
         }
       ],
-      "evidence": "Field data or Lighthouse; state which, and the device."
+      "evidence": "node scripts/perf.mjs <url|file> — LCP, CLS, TTFB, transfer and JS weight; INP is unmeasured."
     },
     {
       "id": "writing-code",

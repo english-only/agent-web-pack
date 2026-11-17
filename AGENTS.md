@@ -104,6 +104,9 @@ failures, accent count, heading order, overflow, tap targets, unlabelled fields,
 text, images without dimensions, and whether motion still runs under reduced motion. Add
 `--seo` for titles, descriptions, canonical and share cards. If you couldn't run it, say so.
 
+Before claiming a page is fast, run `scripts/perf.mjs`. It reports LCP, CLS, TTFB, transfer
+weight and JS weight against budgets. INP is not measured; say that rather than implying it is.
+
 Never invent a colour, spacing value, radius, shadow or font size when the project has
 tokens. Use what's there; if there are none, propose the scale in `tokens/core.tokens.json`
 and say you're proposing it.

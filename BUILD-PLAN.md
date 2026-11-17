@@ -40,7 +40,7 @@ some of it, not all — usually because the rest needs a human.
 | SEO basics | `seo.md` | `get-found-on-google` | measure `--seo` | yes |
 | Accessibility | `accessibility.md` | `check-accessibility` | measure + manual keyboard and zoom pass | partial |
 | Direction / taste | `inspiration.md` | `choose-a-direction` | measure reflects the decisions; judgement of fit is human | partial |
-| Performance | `seo.md` only | none | none | no |
+| Performance | `seo.md` | `performance`, `core-web-vitals` (borrowed) | `scripts/perf.mjs`: LCP, CLS, TTFB, weight | partial |
 
 A row with "yes" is testable. "Partial" means an agent can follow it and be checked on part of
 it, and must say which part wasn't checked. "No" means don't build a route on it yet.
