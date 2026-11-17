@@ -5,8 +5,8 @@ Run through this before tagging. Every line is a command or an inspection, not a
 ## Gate
 
 ```sh
-npm run verify          # tokens, skills, index, sample HTML
-npm run verify:full     # adds sample measurement and the fixture self-test
+npm run verify          # tokens, skills, index, links, engine validator, sample HTML
+npm run verify:full     # adds sample measurement, performance, comparison, fixture self-test
 ```
 
 Both must exit zero. If a check fails, fix the cause — never weaken the check to pass it.
@@ -34,7 +34,9 @@ Both must exit zero. If a check fails, fix the cause — never weaken the check 
 - [ ] Every borrowed file appears in `THIRD-PARTY.md` with licence and commit (enforced: `check:skills`
       fails a vendored skill that is unrecorded or has no licence notice).
 - [ ] No borrowed asset has been silently reworded.
-- [ ] The DTCG schema's redistribution terms are confirmed before publishing.
+- [ ] The DTCG schema ships with its W3C notice (`schemas/LICENSE-dtcg.txt`).
+- [ ] `karpathy-guidelines` still has no upstream licence file. Confirm one, or drop the skill,
+      before redistributing outside a private repository.
 - [ ] No fixture ships third-party images; `fixtures/*/.work/` is gitignored.
 
 ## Install
@@ -49,7 +51,7 @@ cd /tmp/install-check && node scripts/measure.mjs 2>&1 | head -2   # resolves, p
 
 ## Documentation
 
-- [ ] `README.md` route table matches `AGENTS.md`.
+- [ ] `README.md` route table matches `AGENTS.md` (counts are checked; wording is a human read).
 - [ ] `CHANGELOG.md` describes this version's actual changes.
 - [ ] `DECISIONS.md` has no decision that contradicts the tree.
 - [ ] `OPEN-QUESTIONS.md` contains only questions that are genuinely open.
