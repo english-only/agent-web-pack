@@ -34,8 +34,10 @@ most forms ask for something they never use.
 
 ## Validation
 
-**Policy.** Validate on submit or on blur, never on every keystroke. Blur is not typing: the borrowed `form-ux-skill` is right that a field can be checked once the person leaves it. Typing an email address triggers a
-dozen "invalid" states before you've finished typing the local part.
+**Policy.** Validate on submit or on blur, never on every keystroke. Blur is not typing: a field
+can be checked once the person leaves it, which is what the borrowed `form-ux-skill` recommends.
+Validating as they type shows a dozen "invalid" states before the local part of an email address
+is finished.
 
 **Policy.** Errors are announced, tied to the field, and say how to fix it. "Invalid input"
 is not an error message; "Enter a phone number with at least 8 digits" is.
