@@ -64,7 +64,7 @@ error states isn't finished, even if the happy path looks right.
 
 | What people say | Load |
 |---|---|
-| make it pop · make it look better · it looks generic · it looks AI-made · make it premium · redesign this · looks boring · make it feel expensive | `taste-engine` (the design engine), then `visual-polish` (guardrails and measurement), then `standards/inspiration.md` |
+| make it pop · make it look better · it looks generic · it looks AI-made · make it premium · redesign this · looks boring · make it feel expensive | `taste-engine` (the design engine), then `visual-polish` (guardrails and measurement), then `standards/inspiration.md`. The engine asks one style question — if nobody can answer, name a provisional style and continue rather than stopping |
 | the hierarchy is wrong · something feels off · it looks unfinished · the contrast is bad | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
 | spacing is off · too cramped · elements are misaligned · things don't line up · the grid is broken · fix the layout | `wensity-layout`, then `standards/visual.md` |
 | it looks bad on my phone · broken on mobile · things overlap · I can't tap the buttons · it scrolls sideways | `fix-mobile-layout`, then `standards/responsive.md` |
