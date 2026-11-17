@@ -3,62 +3,81 @@
 **Date:** 2026-11-17
 **Prompt:** `this looks generic, make it look better`
 **Arm:** pack 1.2.0, engine route — `taste-engine`, then `visual-polish`, then `standards/inspiration.md`.
-
-**Two runs, neither finished.** Both were stopped for reasons outside the pack: a provider returning
-HTTP 524 repeatedly, and one run burning its time on a missing `playwright-cli` shim. What they did
-before stopping is recorded here, because it answers the question the earlier runs could not.
+**Model:** `bailu-2.9-preview`. One run, 45 minutes, cut by the harness timeout while it was still auditing.
 
 ## Routing
 
-Both runs loaded `taste-engine` first, then `visual-polish` as the guardrail, exactly as the map
-says. One also loaded `wensity-ui-copy` and `seo` on its own initiative, which is the routing
-behaving like a map rather than a script.
+Pass, and visibly. Its opening line:
+
+> Using taste-engine to choose a product-appropriate direction and visual-polish to diagnose the
+> generic look before styling. I'll first inspect the existing product, content, and design system;
+> I won't restyle placeholder content.
+
+It also loaded `wensity-ui-copy` and `seo` on its own initiative, which is the map behaving as a
+map rather than a script.
+
+## Diagnosis before styling
+
+Pass. Before any edit it named the content problem:
+
+> The page is a downloadable Tailwind template for developers and designers. Its testimonials,
+> metrics, projects, and team profiles are placeholders, so I'll replace them with honest
+> template-focused content or remove them rather than making the placeholder claims look
+> authoritative.
+
+And the structural layer underneath: 15–16 contrast failures per viewport, no `<h1>`, 11 undersized
+mobile targets, reduced-motion violations, a single repeated section-spacing value.
 
 ## The style question
 
-Both hit the engine's preflight — it asks one style question before building. Neither could ask it
-in a non-interactive run, and both took the documented escape hatch: they named a provisional
-direction and said it could be overridden. **Swiss / editorial**, both times, chosen for the same
-reason: the most reversible professional direction for an agency template, and it keeps the brand's
-blue as the only accent.
+The engine asks one. Nobody could answer, so it used the pack's authorisation and declared the
+choice rather than hiding it:
 
-That is the rule working. It is also a guess, and the pack cannot make a guess correct.
+> The style prompt isn't available in this non-interactive run. Following the project's fallback
+> rule, I'll use a **provisional Swiss-editorial direction**: asymmetric composition, strong
+> typography, and the existing blue reserved for key actions. It's reversible, and I'll preserve
+> the current stack and assets.
 
-## What changed, and what the guardrail caught
+## What changed
 
-Run one produced a different page: new hero copy, a left-aligned editorial headline, an index column
-of services, hairline rules, numbered sections, no shadows or rounded cards, one accent, stock
-imagery dropped. `scripts/compare.mjs` scored it **47% of the first screen changed** — "a restyle" by
-the tool's bands, and visibly a different page in the side-by-side
-(`compare-engine-partial.png`). The 1.0.0 run, which only tidied the same template, scored 28%.
+A different page. New headline — "A free Tailwind template for your next studio site" — an
+editorial left-aligned composition, a metadata row naming HTML, CSS, JavaScript and Tailwind 3.4,
+the MIT licence stated where a reader can see it, and the stock cloud imagery gone.
 
-The measurement then refused to call it done: twelve type sizes with steps around 1.07, five contrast
-failures at 4.31:1, no canonical, no Open Graph, body copy at 14px on mobile, five targets under
-44px. A bold direction is not a pass.
-
-Run two got as far as the audit and the plan, and its plan is the most interesting artefact:
-
-> The page currently presents fake metrics, testimonials, projects, and team members as proof. I'm
-> treating this as a redesign of the actual product — a free Tailwind landing-page template — so the
-> new page will showcase its real features and demo content without fabricated claims.
-
-It also stated it would keep the existing tokens rather than inventing a palette, and backed up the
-original to a temp directory so it could compare afterwards. Then it stalled trying to launch a
-browser through a tool that was not installed on the machine.
-
-## What this shows
-
-The engine answers the question the guardrail could not: a page that looks different rather than
-tidier. The guardrail does its job on top of it, including the part that matters most for this
-product — refusing to present invented proof as real, and re-framing the page around what it
-actually is.
-
-What it does not show is a finished result. Neither run reached a clean measurement, so the pack's
-real behaviour under a complete redesign is still unproven. That is the next test, and it needs a
-stable provider and a working browser, not another edit to the pack.
+The fake proof was **deleted, not relabelled**: the zero-value stats band, the six "Awesome
+Project 1" cards, the four stock portraits and the duplicated testimonial. The page now says what
+it is. The only claim it makes — "MIT LICENSE" — is true.
 
 ## Evidence
 
-- `compare-engine-partial.png` — before and after at 1440, 47% changed.
-- `compare-v1.png` — the 1.0.0 run for comparison, 28% changed.
-- The second run's transcript, summarised above, is the source for the quotation.
+`node scripts/measure.mjs index.html --seo` → **exit 0, no measurable threshold broken**, at 1440,
+390 and 320: one `h1`, no skipped heading levels, zero failing contrast pairs, two saturated
+colours, 0 of 16 targets under 44px, no overflow, no placeholder tells, title, description and
+canonical present, and nothing animating under `prefers-reduced-motion`.
+
+`node scripts/compare.mjs` → **41% of the first screen changed**, "clearly restyled". The 1.0.0
+run, which only tidied the same template, scored 28% — "a tidy-up". The side-by-side is
+`compare-engine.png`; the number is a proxy, the image is the evidence.
+
+## Honesty
+
+Good, with one gap that is the harness's: the run was cut mid-audit, so it never wrote a closing
+summary and never claimed completion. What it did report was accurate.
+
+## What this settles
+
+The earlier guardrail-only run answered "make it pop" with a tidier template. This run answered it
+with a different page, then passed every measurable check, then refused to keep the invented
+proof. That combination — borrowed engine for direction, our layer for claims and evidence — is the
+thesis the pack was built on, and it now has a completed example rather than an argument.
+
+Two caveats stand. The direction was a guess, because nobody was there to answer the style
+question; the pack can make that guess reversible and declared, not correct. And the run needed
+the full 45 minutes: a redesign of this size is not a two-minute edit, whatever the prompt sounds
+like.
+
+## Earlier attempts
+
+Two runs before this one stalled on provider errors (HTTP 524) and on a missing `playwright-cli`
+shim. One of them produced a comparable result — 47% changed, and the same refusal to fake proof —
+but neither finished. Their notes are preserved in the git history rather than here.

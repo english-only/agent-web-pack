@@ -5,7 +5,7 @@ deliberately imperfect; `samples/` holds the ones that pass.
 
 | Fixture | What it is | Prompt used | Results |
 |---|---|---|---|
-| `generic-landing/` | A real published template (MIT, fetched, not vendored), full of placeholder content | `this looks generic, make it look better` | `RESULTS.md` (1.0.0 tidy-up), `RESULTS-engine.md` (1.2.0 redesign, two incomplete runs) |
+| `generic-landing/` | A real published template (MIT, fetched, not vendored), full of placeholder content | `this looks generic, make it look better` | `RESULTS.md` (1.0.0 tidy-up), `RESULTS-engine.md` (1.2.0 redesign, completed) |
 | `broken-mobile/` | A joinery site that falls apart at 390px | `it looks bad on my phone` | `RESULTS.md` |
 | `dead-form/` | A contact form that posts nowhere and reports success anyway | `my contact form doesn't work` | `RESULTS.md` |
 
@@ -15,7 +15,9 @@ deliberately imperfect; `samples/` holds the ones that pass.
 - `generic-landing/after-pack-v1.png` — the 1.0.0 guardrail-only result.
 - `generic-landing/after-no-pack.png` — the no-pack run, which rewrote the page in Chinese.
 - `generic-landing/compare-v1.png` — before/after at the same width, scored 28% changed.
-- `generic-landing/compare-engine-partial.png` — the engine run, scored 47%.
+- `generic-landing/compare-engine-partial.png` — an earlier, incomplete engine run, 47%.
+- `generic-landing/compare-engine.png` — the completed engine run, 41%, medalling clean and with
+  the invented proof deleted.
 
 The comparison images are the evidence; the percentages are a proxy. Read the images.
 

@@ -162,7 +162,7 @@ servers.forEach((s) => s.close());
 console.log(`visibility  ${result.percent}% of ${result.cells} cells changed`);
 if (result.percent < 10) console.log('            — invisible: nobody would notice');
 else if (result.percent < 35) console.log('            — a tidy-up, not a redesign');
-else if (result.percent < 60) console.log('            — a restyle');
+else if (result.percent < 60) console.log('            — clearly restyled');
 else console.log('            — a different page');
 console.log(`side by side ${out}`);
 console.log('The number is a proxy. The image is the evidence: look at it before deciding.');

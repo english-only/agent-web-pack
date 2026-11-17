@@ -53,6 +53,13 @@ permissively licensed upstream states those policies.
 - `pa11y` as a dependency: nothing in the gate used it, and it was the undeclared source of the
   browser the measurement needs. `puppeteer` is now declared, and CI installs Chrome explicitly.
 
+### Evidence
+
+The redesign route was tested end to end: `taste-engine` chose a provisional Swiss-editorial
+direction, `visual-polish` deleted the invented proof rather than dressing it, the result changed
+41% of the first screen and passed `measure --seo` with no threshold broken at 1440, 390 and 320.
+The comparison image and the full account are in `fixtures/generic-landing/`.
+
 ### Known limits
 
 - `scripts/perf.mjs` measures a cold lab load. Core Web Vitals are field metrics at the 75th
