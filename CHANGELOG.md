@@ -27,6 +27,8 @@ permissively licensed upstream states those policies.
 
 ### Changed
 
+- The vendored engine is the default for redesign. Other installed engines are used only when the
+  person asks for one, so behaviour does not change with whatever happens to be on the machine.
 - `visual-polish` is now unambiguously the guardrail: its description no longer claims the redesign
   phrases, so it and the engine stop firing on the same request.
 - `wensity-ui-copy` gained a labelled pack overlay: sample names and numbers are labelled in the
