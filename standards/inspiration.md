@@ -27,18 +27,42 @@ question before it's a design question.
 
 ## The engine and the guardrail
 
-**Policy.** Direction is decided by a borrowed engine, not by us. `taste-engine` (MIT) carries the
-style packs and the anti-slop rules; we do not rewrite them and we do not compete with them.
+**Policy.** Direction is decided by a borrowed engine. `taste-engine` (MIT) carries the style
+packs and the anti-slop rules; we do not rewrite them. Our layer decides whether the result
+holds, which does mean overruling the engine on four specific points — they are listed below so
+the overrule is deliberate rather than accidental.
+
+**Policy. The ladder, in order:** safety and accessibility → what the person asked for → the
+project's own design system and tokens → the style pack → the engine's defaults. The engine's
+own precedence puts the pack above project conventions. Ours does not: a project's system is
+non-negotiable, and a pack fills it rather than replacing it.
 
 **Policy.** Two different requests, two different behaviours. *Repair* — "the spacing is off", "it
 doesn't fit" — preserves everything and fixes the named defect. *Redesign* — "make it pop", "it
 looks generic" — replaces the look, and a change nobody can see at a glance is not a redesign.
 Refinement that splits the difference is the failure mode.
 
-**Policy.** `taste-engine` asks one style question before building. In a non-interactive run, do
-not fabricate an answer and do not stall: state the one-line product/audience read, choose the
-style that fits it, and say that you chose it provisionally. Then proceed. If the person later
-names a different style, that wins.
+**Policy.** `taste-engine` asks one style question before building. A person present gets asked.
+In a non-interactive run, use the engine's own escape hatch — its `SKILL.md` authorises a
+provisional, reversible style — name the style you chose, and continue. Do not fabricate an
+answer and do not stall.
+
+**Policy.** Content is checked before the style question, not after it. The engine's sequence
+puts copy at step six; its own anti-slop reference says content comes before ornament. We follow
+the reference, not the sequence.
+
+**Policy.** A style pack may use more than the four colour roles when its identity depends on it —
+Art Deco's three metals, for example — but every pair still has to clear the contrast minimums,
+and the extra roles need to be a decision the person agreed to, not a side effect.
+
+**Policy.** The engine's canonical seven-section landing template governs its own showcase pages.
+A product page follows its content; deleting a section is allowed.
+
+**Policy.** Gradient, metallic or clipped text is measured at its lightest and darkest stops.
+If both don't clear 4.5:1, the treatment isn't used.
+
+**Policy.** No font is loaded from a host, and no stock image is used, without asking. A named
+face or photo in a pack is a proposal.
 
 **Policy.** After a redesign, prove the change rather than describing it. Run
 `node scripts/compare.mjs <before> <after>` and show the person the side-by-side image. Under ten

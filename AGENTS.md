@@ -16,6 +16,9 @@ Match the **user's words**, not our file names. People don't say "component libr
 gives the phrases they use, then what to load.
 
 - Load one route. Load a second only when the work genuinely overlaps.
+- **Before loading a design engine, check the claim.** If the copy is placeholder, say so first.
+  An engine will happily restyle a page that says nothing, and then the styling makes the
+  emptiness look deliberate.
 - If nothing matches, say the pack doesn't cover it yet, then use the project's own
   conventions. Never invent a standard and present it as ours.
 - Never load anything speculatively, at the start of a task, or "just in case".

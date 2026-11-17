@@ -218,8 +218,14 @@ for (const width of widths) {
     // ---------- contrast ----------
     const failures = [];
     let skipped = 0;
+    let gradientText = 0;
     for (const el of texts) {
       const cs = getComputedStyle(el);
+      // Clipped-background text (gradients, metallic fills) cannot be sampled from a flat
+      // colour. Count it so the agent has to check the lightest and darkest stop by hand.
+      if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text') {
+        gradientText++;
+      }
       const fg = parseColor(cs.color);
       if (!fg) continue;
       const bgRes = effectiveBg(el);
@@ -243,7 +249,7 @@ for (const width of widths) {
         });
       }
     }
-    out.contrast = { failures: failures.slice(0, 12), failureCount: failures.length, skipped };
+    out.contrast = { failures: failures.slice(0, 12), failureCount: failures.length, skipped, gradientText };
 
     // ---------- accent discipline (painted properties, not just text colour) ----------
     const accents = new Map();
@@ -487,6 +493,9 @@ if (jsonOut) {
     console.log(`  measure   ${r.measure ? `${r.measure.chars} chars, ${r.measure.outOfRange} block(s) out of range` : 'no long paragraphs'}`);
     console.log(`  spacing   ${r.spacing.count} section padding(s): ${r.spacing.distinctSectionPaddings.join(', ') || '—'}${r.spacing.ratio ? ` (ratio ${r.spacing.ratio})` : ''}`);
     console.log(`  contrast  ${r.contrast.failureCount} failing pair(s)${r.contrast.skipped ? `, ${r.contrast.skipped} skipped over imagery` : ''}`);
+    if (r.contrast.gradientText) {
+      console.log(`            ${r.contrast.gradientText} gradient/clipped text element(s) — not measurable, check both stops by hand`);
+    }
     for (const f of r.contrast.failures.slice(0, 4)) {
       console.log(`            ${f.ratio}:1 (needs ${f.need}) "${f.text}"`);
     }
