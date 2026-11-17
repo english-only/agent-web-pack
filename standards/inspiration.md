@@ -32,7 +32,6 @@ packs and the anti-slop rules; we do not rewrite them. Our layer decides whether
 holds, which does mean overruling the engine on eight specific points — they are listed below so
 the overrule is deliberate rather than accidental.
 
-
 **Policy. The ladder, in order:** safety and accessibility → what the person asked for → the
 project's own design system and tokens → the style pack → the engine's defaults. The engine's
 own precedence puts the pack above project conventions. Ours does not: a project's system is
@@ -59,8 +58,9 @@ and the extra roles need to be a decision the person agreed to, not a side effec
 **Policy.** The engine's canonical seven-section landing template governs its own showcase pages.
 A product page follows its content; deleting a section is allowed.
 
-**Policy.** Gradient, metallic or clipped text is measured at its lightest and darkest stops.
-If both don't clear 4.5:1, the treatment isn't used.
+**Policy.** Gradient, metallic or clipped text must be checked at its lightest and darkest stops.
+The measurement counts such elements and tells you it cannot sample them; if both stops don't
+clear 4.5:1, the treatment isn't used.
 
 **Policy.** No font is loaded from a host, and no stock image is used, without asking. A named
 face or photo in a pack is a proposal.
