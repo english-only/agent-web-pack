@@ -67,7 +67,10 @@ rulesets/        the thresholds the measurement enforces
 scripts/         measurement, comparison and validation
 samples/         two pages that pass the pack's own checks
 fixtures/        test pages with a recorded before-state
-schemas/         vendored DTCG 2025.10 schema
+schemas/         vendored DTCG 2025.10 schema, with its licence notice
+CONTRIBUTING.md  how to vendor, route and verify a change
+THIRD-PARTY.md            what was borrowed, from which commit
+THIRD-PARTY-LICENSES.md   the notices those licences require
 ```
 
 ## Verify

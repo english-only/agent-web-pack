@@ -127,30 +127,11 @@ Never present an unverified claim as checked. If you didn't run it, it isn't tes
 
 ## What's in the pack
 
-Thirteen routes, built from borrowed engines and our own guardrails.
+Thirteen routes over fourteen skills. Eleven are borrowed engines — `taste-engine` (direction),
+the three Wensity skills (layout, type, copy), `form-ux-skill`, and Addy Osmani's `seo`,
+`accessibility`, `performance`, `core-web-vitals`, `web-quality-audit` — plus `karpathy-guidelines`
+for how to change code. Three are our guardrails: `visual-polish`, `fix-mobile-layout`,
+`wire-a-form`. `README.md` lists every file; `THIRD-PARTY.md` records every pin and licence.
 
-**Borrowed engines** (vendored, pinned, MIT unless noted):
-
-`taste-engine` — visual direction and style packs. The redesign engine.
-`wensity-layout` — spacing scale, grouping, alignment, grids, containers, responsive structure.
-`wensity-typography` — font choice, type scale, line height, measure, numeric styling.
-`wensity-ui-copy` — the words inside the interface: buttons, labels, errors, empty states.
-`form-ux-skill` — form domain modelling, semantics, validation, localisation, error recovery.
-`seo` — search visibility: titles, canonicals, structured data, sitemaps, CWV.
-`accessibility` — WCAG 2.2 audit and fixes, criterion by criterion.
-`performance` and `core-web-vitals` — load time, LCP, INP, CLS, field versus lab evidence.
-`karpathy-guidelines` — how to change code without overreaching.
-
-**Our guardrails** (written here, because they are policy no upstream states):
-
-`visual-polish` — check the claim first, then measure, then fix one thing at a time.
-`fix-mobile-layout` — the ordered repair for a page that breaks on a phone.
-`wire-a-form` — the endpoint contract, status codes, spam and the notification email.
-`standards/content.md` — the claim, the placeholder tells, what counts as proof.
-`standards/visual.md` — contrast, type ratios, measure, spacing, motion, elevation.
-`standards/responsive.md`, `forms.md`, `seo.md`, `performance.md`, `accessibility.md`, `inspiration.md`.
-
-`tokens/core.tokens.json` — the default scale to propose when a project has none.
-`rulesets/thresholds.json` — the numbers `scripts/measure.mjs` and `scripts/perf.mjs` enforce.
-`scripts/measure.mjs` — the arithmetic behind the visual, responsive and accessibility claims.
-`scripts/compare.mjs` — before/after at the same width, proving a redesign is visible.
+The instruments are `scripts/measure.mjs`, `scripts/compare.mjs` and `scripts/perf.mjs`, with
+their numbers in `rulesets/thresholds.json`.
