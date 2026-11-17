@@ -61,4 +61,36 @@ if (missing.length) {
   process.exit(1);
 }
 
-console.log(`✓ self-test: ${expected.length} known faults detected on the fixture`);
+// Two more fixtures, so the detector is proven across more than one kind of fault.
+const extra = [
+  ['fixtures/broken-mobile/index.html', '--width', '390', ['390px overflow', '390px tap targets']],
+  ['fixtures/dead-form/index.html', '--width', '1440', ['1440px form labels']],
+];
+
+for (const [file, flag, value, labels] of extra) {
+  let out;
+  try {
+    out = execFileSync('node', ['scripts/measure.mjs', file, flag, value, '--json'], {
+      encoding: 'utf8',
+      maxBuffer: 32 * 1024 * 1024,
+    });
+  } catch (err) {
+    out = err.stdout;
+  }
+  let report2;
+  try {
+    report2 = JSON.parse(out);
+  } catch {
+    console.error(`✖ ${file}: measure produced no parseable output`);
+    process.exit(1);
+  }
+  const found2 = new Set(report2.findings.filter((f) => !f.ok).map((f) => f.label));
+  const missing2 = labels.filter((l) => !found2.has(l));
+  if (missing2.length) {
+    for (const m of missing2) console.error(`✖ ${file}: expected finding not reported: ${m}`);
+    process.exit(1);
+  }
+}
+
+console.log(`✓ self-test: ${expected.length} known faults detected on the landing fixture`);
+console.log(`✓ self-test: mobile overflow and form labels detected on their fixtures`);

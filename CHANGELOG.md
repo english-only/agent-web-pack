@@ -22,6 +22,8 @@ permissively licensed upstream states those policies.
   copy is caught rather than discovered later.
 - **`scripts/perf.mjs`** — cold-cache LCP, CLS, TTFB, transfer and JS weight against budgets.
   The original landing fixture fails it with 17.4MB of images and 332KB of JavaScript.
+- **The self-test now covers three fixtures**, not one: landing faults, mobile overflow and tap
+  targets, and unlabelled form fields.
 - **Eight bridge rules** reconciling the engine with our standards, including the precedence
   ladder, content-before-style, extra colour roles, serif versus sans, and the engine's SEO module.
 
