@@ -18,6 +18,8 @@ permissively licensed upstream states those policies.
   `check-accessibility`, and adds a performance route the pack previously only talked about.
 - **`wensity-layout`** (MIT, vendored) for spacing, grids, alignment and responsive structure.
 - **A performance route** — "it's slow", "page speed", "core web vitals".
+- **`check:links`** in the gate: every relative link in the pack's own markdown must resolve, which
+  is the lesson the vendored engine taught by shipping references without their files.
 - **`check:engine`** in the gate: the vendored `taste-engine` runs its own validator, so a broken
   copy is caught rather than discovered later.
 - **`scripts/perf.mjs`** — cold-cache LCP, CLS, TTFB, transfer and JS weight against budgets.
