@@ -17,7 +17,7 @@ Each rule is labelled so nobody mistakes a house preference for a legal requirem
 **Standard.** Body text needs at least 4.5:1 against its background. Large text — roughly
 24px and up, or 18.66px and up when bold — needs at least 3:1.
 
-**Policy.** The largest heading is at least 1.6 times the body size; below that nothing leads the
+**Policy.** The largest heading is at least 1.5 times the body size; below that nothing leads the
 page, and the measurement fails it as a hierarchy problem rather than a type problem.
 
 **Standard.** Non-text things that carry meaning need at least 3:1 against their
