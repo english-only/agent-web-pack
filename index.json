@@ -13,7 +13,10 @@
         "make a website for my business",
         "new landing page",
         "i need a website",
-        "build a page"
+        "build a page",
+        "make a portfolio site",
+        "build a dashboard",
+        "make me a homepage"
       ],
       "load": [
         {
@@ -52,7 +55,11 @@
         "looks samey",
         "make it look different",
         "make it feel expensive",
-        "give it some personality"
+        "give it some personality",
+        "it looks old",
+        "it looks dated",
+        "make it stand out",
+        "it looks like every other site"
       ],
       "load": [
         {
@@ -110,7 +117,11 @@
         "padding is wrong",
         "too tight",
         "too loose",
-        "fix the layout"
+        "fix the layout",
+        "the spacing is weird",
+        "there's too much space",
+        "it feels cramped",
+        "the margins are wrong"
       ],
       "load": [
         {
@@ -136,7 +147,9 @@
         "it scrolls sideways",
         "it's fine on desktop but not on mobile",
         "make it mobile friendly",
-        "it looks weird on my phone"
+        "it looks weird on my phone",
+        "it's broken on my phone",
+        "it doesn't fit on the screen"
       ],
       "load": [
         {
