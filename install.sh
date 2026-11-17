@@ -115,12 +115,15 @@ if [ -x "$PACK/.venv/bin/agentskills" ]; then
   say "$ok skill(s) valid, $fail invalid"
   [ "$fail" -eq 0 ] || exit 1
 else
-  say "skipped skill validation — .venv not present (python3 -m venv .venv && .venv/bin/pip install skills-ref)"
+  say "WARNING: skill validation skipped — .venv not present. Run python3 -m venv .venv && .venv/bin/pip install skills-ref, then re-run."
 fi
 
-for f in "$TARGET/AGENTS.md" "$TARGET/CLAUDE.md" "$TARGET/.claude/skills" "$TARGET/.agents/skills"; do
-  [ -e "$f" ] && say "resolves: ${f#"$TARGET"/}" || { say "missing: $f"; exit 1; }
+missing=0
+for f in "$TARGET/AGENTS.md" "$TARGET/CLAUDE.md" "$TARGET/.claude/skills" "$TARGET/.agents/skills" \
+         "$TARGET/standards" "$TARGET/tokens" "$TARGET/rulesets" "$TARGET/scripts" "$TARGET/schemas"; do
+  if [ -e "$f" ]; then say "resolves: ${f#"$TARGET"/}"; else say "missing: ${f#"$TARGET"/}"; missing=$((missing + 1)); fi
 done
+[ "$missing" -eq 0 ] || { echo "  $missing link(s) missing — the pack references them by relative path."; exit 1; }
 
 echo
 echo "Done. $made change(s), $skipped left alone."

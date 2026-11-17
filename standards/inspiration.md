@@ -29,8 +29,9 @@ question before it's a design question.
 
 **Policy.** Direction is decided by a borrowed engine. `taste-engine` (MIT) carries the style
 packs and the anti-slop rules; we do not rewrite them. Our layer decides whether the result
-holds, which does mean overruling the engine on four specific points — they are listed below so
+holds, which does mean overruling the engine on eight specific points — they are listed below so
 the overrule is deliberate rather than accidental.
+
 
 **Policy. The ladder, in order:** safety and accessibility → what the person asked for → the
 project's own design system and tokens → the style pack → the engine's defaults. The engine's
@@ -63,6 +64,19 @@ If both don't clear 4.5:1, the treatment isn't used.
 
 **Policy.** No font is loaded from a host, and no stock image is used, without asking. A named
 face or photo in a pack is a proposal.
+
+**Policy.** When a style pack and a typography rule disagree, the pack wins only if the person
+chose that style. Art Deco asks for serif display faces and tracked capitals; `wensity-typography`
+says sans only. Both are right in their own frame: with a chosen direction, follow the direction;
+with no direction, follow the typography rule.
+
+**Policy.** The engine's responsive floor (equal card heights, never an orphan card) is about its
+own showcase grids. On a product page, deleting a weak card beats stretching three to fit, and
+`wensity-layout`'s "equal heights only for equal content" is the rule that applies.
+
+**Policy.** The engine's built-in SEO module is for its showcase pages. For a real site, use the
+`seo` skill and `standards/seo.md`, and check with `measure.mjs --seo`; don't let two owners give
+the page two different titles.
 
 **Policy.** After a redesign, prove the change rather than describing it. Run
 `node scripts/compare.mjs <before> <after>` and show the person the side-by-side image. Under ten

@@ -19,6 +19,11 @@ jobs:
       - name: Install tooling
         run: npm install
 
+      # measure.mjs and compare.mjs drive a real browser. Puppeteer is a declared dependency,
+      # so fetch its Chrome explicitly rather than relying on an install script.
+      - name: Install Chrome for the measurement
+        run: npx puppeteer browsers install chrome
+
       - name: Install the Agent Skills validator
         run: |
           python3 -m venv .venv

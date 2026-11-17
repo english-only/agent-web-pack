@@ -65,15 +65,16 @@ error states isn't finished, even if the happy path looks right.
 | What people say | Load |
 |---|---|
 | make it pop · make it look better · it looks generic · it looks AI-made · make it premium · redesign this · looks boring · make it feel expensive | `taste-engine` (the design engine), then `visual-polish` (guardrails and measurement), then `standards/inspiration.md` |
-| spacing is off · too cramped · elements are misaligned · things don't line up · the grid is broken · content is too wide | `wensity-layout`, then `standards/visual.md` |
-| the hierarchy is wrong · something feels off · it feels unbalanced · it looks unfinished | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
-| it looks bad on my phone · broken on mobile · things overlap · the text is too small · I can't tap the buttons · it scrolls sideways · make it mobile friendly | `fix-mobile-layout`, then `standards/responsive.md` |
-| my contact form doesn't work · the form doesn't send · add a contact form · collect emails · the submit button does nothing | `wire-a-form`, then `standards/forms.md` |
-| help me rank on Google · SEO · nobody can find my site · the link preview looks bad · add meta tags | `get-found-on-google`, then `standards/seo.md` |
-| add a feature · fix the bug · refactor this · implement this | `karpathy-guidelines` |
-| pick a font · the type looks off · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
+| the hierarchy is wrong · something feels off · it looks unfinished · the contrast is bad | `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
+| spacing is off · too cramped · elements are misaligned · things don't line up · the grid is broken · fix the layout | `wensity-layout`, then `standards/visual.md` |
+| it looks bad on my phone · broken on mobile · things overlap · I can't tap the buttons · it scrolls sideways | `fix-mobile-layout`, then `standards/responsive.md` |
+| my contact form doesn't work · the form doesn't send · add a contact form · the submit button does nothing | `form-ux-skill` (the form itself), then `wire-a-form` (getting it delivered), then `standards/forms.md` |
+| help me rank on Google · SEO · the link preview looks bad · add meta tags | `seo`, then `standards/seo.md` |
+| it's slow · takes forever to load · page speed · core web vitals | `core-web-vitals`, then `performance`, then `standards/seo.md` |
+| keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `accessibility`, then `standards/accessibility.md` |
+| pick a font · text is cramped · line height · typography | `wensity-typography`, then `standards/visual.md` |
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `wensity-ui-copy`, then `standards/content.md` |
-| keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `check-accessibility`, then `standards/accessibility.md` |
+| add a feature · fix the bug · refactor this · implement this | `karpathy-guidelines` |
 
 ### How a route works
 
@@ -116,43 +117,30 @@ Never present an unverified claim as checked. If you didn't run it, it isn't tes
 
 ## What's in the pack
 
-Ten routes and the standards behind them.
+Eleven routes, built from borrowed engines and our own guardrails.
 
-`visual-polish` — the guardrail for visual work: check the claim first, then measure, then fix one
-thing at a time. `standards/content.md` — the claim, the placeholder tells, what counts as proof.
+**Borrowed engines** (vendored, pinned, MIT unless noted):
+
+`taste-engine` — visual direction and style packs. The redesign engine.
+`wensity-layout` — spacing scale, grouping, alignment, grids, containers, responsive structure.
+`wensity-typography` — font choice, type scale, line height, measure, numeric styling.
+`wensity-ui-copy` — the words inside the interface: buttons, labels, errors, empty states.
+`form-ux-skill` — form domain modelling, semantics, validation, localisation, error recovery.
+`seo` — search visibility: titles, canonicals, structured data, sitemaps, CWV.
+`accessibility` — WCAG 2.2 audit and fixes, criterion by criterion.
+`performance` and `core-web-vitals` — load time, LCP, INP, CLS, field versus lab evidence.
+`karpathy-guidelines` — how to change code without overreaching.
+
+**Our guardrails** (written here, because they are policy no upstream states):
+
+`visual-polish` — check the claim first, then measure, then fix one thing at a time.
+`fix-mobile-layout` — the ordered repair for a page that breaks on a phone.
+`wire-a-form` — the endpoint contract, status codes, spam and the notification email.
+`standards/content.md` — the claim, the placeholder tells, what counts as proof.
 `standards/visual.md` — contrast, type ratios, measure, spacing, motion, elevation.
-
-`taste-engine` — borrowed (MIT). The design engine for "make it pop": picks a visual direction from
-named style packs and produces a genuinely visible change. Run `visual-polish` after it, not
-instead of it.
-
-`fix-mobile-layout` — overflow, targets, type, nav, in that order. `standards/responsive.md` —
-reflow, target sizes, fluid type, what not to do.
-
-`wire-a-form` — find the real failure, then endpoint, validation, states, spam, the
-notification. `standards/forms.md` — labels, validation, server side, accessibility.
-
-`get-found-on-google` — titles, descriptions, structure, canonicals, share cards, structured
-data, crawling, speed. `standards/seo.md` — the same, with the reasoning.
-
-`check-accessibility` — measurement first, then the keyboard, zoom and screen-reader pass a
-script can't do. `standards/accessibility.md` — names, structure, focus, motion, errors.
-
-`choose-a-direction` — turn "make it feel premium" into three defensible decisions instead of
-a copy of someone else's page. `standards/inspiration.md` — which references to use, what to
-take from them, and what is off limits.
-
-`karpathy-guidelines` — think before coding, simplicity, surgical changes, goal-driven work.
-
-`wensity-typography` — borrowed. Font choice, type scale, line height, measure, numeric
-styling. Load it whenever text itself is the problem.
-
-`wensity-layout` — borrowed. The spacing scale, grouping by distance, alignment, grids,
-containers, responsive structure and touch targets. Load it when the layout is the problem.
-
-`wensity-ui-copy` — borrowed. The words inside the interface: buttons, labels, errors,
-empty states. It owns voice; `standards/content.md` owns the claim.
+`standards/responsive.md`, `forms.md`, `seo.md`, `accessibility.md`, `inspiration.md`.
 
 `tokens/core.tokens.json` — the default scale to propose when a project has none.
 `rulesets/thresholds.json` — the numbers `scripts/measure.mjs` enforces.
 `scripts/measure.mjs` — the arithmetic behind the visual, responsive and accessibility claims.
+`scripts/compare.mjs` — before/after at the same width, proving a redesign is visible.

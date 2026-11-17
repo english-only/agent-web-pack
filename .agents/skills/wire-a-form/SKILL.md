@@ -1,89 +1,89 @@
 ---
 name: wire-a-form
-description: Use when a user asks for a contact form, a signup or newsletter form, a booking request, or says their form doesn't work — "my contact form doesn't send", "the form is broken", "I'm not getting the emails", "add a contact form", "collect emails", "let people get in touch". Covers the browser side, the endpoint, validation on both sides, spam, and what the notification must contain.
+description: Use after `form-ux-skill` when a form has to actually deliver — a contact or enquiry form that posts nowhere, an endpoint that returns 200 on failure, a form nobody receives, spam arriving, or a notification email that is unusable. Covers the endpoint contract, status codes, spam protection and the message the owner receives. Load `form-ux-skill` for the fields, validation and accessibility; load this for getting the data out.
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Wire a form
 
-"Add a contact form" is a front-end request that fails in the back end. Most broken forms on
-the web have working markup and nowhere for the data to go, or an endpoint that returns 200
-whatever happens.
+`form-ux-skill` owns the form: fields, labels, validation, error recovery, accessibility. This
+owns the part between the button and the inbox, which is where most broken forms actually fail.
 
-## Find the actual failure first
+## Find the failure before changing anything
 
-If a form already exists, do not restyle it. Submit it and watch the network request: what
-URL, what status, what body. Three failures cover almost everything.
+Submit the form and watch the network request. Three cases cover almost everything.
 
-**Nothing is sent.** The submit handler calls `preventDefault` and then does nothing, or the
-form has no `action` and no handler. The button looks fine and posts nowhere.
+**Nothing is sent.** The handler calls `preventDefault` and posts nowhere, or the form has no
+`action` and no handler.
 
-**Something is sent and nothing happens.** The endpoint returns 200 for every case, including
-failure, so the UI shows success while the message goes nowhere.
+**Something is sent and nothing happens.** The endpoint returns 200 for every outcome, so the UI
+reports success while the message disappears. `fetch` only rejects on network failure — a 404 or
+a 500 still resolves, and a `.catch()` will never fire.
 
-**Something throws.** The request fails, the promise rejects, and the catch block swallows it.
-The person sees a spinner then the original form, with no explanation.
+**Something throws.** The promise rejects and the catch swallows it. The person sees a spinner,
+then the form again, with no explanation.
 
-Name which one it is before writing code. Fixing the CSS of a form that posts nowhere is a
-waste of the person's afternoon.
+Say which one it is before writing code.
 
-## Build order
+## The endpoint contract
 
-**1. The endpoint.** A route that accepts the request, validates the input, sends the
-notification, and returns a status that reflects what happened — 200 on success, 422 on
-invalid input with the field errors, 429 when rate limited, 500 when the send fails. Never 200
-on failure.
+**Policy.** Return a status that reflects what happened: 200 on success, 422 with per-field
+errors on invalid input, 429 when rate-limited, 500 when delivery fails. Never 200 on failure.
 
-**2. Validation, both sides.** The browser validates for speed; the server validates because
-the browser can be bypassed in about four seconds. Limit every field's length, check the
-types, and reject unknown fields. Escape anything that lands in an email body or a database.
+**Policy.** Validate everything again on the server. The browser is a courtesy; the endpoint is
+public and unauthenticated, which makes it the most attacked surface on most small sites.
 
-**3. States.** Idle, submitting, success, error with the person's data still in the fields.
-Success replaces the form and says what happens next — who replies, roughly when, to which
-address. Error says what went wrong and whether retrying will help.
+**Policy.** Cap every field's length, check types, reject unknown fields, and escape anything
+that reaches an email body or a database.
 
-**4. Labels.** Every field has a real `<label for>`. A placeholder is not a label: it
-disappears on focus and isn't reliably announced. Use it for an example of the format.
+**Policy.** Rate limit by IP and session, and reject submissions that arrive faster than a person
+can type. Log rejections without logging what was submitted.
 
-**5. Spam.** A honeypot field plus a timing check stops most bots. Rate limit by IP. Reach for
-a CAPTCHA only when abuse is real, because it taxes every honest person to stop a few bots.
+**Heuristic.** A honeypot field plus a timing check stops most bots without taxing every honest
+person with a CAPTCHA.
 
-**6. The email.** It has to be usable on a phone at a glance: the person's name and address, a
-reply-to that actually replies, the message as plain text, the time, and every field value.
-Not a JSON dump, and not a link that expires.
+## The notification
 
-## What good looks like
+**Policy.** Deliver through a maintained library or a provider. Don't hand-roll SMTP: it is a TLS
+state machine with authentication, encoding and retry rules, and every line is a security surface.
 
-Fewer fields than you think. One column. Validate on submit, not on every keystroke. Errors
-next to the field and summarised at the top with links to each one. The first invalid field
-takes focus on a failed submit. The submit button is a real `<button type="submit">` with a
-pending state that is announced, not just a spinner.
+**Policy.** If no provider is configured, write the message to a log and say clearly that email is
+not wired. That is honest and testable; a fake success is neither.
 
-Related fields that share a name — a set of radio buttons — go in a `<fieldset>` with a
-`<legend>`, because otherwise a screen reader reads four options with no question.
+**Policy.** The owner's email must be usable on a phone at a glance: who it's from, a reply-to
+that actually replies, the message as plain text, the time, and every field value. Not a JSON
+dump, not a link that expires.
+
+**Policy.** If the submitter gave an address, they get an acknowledgement saying what happens
+next. It is also the honest way to confirm the form worked.
+
+## Verify it, don't assume it
+
+**Policy.** Submit the form yourself, read the status and the body, and check the received
+message. Test the failure path with a deliberately rejected value. "It should work now" is not a
+test.
+
+**Policy.** If you can't reach an endpoint or a mail provider, leave the form in a visibly
+non-working state that says so. A convincing fake is worse than an unfinished form.
 
 ## Worked example
 
 *"My contact form doesn't send."*
 
-The weak fix is to swap the `button` for `type="submit"` and remove the handler. Now it does a
-full page POST to a static host and lands on a 405 page, which the owner reads as "still
-broken" but differently.
+The weak fix is to swap in `type="submit"` and remove the handler. Now it posts to a static host
+and lands on a 405 page, which the owner reads as differently broken.
 
-What was actually wrong: the handler called `preventDefault`, posted to a URL that returns
-404, and treated any resolved promise as success. The response body said "Not found" and the
-UI said "Thanks, we'll be in touch."
+What was actually wrong: the handler posted to a URL that returns 404, and treated any resolved
+promise as success. The response said "Not found"; the UI said "Thanks, we'll be in touch."
 
-The fix, in order: point the request at a real endpoint; make the UI read the status rather
-than the promise; return 422 with field errors from the server; keep the typed values on
-error; add the honeypot; then format the notification email.
+Fix order: point the request at a real endpoint, make the UI read the status rather than the
+promise, return 422 with field errors, keep the typed values on error, add the honeypot, then
+format the notification.
 
 ## When to stop
 
-Stop when you have submitted the form yourself, seen the success state, received the email,
-and seen the failure path with a deliberately rejected value. "It should work now" is not a
-test. If there's no endpoint you can reach, say so and leave the form in a clearly-labelled
-non-working state rather than a convincing fake.
+Stop when you have submitted it, seen success, received the message, and seen the failure path.
+If delivery isn't wired, say which part is missing and where it is configured.

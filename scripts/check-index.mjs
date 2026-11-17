@@ -42,12 +42,16 @@ for (const route of index.routes ?? []) {
 }
 
 const skillDirs = readdirSync('.agents/skills').filter((n) => statSync(join('.agents/skills', n)).isDirectory());
+const readme = readFileSync('README.md', 'utf8');
 for (const dir of skillDirs) {
   if (!routed.has(join('.agents/skills', dir))) {
     problems.push(`skill "${dir}" exists but no route loads it`);
   }
   if (!map.includes(dir)) {
     problems.push(`skill "${dir}" is routed but AGENTS.md never mentions it`);
+  }
+  if (!readme.includes(dir)) {
+    problems.push(`skill "${dir}" is routed but README never mentions it`);
   }
 }
 

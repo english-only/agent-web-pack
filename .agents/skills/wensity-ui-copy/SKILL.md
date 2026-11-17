@@ -185,3 +185,15 @@ When building a design without real content, write content that looks real:
 - [ ] Sample content is specific, varied in length, and contains no invented
       proof.
 - [ ] Icon-only controls and meaningful images have accessible text.
+
+---
+
+## Pack overlay
+
+This part is ours, not upstream.
+
+**Sample content is labelled, never presented as real.** Where this skill suggests realistic
+examples — a person's name, a price, an invoice number — that is right for a prototype and wrong
+for anything a visitor will see. In this pack, invented names, numbers, testimonials and logos are
+labelled in the page itself, or removed. `standards/content.md` decides which: it owns the claim
+and the proof, and it outranks this skill on anything a person could mistake for a fact.

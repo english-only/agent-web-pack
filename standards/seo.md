@@ -19,10 +19,11 @@ for having something worth finding.
 **Policy.** One `<title>` per page, unique across the site, describing that specific page.
 Around 50 to 60 characters keeps it readable on a phone, but there is no fixed limit: search
 engines truncate to the width of the result, so the characters that survive depend on the
-device. Front-load the meaning rather than counting characters.
+device. Our measurement fails below 20 or above 65 characters; treat that as the sanity range
+and 50–60 as the target. Front-load the meaning rather than counting characters.
 
 **Policy.** One `<meta name="description">` per page, around 120 to 155 characters, again as a
-readability guide rather than a limit. It is the pitch under the result when it's used at all.
+readability guide rather than a limit. The measurement fails below 70 or above 165. It is the pitch under the result when it's used at all.
 Google doesn't document it as a ranking signal, and it replaces a missing or useless one with
 text lifted from the page.
 

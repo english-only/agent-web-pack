@@ -1,16 +1,23 @@
 ---
 name: visual-polish
-description: Use when a user says a page looks generic, flat, cheap, AI-made or "like a template", or asks you to make it pop, make it look better, make it look professional, make it more modern, cleaner or less busy. Works out which of four things the request actually means before changing any styling.
+description: Use when someone names a visual defect on an existing page — "the hierarchy is wrong", "something feels off", "it looks unfinished", "the contrast is bad", "it's hard to read" — and you need to check the claim before styling, then measure, then fix the one thing that is actually broken. This is the guardrail half of visual work rather than the design engine. For "make it pop" or a redesign, load the engine first and run this afterwards.
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "1.0.0"
+  version: "1.2.0"
 ---
 
 # Visual polish
 
-"Make it pop" is not a styling instruction. It's a report that something isn't doing its
-job. Your job is to work out which job.
+A visual defect is a report that something isn't doing its job. Your job is to work out which
+job — and to check the page makes a claim before you spend any effort making that claim look
+better.
+
+If the request is "make it pop", "it looks generic" or a redesign, this is the second half of
+that job. A design engine chooses the direction and produces the visible change; this checks
+whether the content deserves the frame, and measures whether the result holds. Do not use this
+alone to answer a redesign request: removing a shadow and adding space is not what was asked
+for.
 
 ## Check the claim before the styling
 

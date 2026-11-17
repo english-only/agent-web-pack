@@ -52,8 +52,9 @@ from more; dense data tables from less.
 **Heuristic.** Measure — the width of a line of body text — sits between 45 and 75 characters.
 Over 75 the eye loses its place returning to the margin. Under 45 the rhythm breaks.
 
-**Policy.** Three or four sizes with distinct jobs. A fifth size is almost always a hierarchy
-problem wearing a type problem's clothes.
+**Policy.** Three to five sizes with distinct jobs, and a visible step between each — the
+measurement fails a step under 1.15, because two near-identical sizes are noise rather than
+hierarchy. A sixth size is almost always a hierarchy problem wearing a type problem's clothes.
 
 ## Space
 
@@ -70,7 +71,8 @@ When something isn't landing, try giving it room before giving it an accent.
 **Policy.** Four roles, not a palette: surface, ink, muted ink, accent. Every element takes one.
 
 **Policy.** The accent belongs to the primary action. If three things on a screen are accented,
-none of them is the primary action.
+none of them is the primary action. The measurement allows up to three saturated colours before
+failing — room for a dark UI colour and one state colour, not for three accents.
 
 **Standard.** Colour never carries meaning alone. Error, success and required fields all need
 a second signal — an icon, a label, a shape.

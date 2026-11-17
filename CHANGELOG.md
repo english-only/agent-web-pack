@@ -3,6 +3,49 @@
 All notable changes to this pack. Versions are semantic: routes and skill names are the
 public interface.
 
+## 1.2.0 — 2026-11-17
+
+Almost everything that can be borrowed now is borrowed. Three skills remain ours, because no
+permissively licensed upstream states those policies.
+
+### Added
+
+- **`form-ux-skill`** (MIT, vendored) for form semantics, validation, localisation and error
+  recovery. `wire-a-form` shrinks to the delivery bridge: endpoint contract, status codes, spam,
+  the notification email, and how to verify it.
+- **`seo`, `accessibility`, `performance` and `core-web-vitals`** (MIT, Addy Osmani's
+  `web-quality-skills`, vendored as four skills). Replaces our `get-found-on-google` and
+  `check-accessibility`, and adds a performance route the pack previously only talked about.
+- **`wensity-layout`** (MIT, vendored) for spacing, grids, alignment and responsive structure.
+- **A performance route** — "it's slow", "page speed", "core web vitals".
+- **`check:engine`** in the gate: the vendored `taste-engine` runs its own validator, so a broken
+  copy is caught rather than discovered later.
+- **Eight bridge rules** reconciling the engine with our standards, including the precedence
+  ladder, content-before-style, extra colour roles, serif versus sans, and the engine's SEO module.
+
+### Changed
+
+- `visual-polish` is now unambiguously the guardrail: its description no longer claims the redesign
+  phrases, so it and the engine stop firing on the same request.
+- `wensity-ui-copy` gained a labelled pack overlay: sample names and numbers are labelled in the
+  page, and `standards/content.md` outranks it on anything a reader could mistake for fact.
+- Thresholds and prose aligned: type sizes three to five (steps ≥ 1.15), accent tolerance stated,
+  SEO title and description ranges matched to the checker.
+- `taste-engine` is vendored whole, tests included, so its upstream validator passes and none of
+  its internal links dangle.
+
+### Removed
+
+- `get-found-on-google` and `check-accessibility` — superseded by the borrowed skills above.
+- `pa11y` as a dependency: nothing in the gate used it, and it was the undeclared source of the
+  browser the measurement needs. `puppeteer` is now declared, and CI installs Chrome explicitly.
+
+### Known limits
+
+- Performance is taught by a borrowed skill but not measured by the pack's own tooling.
+- The engine asks one style question before building; in a non-interactive run the pack authorises
+  a provisional choice, which is a guess the person may reject.
+
 ## 1.1.0 — 2026-11-17
 
 The pack stopped writing its own design advice and started bridging to people who do it better.

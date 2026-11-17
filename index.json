@@ -39,19 +39,16 @@
           "path": "standards/inspiration.md"
         }
       ],
-      "evidence": "node scripts/measure.mjs <url|file> — plus before/after at the same width, which must look different."
+      "evidence": "node scripts/compare.mjs before.html after.html — the side-by-side must look different; node scripts/measure.mjs <url|file>"
     },
     {
       "id": "polish-defect",
       "phrases": [
-        "contrast is bad",
-        "hard to read",
-        "it looks unfinished",
         "the hierarchy is wrong",
-        "fix the layout",
         "something feels off",
-        "the hierarchy is broken",
-        "it feels unbalanced"
+        "it feels unbalanced",
+        "it looks unfinished",
+        "the contrast is bad"
       ],
       "load": [
         {
@@ -78,12 +75,11 @@
         "elements are misaligned",
         "things don't line up",
         "the grid is broken",
-        "layout looks random",
+        "content is too wide",
         "padding is wrong",
-        "it feels cramped",
         "too tight",
         "too loose",
-        "content is too wide"
+        "fix the layout"
       ],
       "load": [
         {
@@ -142,6 +138,10 @@
       "load": [
         {
           "type": "skill",
+          "path": ".agents/skills/form-ux-skill/SKILL.md"
+        },
+        {
+          "type": "skill",
           "path": ".agents/skills/wire-a-form/SKILL.md"
         },
         {
@@ -149,7 +149,7 @@
           "path": "standards/forms.md"
         }
       ],
-      "evidence": "Submit the form yourself and read the network status."
+      "evidence": "Submit the form yourself: read the status, the body, and the received message."
     },
     {
       "id": "search-visibility",
@@ -168,14 +168,43 @@
       "load": [
         {
           "type": "skill",
-          "path": ".agents/skills/get-found-on-google/SKILL.md"
+          "path": ".agents/skills/seo/SKILL.md"
         },
         {
           "type": "standard",
           "path": "standards/seo.md"
         }
       ],
-      "evidence": "node scripts/measure.mjs <url|file>; read the rendered head."
+      "evidence": "node scripts/measure.mjs <url|file> --seo"
+    },
+    {
+      "id": "performance",
+      "phrases": [
+        "it's slow",
+        "takes forever to load",
+        "page speed",
+        "pagespeed",
+        "core web vitals",
+        "load time",
+        "slow on mobile",
+        "lighthouse score",
+        "the site is slow"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/core-web-vitals/SKILL.md"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/performance/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/seo.md"
+        }
+      ],
+      "evidence": "Field data or Lighthouse; state which, and the device."
     },
     {
       "id": "writing-code",
@@ -259,14 +288,14 @@
       "load": [
         {
           "type": "skill",
-          "path": ".agents/skills/check-accessibility/SKILL.md"
+          "path": ".agents/skills/accessibility/SKILL.md"
         },
         {
           "type": "standard",
           "path": "standards/accessibility.md"
         }
       ],
-      "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass in the skill."
+      "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass."
     }
   ],
   "notCovered": [
