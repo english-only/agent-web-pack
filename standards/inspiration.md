@@ -65,6 +65,25 @@ terms-of-service problem. Do not scrape them.
 from what the project already contains. Reference tools make a direction easier to find; they
 are never the source of a rule.
 
+## Optional engines already on the machine
+
+**Policy.** If a stronger design engine is installed in the harness, it wins for redesign work.
+Check, in this order, and use the first one present:
+
+`impeccable` — its `bolder`, `louder`, `overdrive` and `redesign` commands are the most
+directed answer to "make it pop". Apache 2.0, but it ships a downloading launcher, so the pack
+recommends it rather than vendoring it.
+
+`design-taste-frontend` — strong anti-slop direction, but it carries no licence file, so it is
+never vendored here. It is fine to use when it happens to be installed; do not redistribute it.
+
+`taste-engine` — the pack's own default, and what the route loads when nothing better is
+present.
+
+**Policy.** Whichever engine runs, the guardrail does not change: the content check, the
+standards, and `scripts/measure.mjs`. State which engine you used, so the result is
+reproducible.
+
 ## How to turn a reference into a decision
 
 **1. What is it for?** Audience, register, and the one thing the page has to achieve. A
