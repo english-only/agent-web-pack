@@ -39,9 +39,9 @@ some of it, not all — usually because the rest needs a human.
 | Contrast | `visual.md` | `visual-polish` | measure + pa11y | yes |
 | Mobile layout | `responsive.md` | `fix-mobile-layout` | measure at 320/390: overflow, targets, body size | yes |
 | Contact form | `forms.md` | `wire-a-form` | measure: labels; manual: submit and read the status | partial |
-| SEO basics | `seo.md` | `get-found-on-google` | measure `--seo` | yes |
-| Accessibility | `accessibility.md` | `check-accessibility` | measure + manual keyboard and zoom pass | partial |
-| Direction / taste | `inspiration.md` | `choose-a-direction` | measure reflects the decisions; judgement of fit is human | partial |
+| SEO basics | `seo.md` | `seo` (borrowed) | measure `--seo` | yes |
+| Accessibility | `accessibility.md` | `accessibility` (borrowed) | measure + manual keyboard and zoom pass | partial |
+| Direction / taste | `inspiration.md` | `taste-engine` (borrowed) | `compare.mjs` proves the change; judgement of fit is human | partial |
 | Performance | `seo.md` | `performance`, `core-web-vitals` (borrowed) | `scripts/perf.mjs`: LCP, CLS, TTFB, weight | partial |
 
 A row with "yes" is testable. "Partial" means an agent can follow it and be checked on part of
@@ -111,8 +111,8 @@ mobile layout. Backed by new measurement: horizontal overflow, tap target sizes,
 `wire-a-form` — the most common real job, and the first genuine test of the middle-end claim:
 validation, the endpoint, spam, success and error states, what the notification email needs.
 
-`get-found-on-google` — titles, descriptions, one h1, structured data, sitemap, share
-previews. Cheap, valuable, largely checkable with existing tools.
+`seo` (borrowed) — titles, descriptions, canonicals, structured data, sitemap, share previews.
+Replaced our own version in 1.2.0.
 
 Each one ships with its standard, its procedure and its evidence, or it doesn't ship.
 
