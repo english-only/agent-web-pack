@@ -106,6 +106,9 @@ failures, accent count, heading order, overflow, tap targets, unlabelled fields,
 text, images without dimensions, and whether motion still runs under reduced motion. Add
 `--seo` for titles, descriptions, canonical and share cards. If you couldn't run it, say so.
 
+Before claiming a redesign landed, run `scripts/compare.mjs <before> <after>` and show the
+side-by-side. Under ten percent of the first screen changed is a tidy-up, not a redesign.
+
 Before claiming a page is fast, run `scripts/perf.mjs`. It reports LCP, CLS, TTFB, transfer
 weight and JS weight against budgets. INP is not measured; say that rather than implying it is.
 
