@@ -3,7 +3,7 @@
 One batch of changes, then one test. No incremental re-runs.
 
 **Status (2026-11-17, v1.2.0):** Phases A–D implemented and then reworked around borrowed engines.
-Twelve routes, fourteen skills (eleven borrowed), two samples passing the pack's own checks, three
+Thirteen routes, fourteen skills (eleven borrowed), two samples passing the pack's own checks, three
 measuring instruments (measure, compare, perf), and a gate that includes the vendored engine's own
 validator. Results for the first three-fixture test are in each `RESULTS.md`; a redesign re-run
 against the engine is in progress.
@@ -52,7 +52,7 @@ it, and must say which part wasn't checked. "No" means don't build a route on it
 
 ## What exists at 1.2.0
 
-`AGENTS.md` is the map: twelve routes, the rules that always apply, and an explicit list of what
+`AGENTS.md` is the map: thirteen routes, the rules that always apply, and an explicit list of what
 the pack does not cover.
 
 Fourteen skills. Ten are borrowed and pinned — `taste-engine`, the three Wensity skills,

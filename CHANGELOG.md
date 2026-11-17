@@ -17,7 +17,10 @@ permissively licensed upstream states those policies.
   `web-quality-skills`, vendored as five skills). Replaces our `get-found-on-google` and
   `check-accessibility`, and adds a performance route the pack previously only talked about.
 - **`wensity-layout`** (MIT, vendored) for spacing, grids, alignment and responsive structure.
-- **A performance route** — "it's slow", "page speed", "core web vitals".
+- **A performance route** — "it's slow", "page speed", "core web vitals" — and a site-audit route
+  for "audit my site" and "what should I fix first".
+- **A build route** — "build me a landing page", "add a hero", "add a pricing section". The engine
+  chooses direction, the content standard sets the claim first.
 - **`check:links`** in the gate: every relative link in the pack's own markdown must resolve, which
   is the lesson the vendored engine taught by shipping references without their files.
 - **`check:engine`** in the gate: the vendored `taste-engine` runs its own validator, so a broken

@@ -3,6 +3,35 @@
   "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. check-index.mjs verifies that every path resolves, every phrase is unique, every route has at least three phrases, and every skill is routed and named in AGENTS.md and README.md. It does not compare the two maps' wording.",
   "routes": [
     {
+      "id": "build-page",
+      "phrases": [
+        "build me a landing page",
+        "build a website",
+        "create a new page",
+        "add a hero",
+        "add a pricing section",
+        "make a website for my business",
+        "new landing page",
+        "i need a website",
+        "build a page"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/taste-engine/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/content.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/visual.md"
+        }
+      ],
+      "evidence": "node scripts/measure.mjs <url|file> --seo, then node scripts/compare.mjs against the previous page if there is one"
+    },
+    {
       "id": "redesign",
       "phrases": [
         "make it pop",

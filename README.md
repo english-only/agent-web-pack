@@ -9,10 +9,11 @@ It advises. It has no hooks and cannot block an edit.
 
 ## What it covers
 
-Eleven routes, in the user's words rather than ours:
+Thirteen routes, in the user's words rather than ours:
 
 | Someone says | The agent loads |
 |---|---|
+| "build me a landing page", "I need a website" | `taste-engine` + the content and visual standards |
 | "make it pop", "it looks generic", "make it premium" | `taste-engine` (design engine) + `visual-polish` (guardrails) |
 | "the hierarchy is wrong", "something feels off" | `visual-polish` + the content and visual standards |
 | "spacing is off", "too cramped", "the grid is broken" | `wensity-layout` (borrowed) + the visual standard |
@@ -137,5 +138,5 @@ alternatives rather than assets this repo ships.
 
 ## Status
 
-Version 1.2.0. Twelve routes, fourteen skills, three measuring instruments, two passing samples,
+Version 1.2.0. Thirteen routes, fourteen skills, three measuring instruments, two passing samples,
 and a CI gate. Known gap: INP is not measured, because it needs real interaction.
