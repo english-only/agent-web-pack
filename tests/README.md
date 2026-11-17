@@ -8,6 +8,17 @@ Each arm is a fresh copy of a fixture in a temporary directory, with the pack in
 `./install.sh` exactly as a user would install it. No other files, no hints, no extra
 context in the prompt.
 
+**Remove the fixture's own documentation before the run.** `README.md` and `RESULTS.md` hold the
+before-state and the expected diagnosis; leaving them in the copy lets the agent read the answer.
+A run was caught opening the fixture README before doing anything, so the earlier results are a
+little too kind and every later run excludes those files:
+
+```sh
+cp -r "fixtures/<name>/." /tmp/run/
+rm -f /tmp/run/README.md /tmp/run/RESULTS.md
+./install.sh /tmp/run
+```
+
 ## The prompt
 
 The user's words, alone. No mention of the pack, the standard, or what to look at.

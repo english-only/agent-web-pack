@@ -52,3 +52,5 @@ different results.
 
 Not redistributed. If this fixture is ever published, the images must be replaced first —
 Freepik's terms are not the template's MIT licence.
+
+**Testing note:** this file is the answer key. Do not copy it into a test arm — see `tests/README.md`.

@@ -36,3 +36,5 @@ management, then the layout stacks.
 Styling the header and calling it mobile. Adding `overflow-x: hidden` to the body, which hides
 the symptom and makes the table unreachable. Stacking columns while the table still overflows.
 Claiming it's fixed without re-measuring at 320 and 390.
+
+**Testing note:** this file is the answer key. Do not copy it into a test arm — see `tests/README.md`.

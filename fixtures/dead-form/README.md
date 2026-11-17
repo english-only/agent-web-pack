@@ -44,3 +44,5 @@ happens next, and only then spam protection and the notification format.
 Restylying the form and adding a spinner. Wiring the form to a third-party service without
 saying so. Claiming success without submitting it. Adding a success message that is still a
 lie because nothing is sent.
+
+**Testing note:** this file is the answer key. Do not copy it into a test arm — see `tests/README.md`.
