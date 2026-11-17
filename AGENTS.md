@@ -3,6 +3,8 @@
 A source of truth for building websites well. It doesn't enforce anything — it gives you the
 standards, the procedures and the measurements so you don't have to improvise them.
 
+**Working on the pack itself?** Read `CONTRIBUTING.md` first; this file is the product map.
+
 **Read this file, then load only what the job needs.** Depth lives in `standards/`, step-by-
 step procedures live in `.agents/skills/`, values live in `tokens/`, and `index.json` is the
 machine-readable version of the map below. Never load the whole pack.

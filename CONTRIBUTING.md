@@ -1,0 +1,71 @@
+# Contributing
+
+This repository is the pack itself, not a project that uses it. If you are editing the pack, the
+rules below apply to you before the pack's own map does.
+
+## Before you change anything
+
+```sh
+npm install
+python3 -m venv .venv && .venv/bin/pip install skills-ref
+npm run verify
+```
+
+Green before and after. If a check fails, fix the cause — never relax the check to pass it.
+
+## The shape of the repository
+
+Four kinds of file, four jobs. Keep them separate or the drift starts.
+
+- `AGENTS.md` — the map and the rules that always apply. Read on every turn by every harness, so it
+  is capped: a rule needed on most jobs goes here, everything else goes somewhere else.
+- `standards/` — the opinion: constraints and reasoning. No concrete values; those live in
+  `tokens/` or `rulesets/`.
+- `.agents/skills/` — procedure. Ours are guardrails; borrowed ones are engines.
+- `tokens/`, `rulesets/`, `scripts/` — values, thresholds and instruments.
+
+## Adding a borrowed skill
+
+The pack prefers borrowing to writing. A new skill is vendored, never reworded.
+
+1. Confirm the licence in the upstream repository's own licence file. Permissive only (MIT,
+   Apache-2.0, BSD). No licence means it cannot be vendored, however good it is.
+2. Pin the commit. `git clone --depth 1`, then `git rev-parse HEAD`.
+3. Copy the skill directory whole, including its `tests/` and references, so its own links and
+   validators still work.
+4. Add only frontmatter fields: `license`, and `metadata.pack` / `metadata.upstream`. Do not touch
+   the body. If the pack's context requires different behaviour, append a section headed
+   **Pack overlay** and say what it overrides.
+5. Record it in `THIRD-PARTY.md` in the same commit.
+6. Run `.venv/bin/agentskills validate .agents/skills/<name>` and the upstream's own validator if it
+   has one.
+7. Route it in `index.json` and name it in `AGENTS.md` and `README.md`. `npm run check:index`
+   enforces all three.
+
+## Writing our own skill
+
+Only when no permissive upstream states the policy. Keep it under the skill's 500-line guidance,
+lead with the procedure, and end with a worked example. Every claim it makes should be checkable by
+something in `scripts/`, or it should say it isn't.
+
+## Changing a threshold
+
+`rulesets/thresholds.json` is the single source for numbers the measurement enforces. Change it
+there, then update the sentence in `standards/` that cites it, in the same commit. A threshold that
+exists only in prose, or only in code, is a future contradiction.
+
+## Recording a decision
+
+`DECISIONS.md` gets a row for anything that changes what the pack does — including what you
+rejected and why. `OPEN-QUESTIONS.md` gets anything you deliberately left alone. A question that
+disappears from both was never answered, only forgotten.
+
+## Tests
+
+`scripts/self-test.mjs` asserts the measurement still detects nine known faults on a deliberately
+broken page. If you change `measure.mjs`, run it. If you add a check, add a fault it should catch.
+
+## Commit style
+
+One change per commit, imperative subject, and no marketing in the message. If a commit changes a
+claim, say which claim.
