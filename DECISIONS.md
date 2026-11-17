@@ -76,6 +76,7 @@ evidence in the row rather than starting the argument again.
 | 60 | **Pack overlay added to `wensity-ui-copy`:** invented names, prices and testimonials are labelled in the page or removed, and `standards/content.md` outranks the skill on anything a reader could mistake for fact. | The skill recommends realistic sample data for prototypes; the pack ships pages, where that becomes a false claim. | 2026-11-17 |
 | 61 | **Provenance table covers ten borrowed skills**, and the vendored `taste-engine` now includes its `tests/` so upstream's own validator passes and none of its internal links dangle. | A vendored copy that cannot pass its own validation is not a copy, it is a fork. | 2026-11-17 |
 | 62 | **`scripts/perf.mjs` measures what the performance route teaches** — LCP, CLS, TTFB, transfer weight and JS weight from a cold cache, against budgets in `rulesets/thresholds.json`. INP is reported as unmeasured. | The pack taught Core Web Vitals and measured none of them. The fixture turns out to ship 17.4MB of images; no design review would have found that. | 2026-11-17 |
+| 63 | **The vendored engine is the default; other installed engines are opt-in.** A run on this machine auto-selected the globally installed `design-taste-frontend` because it happened to be present. | A pack whose behaviour changes with whatever is installed is not reproducible, and an unlicensed skill should never be chosen automatically. | 2026-11-17 |
 
 ---
 
