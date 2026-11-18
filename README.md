@@ -121,6 +121,12 @@ Renders both at the same width, saves a side-by-side image, and reports the shar
 screen that changed. Under ten percent nobody would notice; under thirty-five it is a tidy-up, not
 a redesign. The number is a proxy; the image is the evidence.
 
+`--route` decides what the small number means. `--route redesign` (the default) reads a small
+score as failure — the page was supposed to change. `--route repair` reads the same small score as
+success — the person asked for the bug fixed, not a new page, so a preserved look is the verdict:
+the repair route calls a small change "surgical". Pass the one that matches what was asked for;
+the wrong route turns a correct result into a false verdict.
+
 ## Is it slow?
 
 ```sh

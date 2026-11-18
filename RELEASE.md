@@ -24,7 +24,9 @@ Both must exit zero. If a check fails, fix the cause — never weaken the check 
 
 - [ ] `samples/landing` and `samples/form` pass `measure --seo` with no broken threshold.
 - [ ] `scripts/perf.mjs` reports no exceeded budget on both samples.
-- [ ] `scripts/compare.mjs` compared against itself reports 0%, proving the tool runs.
+- [ ] `scripts/compare.mjs` compared against itself reports 0%, proving the tool runs, and
+      `--route repair` on the same pair reports the repair reading (surgical), proving the second
+      route reads the score the other way round.
 - [ ] `node samples/form/server.js` accepts a valid submission, returns 422 with field errors
       for an invalid one, and writes the notification.
 - [ ] `html-validate` passes on every sample.
