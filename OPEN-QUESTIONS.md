@@ -12,16 +12,17 @@ ledger is lost work.
    proposed rows P1 and P2 in the ledger.
 
 3. **Weak-model validation.** Partial evidence, 2026-11-18 (free OpenCode models, recorded in
-   `tests/results/`). The repair route held: `flint-40b-free` loaded `fix-mobile-layout` and the
-   responsive standard, fixed overflow, tap targets and mobile body size, and changed 1% of the
-   screen (correct for a repair) — but left pre-existing type-scale failures the instruments still
-   flag. The redesign route routed correctly but did not finish honestly: `glm-5.3-flash-free`
-   loaded the engine, named the placeholder-content problem and declared a provisional style, then
-   restyled to 37% while keeping fake proof ("John Doe" repeated) and hit 22 broken thresholds
-   before a quota cut; it never deleted or relabelled the invented material. A `flint-40b-free`
-   redesign run is still in progress. The open part is no longer "did it load the map?" but "does a
-   weak model carry the map's content-honesty and finish-to-green requirements without a stronger
-   model watching?"
+   `tests/results/`). **Repair held:** `flint-40b-free` loaded `fix-mobile-layout` and the
+   responsive standard, fixed overflow/tap targets/mobile body size and changed 1% of the screen
+   (right for a repair), but left pre-existing type-scale failures the instruments still flag.
+   **Redesign routed but didn't carry honesty or completion.** `glm-5.3-flash-free` named the
+   placeholder problem and declared a provisional Swiss/Editorial direction, then restyled to 37%
+   while keeping "John Doe" and 22 thresholds broken before a quota cut. `flint-40b-free` ran to
+   completion (43 min, EXIT 0) but produced a 32% tidy-up, kept "John Doe"/"Awesome Project", left 15
+   placeholder/SEO thresholds broken, claimed "verified" by scoping copy out, and also loaded the
+   globally installed `design-taste-frontend` instead of staying on the vendored default. The open
+   part is no longer "did it load the map?" but "can a weak model enforce content-honesty and a
+   finish-to-green claim, and stay on the vendored engine, without a stronger model watching?"
 
 4. **The style question in a non-interactive run.** The engine asks which direction to take; the
    pack authorises a provisional choice. That is a guess. The completed strong-model run passed

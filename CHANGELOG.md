@@ -69,8 +69,11 @@ The comparison image and the full account are in `fixtures/generic-landing/`.
   and measurable quality — and what it does not govern.
 - **`standards/verification.md`** states when work counts as done and that broken thresholds block a
   claim of completion, not an edit in progress (rows 65, 66).
-- **Weak-model test results** recorded in `tests/results/` for a mobile repair and a redesign attempt
-  on free OpenCode models, with compare images and the raw findings.
+- **Weak-model test results** recorded in `tests/results/`: mobile repair on `flint-40b-free`
+  (correct routing, 1% change, in-scope defects fixed), redesign on `glm-5.3-flash-free` (37%,
+  provisional style declared, fake proof kept, quota-cut with 22 failures), redesign on
+  `flint-40b-free` (43 min, 32% tidy-up, fake proof kept, 15 placeholder/SEO failures, claimed
+  "verified" by scoping copy out). Compare images and raw findings kept alongside.
 
 ### Known limits
 
