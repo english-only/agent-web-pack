@@ -70,6 +70,20 @@ placeholder copy, or remove the section. Never invent a fact, a customer or a nu
 **Policy.** Mark anything provisional in the page itself, not only in the chat. A comment in
 the markup is not enough; the person reviewing the page is looking at the page.
 
+## The done gate
+
+**Policy.** The placeholder tells and the invented proof above are faults to fix, not a style
+to preserve. A redesign may not be claimed done while either remains. Restyling is not
+fixing: it makes the fault harder to see, and "out of redesign scope" does not make a fake
+proof go away.
+
+**Policy.** Only one thing closes the fault: the person's explicit decision to keep the copy
+as it is. Record the decision as a declined failure and still show it. The page stays
+visibly unproven; it never becomes quietly decorated.
+
+`AGENTS.md` carries this rule in the always-loaded map. This section is where the redesign
+route reads it, not a second authority.
+
 ## Voice
 
 Wording is owned by the `wensity-ui-copy` skill — voice, microcopy, errors, empty states,

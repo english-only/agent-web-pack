@@ -4,7 +4,7 @@ description: Use when someone names a visual defect on an existing page — "the
 license: MIT
 metadata:
   pack: agent-web-pack
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Visual polish
@@ -133,6 +133,13 @@ Nothing was added. Two things were removed and one was enlarged. That reads as d
 Stop when the page has an obvious entry point and somewhere to rest. Past that point "more"
 is usually taste rather than a defect — say so plainly instead of adding effects to seem
 responsive.
+
+Before claiming the change done, check the page once more for placeholder tells and invented
+proof. They are faults to fix, not a style to preserve, and a redesign may not be claimed
+done while they remain. Only the person's explicit decision to keep the copy closes them:
+record it as a declined failure and still show it. "Out of redesign scope" does not make a
+fake proof go away. `AGENTS.md` states this as an always-loaded rule; this step is where the
+redesign route reads it.
 
 After changing anything, render it again and look. Never claim it looks better without
 looking.
