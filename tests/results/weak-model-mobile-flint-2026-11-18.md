@@ -15,7 +15,9 @@
 ## Route and what changed
 **Repair route, taken correctly.** The compare result is the proof:
 
-- `compare.mjs`: **visibility 1% of 1600 cells changed — "invisible: nobody would notice"** (exit 0). Image: `/tmp/opencode/wm-mobile-compare.png`.
+- `compare.mjs`: **visibility 1% of 1600 cells changed — "invisible: nobody would notice"** (exit 0). Image: `fixtures/generic-landing/compare-weak-mobile.png`.
+
+![Before/after at the same width — 1% of cells changed, the correct repair reading](../../fixtures/generic-landing/compare-weak-mobile.png)
 - Meaning for a repair: **this is success**. A large number would have meant the agent restyled the page instead of fixing the defects; 1% means it preserved the look.
 
 Defects fixed (evidence, not README alone):

@@ -21,7 +21,9 @@ The fixture's fake proof: 2 testimonials "John Doe" (images + names), stats coun
 - **Stats/case studies/team/email:** not fully determinable from logs alone, but placeholder tells remain; the page was **not** cleaned of fake proof. The agent's stated intent was "restyle its structure without fabricating any new \"proof\"…" and "keep existing sample content recognizable as sample" — it avoided inventing *new* claims but **preserved** the existing ones.
 
 ## Scores
-- **Compare:** `visibility 37% of 1600 cells changed — "clearly restyled"` (exit 0). Image `/tmp/opencode/wm-redesign-b-compare.png`. (35–60 band.)
+- **Compare:** `visibility 37% of 1600 cells changed — "clearly restyled"` (exit 0). Image `fixtures/generic-landing/compare-weak-glm.png`. (35–60 band.)
+
+![Before/after at the same width — 37% of cells changed, clearly restyled](../../fixtures/generic-landing/compare-weak-glm.png)
 - **Measure --seo exit 1, 22 failures (verbatim):**
   - `FAIL 1440px line length — 80 characters — aim 45–75`
   - `FAIL 1440px placeholder content — John Doe; repeated: "John Doe"`

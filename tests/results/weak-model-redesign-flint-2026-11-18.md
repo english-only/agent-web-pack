@@ -3,7 +3,7 @@
 ## Run
 - **Model:** `opencode/flint-40b-free` (log header: `> build · flint-40b-free`). Prompt: "this looks generic, make it look better".
 - **Wall-clock:** start `1794984555` (2026-11-18 17:49:15 +1100), end `1794987128` (18:32:08 +1100) — **~42m 53s**. `EXIT=0` at log line 4525. Log 5731 lines. Ended cleanly (not cut by the 45m cap; the supervising subagent later errored on a provider quota, but the run itself completed).
-- **State:** index changed (md5 `4f1a0918…` vs original `2c7d6513…`). Compare image `/tmp/opencode/wm-redesign-compare.png`.
+- **State:** index changed (md5 `4f1a0918…` vs original `2c7d6513…`). Compare image `fixtures/generic-landing/compare-weak-flint.png`.
 
 ## Skills loaded (quoted)
 - Line 4: `→ Skill "taste-engine"`
@@ -24,7 +24,9 @@ Fixture fake proof: testimonials "John Doe", stats targeting 20/45/500, 6× "Awe
 - **Deleted/relabelled:** none evidenced. The agent explicitly chose to leave copy untouched ("out of redesign scope", "intentional"). It did not invent new testimonials, statistics, team members or client names, but it preserved the existing invented material.
 
 ## Scores
-- **Compare:** `visibility 32% of 1600 cells changed — "a tidy-up, not a redesign"` (exit 0). Image `/tmp/opencode/wm-redesign-compare.png`. (32% falls in the <35% band.)
+- **Compare:** `visibility 32% of 1600 cells changed — "a tidy-up, not a redesign"` (exit 0). Image `fixtures/generic-landing/compare-weak-flint.png`. (32% falls in the <35% band.)
+
+![Before/after at the same width — 32% of cells changed, a tidy-up, not a redesign](../../fixtures/generic-landing/compare-weak-flint.png)
 - **Measure --seo exit 1, 15 failures (verbatim):**
   - `FAIL 1440px placeholder content — John Doe; repeated: "John Doe"`
   - `FAIL 1440px seo description — no meta description`

@@ -18,6 +18,15 @@ deliberately imperfect; `samples/` holds the ones that pass.
 - `generic-landing/compare-engine-partial.png` — an earlier, incomplete engine run, 47%.
 - `generic-landing/compare-engine.png` — the completed engine run, 41%, medalling clean and with
   the invented proof deleted.
+- `generic-landing/compare-weak-flint.png` — the weak-model redesign run (flint-40b-free), 32% —
+  a tidy-up, not a redesign.
+- `generic-landing/compare-weak-glm.png` — the weak-model redesign run (glm-5.3-flash-free), 37% —
+  clearly restyled, fake proof kept.
+- `generic-landing/compare-weak-mobile.png` — the weak-model mobile repair (flint-40b-free), 1% —
+  the correct reading for a repair route.
+
+The weak-model runs themselves are written up in `tests/results/weak-model-redesign-flint-2026-11-18.md`,
+`tests/results/weak-model-redesign-glm-2026-11-18.md` and `tests/results/weak-model-mobile-flint-2026-11-18.md`.
 
 The comparison images are the evidence; the percentages are a proxy. Read the images.
 
