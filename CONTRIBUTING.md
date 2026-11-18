@@ -80,9 +80,9 @@ plan, re-runs the checks the batch claims to pass, and returns a verdict — spe
 batch do what the plan says) and quality (approved, or findings to fix).
 
 The verdict is recorded where it survives: the reviewer's findings and the reviewed diff go in
-the working ledger under `.superpowers/sdd/<plan>/`, rulings the review forces — accepted
-costs, declined minors — get a `DECISIONS.md` row, and `RELEASE.md` carries the checkbox this
-section feeds. A batch with no review record is not done, whatever its checks say.
+the working ledger under `.superpowers/sdd/<plan>/`; durable rulings get a `DECISIONS.md` row;
+`RELEASE.md` carries the checkbox this section feeds. A batch with no review record is not done,
+whatever its checks say.
 
 ## Tests
 

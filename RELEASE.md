@@ -76,7 +76,7 @@ last commit:
 git tag -a v1.2.0 -m "1.2.0"
 ```
 
-Every version heading in `CHANGELOG.md` gets a matching `v…` tag, so `git tag` and the
-CHANGELOG never disagree. v1.2.0 itself was tagged 2026-11-19, after the fact, when the audit
-found this step had never produced its artifact; versions after 1.2.0 are tagged at the
-release, not retroactively.
+Every version from 1.2.0 on gets a matching `v…` tag, so `git tag` and the CHANGELOG agree going
+forward. v1.2.0 itself was tagged 2026-11-19, after the fact, when the audit found this step had
+never produced its artifact; the 1.0.0 and 1.1.0 headings stay untagged rather than being
+backfilled blind. Versions after 1.2.0 are tagged at the release, not retroactively.
