@@ -24,9 +24,9 @@ ledger is lost work.
    `fix-mobile-layout` correctly, which is all that run established. Needs a clean retry.
 
 6. **The style question in a non-interactive run.** The engine asks which direction to take; the
-   pack authorises a provisional choice. That is a guess, and a run that produced a strong
-   Swiss-editorial result also produced twelve type sizes the guardrail had to reject. Whether the
-   right answer is "guess and declare" or "refuse and ask" is still open.
+   pack authorises a provisional choice. That is a guess. The completed run passed every measurable
+   check, but an earlier set of twelve type sizes in the same direction had to be rejected. Whether
+   the right answer is "guess and declare" or "refuse and ask" is still open.
 
 7. **INP is unmeasured.** LCP, CLS and TTFB are measured by `scripts/perf.mjs`; INP needs real
    interaction. Either add an interaction script or keep saying it is unmeasured.
