@@ -6,10 +6,14 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const thirdParty = readFileSync('THIRD-PARTY.md', 'utf8');
+// Optional root argument: the tree whose skills are validated (default: this repo, behaviour
+// unchanged). The validator binary stays the repo's own .venv — it is the checker's asset, not
+// part of the tree under test.
+const ROOT = process.argv[2] || '.';
+const thirdParty = readFileSync(join(ROOT, 'THIRD-PARTY.md'), 'utf8');
 
 const BIN = '.venv/bin/agentskills';
-const ROOT = '.agents/skills';
+const SKILLS = join(ROOT, '.agents/skills');
 
 if (!existsSync(BIN)) {
   console.error(`missing ${BIN}`);
@@ -17,10 +21,10 @@ if (!existsSync(BIN)) {
   process.exit(1);
 }
 
-const skills = readdirSync(ROOT).filter((name) => statSync(join(ROOT, name)).isDirectory());
+const skills = readdirSync(SKILLS).filter((name) => statSync(join(SKILLS, name)).isDirectory());
 
 if (skills.length === 0) {
-  console.error(`no skills in ${ROOT}`);
+  console.error(`no skills in ${SKILLS}`);
   process.exit(1);
 }
 
@@ -28,7 +32,7 @@ let failed = 0;
 
 // A vendored skill must carry its own licence, or attribution is lost the moment it is copied.
 for (const name of skills) {
-  const file = join(ROOT, name, 'SKILL.md');
+  const file = join(SKILLS, name, 'SKILL.md');
   const text = readFileSync(file, 'utf8');
   const front = text.split('---')[1] || '';
   const vendored = /upstream:/.test(front);
@@ -36,7 +40,7 @@ for (const name of skills) {
     failed++;
     console.error(`✖ ${name} — no license field in frontmatter`);
   }
-  const hasNotice = ['LICENSE', 'LICENSE.md', 'LICENSE-NOTICE.md'].some((f) => existsSync(join(ROOT, name, f)));
+  const hasNotice = ['LICENSE', 'LICENSE.md', 'LICENSE-NOTICE.md'].some((f) => existsSync(join(SKILLS, name, f)));
   if (!hasNotice) {
     if (vendored) {
       failed++;
@@ -50,7 +54,7 @@ for (const name of skills) {
 }
 
 for (const name of skills) {
-  const dir = join(ROOT, name);
+  const dir = join(SKILLS, name);
   try {
     const out = execFileSync(BIN, ['validate', dir], { encoding: 'utf8' });
     console.log(`✓ ${name}${out.includes('Valid') ? '' : ` — ${out.trim()}`}`);

@@ -5,9 +5,13 @@
 // looks complete until someone follows a link. This checks the paths we control and reports the
 // ones we do not (links into a borrowed skill are checked against the vendored copy).
 
+// Optional root argument: the tree to scan (default: this repo, behaviour unchanged).
+// scripts/test-gate.mjs builds scratch trees with known faults and points this checker at them.
+
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
+const ROOT = process.argv[2] || '.';
 const ROOTS = ['AGENTS.md', 'README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'RELEASE.md', 'DECISIONS.md', 'OPEN-QUESTIONS.md', 'THIRD-PARTY.md', 'BUILD-PLAN.md', 'standards', 'tests', 'fixtures', 'samples'];
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.venv', '.work', '.playwright-mcp', '.freebuff']);
 
@@ -28,7 +32,7 @@ function markdownFiles(path, out = []) {
   return out;
 }
 
-const files = ROOTS.flatMap((r) => markdownFiles(r));
+const files = ROOTS.flatMap((r) => markdownFiles(join(ROOT, r)));
 const problems = [];
 let checked = 0;
 
@@ -43,7 +47,7 @@ for (const file of files) {
   const candidates = [
     ...links.map((l) => ({ link: l, base: dirname(file) })),
     // A bare filename in prose is a mention, not a path; only check path-shaped references.
-    ...backticks.filter((l) => l.includes('/')).map((l) => ({ link: l, base: '.' })),
+    ...backticks.filter((l) => l.includes('/')).map((l) => ({ link: l, base: ROOT })),
   ];
 
   for (const { link, base } of candidates) {

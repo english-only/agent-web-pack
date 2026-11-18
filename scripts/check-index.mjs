@@ -7,8 +7,10 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const index = JSON.parse(readFileSync('index.json', 'utf8'));
-const map = readFileSync('AGENTS.md', 'utf8');
+// Optional root argument: the tree to check (default: this repo, behaviour unchanged).
+const ROOT = process.argv[2] || '.';
+const index = JSON.parse(readFileSync(join(ROOT, 'index.json'), 'utf8'));
+const map = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
 
 const problems = [];
 const seenPhrases = new Map();
@@ -33,7 +35,7 @@ for (const route of index.routes ?? []) {
   }
 
   for (const entry of route.load ?? []) {
-    if (!existsSync(entry.path)) {
+    if (!existsSync(join(ROOT, entry.path))) {
       problems.push(`${route.id}: missing ${entry.path}`);
       continue;
     }
@@ -41,8 +43,9 @@ for (const route of index.routes ?? []) {
   }
 }
 
-const skillDirs = readdirSync('.agents/skills').filter((n) => statSync(join('.agents/skills', n)).isDirectory());
-const readme = readFileSync('README.md', 'utf8');
+const skillsRoot = join(ROOT, '.agents/skills');
+const skillDirs = readdirSync(skillsRoot).filter((n) => statSync(join(skillsRoot, n)).isDirectory());
+const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
 for (const dir of skillDirs) {
   if (!routed.has(join('.agents/skills', dir))) {
     problems.push(`skill "${dir}" exists but no route loads it`);

@@ -9,8 +9,11 @@ import { join, relative } from 'node:path';
 import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 
+// Optional root argument: the tree whose tokens/ are validated (default: this repo, behaviour
+// unchanged). The schema stays the repo's own — it is the validator's asset, not tree data.
+const ROOT = process.argv[2] || '.';
 const SCHEMA = 'schemas/dtcg-2025.10.schema.json';
-const ROOT = 'tokens';
+const TOKENS = join(ROOT, 'tokens');
 
 // The DTCG schema is draft-07 and uses no remote refs, so it compiles offline.
 const ajv = new Ajv({ allErrors: true, strict: false });
@@ -31,14 +34,14 @@ function jsonFiles(dir) {
 
 let files = [];
 try {
-  files = jsonFiles(ROOT);
+  files = jsonFiles(TOKENS);
 } catch {
-  console.error(`No ${ROOT}/ directory. Nothing to validate.`);
+  console.error(`No ${TOKENS}/ directory. Nothing to validate.`);
   process.exit(1);
 }
 
 if (files.length === 0) {
-  console.error(`No token files in ${ROOT}/.`);
+  console.error(`No token files in ${TOKENS}/.`);
   process.exit(1);
 }
 
