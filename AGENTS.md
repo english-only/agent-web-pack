@@ -105,11 +105,16 @@ It covers assumptions, scope, surgical edits and how to define done.
 Before claiming a visual, responsive or accessibility change is done, run `scripts/measure.mjs`.
 It reports type sizes and the steps between them, characters per line, spacing tiers, contrast
 failures, accent count, heading order, overflow, tap targets, unlabelled fields, missing alt
-text, images without dimensions, and whether motion still runs under reduced motion. Add
-`--seo` for titles, descriptions, canonical and share cards. If you couldn't run it, say so.
+text, images without dimensions at phone widths, and whether motion still runs under reduced
+motion. Add `--seo` for titles, descriptions, canonical and share cards. If you couldn't run it, say
+so.
+
+The instruments bring their own headless browser. Do not start a server, install Playwright, or go
+looking for a browser tool — running the script is the whole step.
 
 Before claiming a redesign landed, run `scripts/compare.mjs <before> <after>` and show the
-side-by-side. Under ten percent of the first screen changed is a tidy-up, not a redesign.
+side-by-side. Under ten percent changed is invisible; under thirty-five it is a tidy-up, not a
+redesign.
 
 Before claiming a page is fast, run `scripts/perf.mjs`. It reports LCP, CLS, TTFB, transfer
 weight and JS weight against budgets. INP is not measured; say that rather than implying it is.
