@@ -69,6 +69,7 @@ samples/         two pages that pass the pack's own checks
 fixtures/        test pages with a recorded before-state
 schemas/         vendored DTCG 2025.10 schema, with its licence notice
 CONTRIBUTING.md  how to vendor, route and verify a change
+CHARTER.md       scope, and what counts as done
 THIRD-PARTY.md            what was borrowed, from which commit
 THIRD-PARTY-LICENSES.md   the notices those licences require
 ```

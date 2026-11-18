@@ -32,7 +32,8 @@ gives the phrases they use, then what to load.
 ## The defaults
 
 These cover most of what a website needs. Apply them unless the project already decides
-otherwise — a project's own tokens and conventions always win.
+otherwise — a project's own tokens and conventions always win. `CHARTER.md` states the pack's
+scope; `standards/verification.md` states when work counts as done.
 
 **Content before either.** A page that says nothing can't be rescued by spacing. Placeholder
 copy, zero-value stats and duplicated case studies are content faults, not styling faults —
