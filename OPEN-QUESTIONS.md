@@ -43,8 +43,9 @@ ledger is lost work.
    are written here. Worth adding one real page per route when a good one turns up.
 
 8. **Fixture node_modules divergence (from the final review, 2026-11-19).** The raw template's
-   `index.html` links `node_modules/swiper/swiper-bundle.css`; CI installs it (`verify.yml`) but a
-   local `.work/blue-star` has no `node_modules`, so CI's self-test measures a page with Swiper CSS
+   `index.html` links a Swiper stylesheet from its own local `node_modules`; CI installs it
+   (`verify.yml`) but a local `.work/blue-star` has no `node_modules`, so CI's self-test measures a
+   page with Swiper CSS
    while the recorded before-state and every local run measure without it. Fix: drop the CI
    install, or run it locally too, and correct the fixture README sentence. Also confirm CI
    `verify:full` is green on the current master, and fold in the repair-route band coverage
