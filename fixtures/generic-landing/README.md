@@ -15,15 +15,21 @@ directory. Nothing from the template is committed here except our own screenshot
 
 ```sh
 ./fetch.sh
-cd ./.work/blue-star && npm install && npm run build
-python3 -m http.server 8899 --bind 127.0.0.1
+python3 -m http.server 8899 --bind 127.0.0.1 --directory ./.work/blue-star
 ```
 
 Then open http://127.0.0.1:8899/.
 
+What is measured is the **raw template**: the gate (`scripts/self-test.mjs`) measures the
+template's `index.html` exactly as checked out at the pin, and the before-states recorded in the
+RESULTS docs were measured the same way. The template's own `npm run build` writes a `dist/` that
+nothing here reads — run it only if you want to develop on the template, never before measuring.
+CI (`verify.yml`) installs the template's dependencies but does not build it; the install changes
+nothing the gate sees.
+
 ## Before state
 
-`before-desktop.png` is the unmodified template at 1440px.
+`before-desktop.png` is the unmodified raw template (no build) at 1440px.
 
 What is actually wrong with it, recorded before any test runs, so the agent's diagnosis can
 be compared against a fixed answer rather than against our memory:
