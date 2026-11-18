@@ -42,7 +42,15 @@ ledger is lost work.
 7. **Real-world fixtures.** The landing fixture is borrowed and real; the mobile and form fixtures
    are written here. Worth adding one real page per route when a good one turns up.
 
-8. **Design-reference MCP.** INSPO and its alternatives are researched and mentioned in
+8. **Fixture node_modules divergence (from the final review, 2026-11-19).** The raw template's
+   `index.html` links `node_modules/swiper/swiper-bundle.css`; CI installs it (`verify.yml`) but a
+   local `.work/blue-star` has no `node_modules`, so CI's self-test measures a page with Swiper CSS
+   while the recorded before-state and every local run measure without it. Fix: drop the CI
+   install, or run it locally too, and correct the fixture README sentence. Also confirm CI
+   `verify:full` is green on the current master, and fold in the repair-route band coverage
+   (10/35/60 wording) and the README 35–60 band wording from the same review.
+
+9. **Design-reference MCP.** INSPO and its alternatives are researched and mentioned in
    `standards/inspiration.md`, but no route installs or recommends one by default. Optional may be
    the right permanent answer.
 
