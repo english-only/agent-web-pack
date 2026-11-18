@@ -1,6 +1,6 @@
 ---
 name: visual-polish
-description: Use when someone names a visual defect on an existing page — "the hierarchy is wrong", "something feels off", "it looks unfinished", "the contrast is bad", "it's hard to read" — and you need to check the claim before styling, then measure, then fix the one thing that is actually broken. This is the guardrail half of visual work rather than the design engine. When the request is for a visible change of look rather than a named defect, load the design engine first and run this afterwards.
+description: Use when someone names a visual defect on an existing page — "the hierarchy is wrong", "something feels off", "it looks unfinished", "the contrast is bad", "it's hard to read" — and you need to check the claim before styling, then measure, then fix the one thing that is actually broken. This is the guardrail half of visual work rather than the design engine. When the request is for a visible change of look rather than a named defect, load `taste-engine` first and run this afterwards.
 license: MIT
 metadata:
   pack: agent-web-pack
@@ -9,11 +9,10 @@ metadata:
 
 # Visual polish
 
-A visual defect is a report that something isn't doing its job. Your job is to work out which
-job — and to check the page makes a claim before you spend any effort making that claim look
-better.
+A visual defect is a report that something isn't doing its job. Work out which job, and
+check the page makes a claim before spending any effort making that claim look better.
 
-If the request is for a new look rather than a named defect, this is the second half of that job. A design engine chooses the direction and produces the visible change; this checks
+If the request is for a new look rather than a named defect, this is the second half of that job. `taste-engine` chooses the direction and produces the visible change; this checks
 whether the content deserves the frame, and measures whether the result holds. Do not use this
 alone to answer a redesign request: removing a shadow and adding space is not what was asked
 for.
@@ -52,13 +51,12 @@ Then get the numbers, because most of what you're about to judge has a number be
 node scripts/measure.mjs <url|file>
 ```
 
-It serves the file itself — do not start a separate web server for this, and never wait on one
-in the foreground. If you do need a browser, the script opens its own headless one.
+It serves the file itself; never start a separate web server or wait on one in the
+foreground — the script opens its own headless browser when it needs one.
 
-It reports the distinct type sizes and the steps between them, the characters per line, how
-many distinct section paddings the page uses, every failing contrast pair with its ratio, how
-many saturated colours are acting as accents, and the heading structure. If you can't run it,
-say so — "looks better to me" is not a measurement.
+It reports type sizes and the steps between them, characters per line, distinct section
+paddings, every failing contrast pair with its ratio, the accent count, and the heading
+structure. If you can't run it, say so — "looks better to me" is not a measurement.
 
 Then check four things in this order. The first one that's broken is the fix; the ones after
 it are noise.
@@ -81,12 +79,10 @@ AI-made.
 
 ## The failure modes
 
-These are the shapes generated pages collapse into. If you're reaching for one, stop.
-
-Centred hero with three equal cards and every heading the same weight. Gradient background
-with floating rounded cards. Pills on every interactive element. One accent colour used on
-three competing things. Motion on everything, so nothing reads as important. Emoji standing
-in for iconography. Glassmorphism as a default rather than a decision.
+The shapes generated pages collapse into — if you're reaching for one, stop. Centred hero with
+three equal cards, gradient background with floating rounded cards, a pill on every control,
+one accent on three competing things, motion on everything, emoji as iconography,
+glassmorphism by default rather than by decision.
 
 ## What to change
 
@@ -101,32 +97,19 @@ For space, introduce two gaps instead of one.
 For contrast, let the accent belong to a single thing, normally the primary action.
 Everything else becomes surface or ink.
 
-For type, use fewer sizes with bigger steps between them. Read `standards/visual.md` for the
-exact ratios and the measure — don't guess a threshold.
-
-Before you pick any value, read `standards/visual.md`. It holds the contrast minimums, type
-ratios, spacing rules and what counts as a standard versus a house preference. Take the
-values themselves from the project's tokens.
-
-Take every value from the project's tokens. If the project has none, propose a small scale
-and say clearly that you're proposing it.
+For type, use fewer sizes with bigger steps between them, and take every value — contrast
+minimums, type ratios, spacing rules — from `standards/visual.md` and the project's tokens.
+If the project has none, propose a small scale and say clearly that you're proposing it.
 
 ## Worked example
 
-*"This landing page looks generic."*
+*"This landing page looks generic."* The weak fix adds a gradient, a glow and a glass card —
+decorating a hierarchy problem. What's actually wrong: every section is centred, every heading
+the same size, three equal feature cards, no entry point. The fix, in order: left-align the
+hero with one clear size step on the headline; cut the third card; large gap between sections,
+tight inside each; accent onto the single primary button.
 
-The weak fix is to add a gradient, a glow and a glass card. That decorates a hierarchy
-problem.
-
-What's actually wrong: every section is centred, every heading is the same size, and three
-feature cards sit in a row at equal weight. The page has no entry point.
-
-The fix, in order: left-align the hero and give the headline one clear size step up. Cut the
-third feature card rather than shrinking all three to fit. Add a large gap between sections
-and a tight one inside each. Move the accent off the card borders and onto the single
-primary button.
-
-Nothing was added. Two things were removed and one was enlarged. That reads as designed.
+Nothing was added, two things removed, one enlarged. That reads as designed.
 
 ## When to stop
 

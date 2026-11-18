@@ -62,5 +62,9 @@
   "hierarchy": {
     "minHeadingRatio": 1.5,
     "note": "The largest heading should be at least this many times the body size, or nothing leads the page."
+  },
+  "skills": {
+    "descriptionMaxChars": 1024,
+    "note": "check-skills.mjs enforces the Agent Skills spec bound on every description. The writing-skills standard prefers under 500: a description near the ceiling is a smell, not a failure."
   }
 }

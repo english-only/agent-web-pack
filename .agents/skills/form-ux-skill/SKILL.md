@@ -4,6 +4,7 @@ description: Design, implement, audit, or repair web forms with correct domain m
 license: MIT
 metadata:
   pack: agent-web-pack
+  version: "1.0.0"
   upstream: achraf-ayar/form-ux-skill@7ba0926
 ---
 

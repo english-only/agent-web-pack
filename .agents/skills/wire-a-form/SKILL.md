@@ -87,3 +87,21 @@ format the notification.
 
 Stop when you have submitted it, seen success, received the message, and seen the failure path.
 If delivery isn't wired, say which part is missing and where it is configured.
+
+## Rationalizations
+
+| Excuse | Reality |
+|---|---|
+| "The endpoint returns 200 today, so it works." | A 200 that fires on failure is a lie the UI repeats. Read the status per outcome, not the promise — `fetch` resolves on 404 and 500. |
+| "I'll test after deploy." | Nothing before deploy is a test. Submit it now, or leave the form visibly non-working and say what's missing. |
+| "A fake success page is fine for now." | A convincing fake is worse than an unfinished form: the owner loses mail and doesn't know. |
+| "It resolves, so it sent." | A resolved promise says nothing. Only a checked status and a received message count. |
+
+## Red flags — stop and make it honest
+
+- You're about to show success without reading a status code.
+- The form is "done" but you haven't submitted it yourself.
+- Delivery isn't wired and the UI still says thanks.
+- You can't say where the message lands.
+
+**All of these mean the form is not wired: leave it visibly non-working and say which part is missing.**

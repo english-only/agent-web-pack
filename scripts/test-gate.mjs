@@ -86,11 +86,18 @@ const checks = [
     ],
     files: {
       'THIRD-PARTY.md': '# Third-party code\n\nNothing vendored in this scratch tree.\n',
-      '.agents/skills/gamma/SKILL.md': skillFront('gamma', 'A scratch skill with no licence field.'),
+      // The tree is otherwise well-formed against the standard's own checks (version, trigger,
+      // path references) so the licence faults stay the only signals.
+      'rulesets/thresholds.json': JSON.stringify({ version: 1, skills: { descriptionMaxChars: 1024 } }, null, 2) + '\n',
+      '.agents/skills/gamma/SKILL.md': skillFront(
+        'gamma',
+        'Use when a scratch skill needs a licence fault.',
+        'metadata:\n  version: "1.0.0"\n',
+      ),
       '.agents/skills/delta/SKILL.md': skillFront(
         'delta',
-        'A vendored scratch skill.',
-        'upstream: https://example.com/upstream\n',
+        'Use when a vendored scratch skill needs a THIRD-PARTY fault.',
+        'license: MIT\nmetadata:\n  version: "1.0.0"\nupstream: https://example.com/upstream\n',
       ),
     },
     expect: {
@@ -101,6 +108,58 @@ const checks = [
         'not recorded in THIRD-PARTY.md',
       ],
     },
+  },
+  {
+    checker: 'check-skills.mjs',
+    faults: [
+      'a description over the ceiling in rulesets/thresholds.json',
+      'a non-vendored skill whose description has no trigger clause',
+      'a skill with no version in frontmatter',
+      'a dangling path reference in a skill body',
+    ],
+    files: {
+      'THIRD-PARTY.md': '# Third-party code\n\nNothing vendored in this scratch tree.\n',
+      // The ceiling is 100 so a 120-char description breaches it without a 1024-char literal.
+      'rulesets/thresholds.json': JSON.stringify({ version: 1, skills: { descriptionMaxChars: 100 } }, null, 2) + '\n',
+      '.agents/skills/eps/SKILL.md': skillFront(
+        'eps',
+        'Use when ' + 'x'.repeat(108),
+        'license: MIT\nmetadata:\n  version: "1.0.0"\n',
+      ) + '\nSee `docs/nowhere.mjs` for details.\n',
+      '.agents/skills/zeta/SKILL.md': skillFront(
+        'zeta',
+        'A scratch skill whose description never says when to use it.',
+        'license: MIT\nmetadata:\n  version: "1.0.0"\n',
+      ),
+      '.agents/skills/omega/SKILL.md': skillFront(
+        'omega',
+        'Use when a scratch skill needs a version fault.',
+        'license: MIT\n',
+      ),
+    },
+    expect: {
+      exit: 1,
+      messages: [
+        'over the 100-char ceiling',
+        'no "Use when/Use for" trigger clause',
+        'no version in frontmatter',
+        'dangling path reference: docs/nowhere.mjs',
+      ],
+    },
+  },
+  {
+    checker: 'check-skills.mjs',
+    faults: ['a thresholds file with no skills block, so the description ceiling cannot be enforced'],
+    files: {
+      'THIRD-PARTY.md': '# Third-party code\n\nNothing vendored in this scratch tree.\n',
+      'rulesets/thresholds.json': JSON.stringify({ version: 1 }, null, 2) + '\n',
+      '.agents/skills/any/SKILL.md': skillFront(
+        'any',
+        'Use when a scratch skill exists.',
+        'license: MIT\nmetadata:\n  version: "1.0.0"\n',
+      ),
+    },
+    expect: { exit: 1, messages: ['no "skills" block'] },
   },
   {
     checker: 'check-tokens.mjs',
