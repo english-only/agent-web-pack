@@ -77,4 +77,6 @@ edit. The skills say so, and the harness should not have to.
 
 ## Results
 
-`fixtures/<name>/RESULTS.md`
+`fixtures/<name>/RESULTS.md` — one per fixture, holding the first run and the recorded
+before-state. Findings that span fixtures — the weak-model runs and the pack defects they
+exposed — are in `tests/results/`.

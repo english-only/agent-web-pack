@@ -24,8 +24,9 @@ gives the phrases they use, then what to load.
 - If nothing matches, say the pack doesn't cover it yet, then use the project's own
   conventions. Never invent a standard and present it as ours.
 - Never load anything speculatively, at the start of a task, or "just in case".
-- The pack advises. It has no hooks and cannot block you. Its material is checked, so when you
-  follow it, say so; when you depart from it, say why.
+- The pack advises. It has no hooks and cannot block you. Its content checks run in a gate, and
+  its own process is reviewed (`CONTRIBUTING.md`); when you follow it, say so; when you depart
+  from it, say why.
 
 ---
 

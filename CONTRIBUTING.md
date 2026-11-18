@@ -58,8 +58,31 @@ code, is a future contradiction.
 ## Recording a decision
 
 `DECISIONS.md` gets a row for anything that changes what the pack does — including what you
-rejected and why. `OPEN-QUESTIONS.md` gets anything you deliberately left alone. A question that
-disappears from both was never answered, only forgotten.
+rejected and why. When a consequential decision had real alternatives, the row names them and
+the reason each lost, in the same cell. If no alternative was weighed at the time, the row says
+so; it does not invent a comparison after the fact. `OPEN-QUESTIONS.md` gets anything you
+deliberately left alone. A question that disappears from both was never answered, only forgotten.
+
+## Plans
+
+A batch that is more than a one-line change gets a plan of record:
+`plans/YYYY-MM-DD-<topic>.md`. A plan states its tasks with their ordering, the test-first
+step wherever a check can fail before the fix exists, and a Review Focus section telling the
+reviewer what to look hardest at. The status line at the top of a plan states what has
+actually landed and is updated when the work lands — a plan that says "in progress" after its
+work is merged is the same lie as any other unverified claim.
+
+## Review
+
+A batch is reviewed before it is pushed: one fresh-context reviewer, no shared context with
+the author, dispatched over the batch's commit range. The reviewer reads the diff against the
+plan, re-runs the checks the batch claims to pass, and returns a verdict — spec (does the
+batch do what the plan says) and quality (approved, or findings to fix).
+
+The verdict is recorded where it survives: the reviewer's findings and the reviewed diff go in
+the working ledger under `.superpowers/sdd/<plan>/`, rulings the review forces — accepted
+costs, declined minors — get a `DECISIONS.md` row, and `RELEASE.md` carries the checkbox this
+section feeds. A batch with no review record is not done, whatever its checks say.
 
 ## Tests
 

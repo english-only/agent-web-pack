@@ -5,8 +5,11 @@ One batch of changes, then one test. No incremental re-runs.
 **Status (2026-11-17, v1.2.0):** Phases A–D implemented and then reworked around borrowed engines.
 Thirteen routes, fourteen skills (eleven borrowed), two samples passing the pack's own checks, three
 measuring instruments (measure, compare, perf), and a gate that includes the vendored engine's own
-validator. Results for the first three-fixture test are in each `RESULTS.md`; a redesign re-run
-against the engine is in progress.
+validator. Results for the first three-fixture test are in each `RESULTS.md`; the redesign re-run
+against the engine completed 2026-11-17 (`fixtures/generic-landing/RESULTS-engine.md`).
+
+**Historical snapshot.** This plan describes the build up to 1.2.0 and is not maintained; later
+work plans in `plans/YYYY-MM-DD-<topic>.md`.
 
 ---
 

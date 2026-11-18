@@ -122,9 +122,10 @@ screen that changed. Under ten percent nobody would notice; under thirty-five it
 a redesign. The number is a proxy; the image is the evidence.
 
 `--route` decides what the small number means. `--route redesign` (the default) reads a small
-score as failure — the page was supposed to change. `--route repair` reads the same small score as
-success — the person asked for the bug fixed, not a new page, so a preserved look is the verdict:
-the repair route calls a small change "surgical". Pass the one that matches what was asked for;
+score as failure — the page was supposed to change. `--route repair` reads a small score as
+success — the person asked for the bug fixed, not a new page: under ten percent is "surgical"
+and ten to thirty-five is "borderline — check nothing beyond the defect changed", while anything
+larger means the repair became a restyle. Pass the one that matches what was asked for;
 the wrong route turns a correct result into a false verdict.
 
 ## Is it slow?

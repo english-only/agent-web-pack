@@ -6,7 +6,10 @@ ledger is lost work.
 
 1. **How is "compare against best-in-class references" operationalised?** Still self-grading as
    written. Needs: who evaluates, the reference set per capability, gap severity, and the
-   threshold that blocks.
+   threshold that blocks. *(Progress note 2026-11-19: open since 2026-11-14 with no movement —
+   recorded here so the staleness is stated, not implied. The strong-model engine run passed
+   every measurable check without this being operationalised, which narrows the gap to the
+   judgement half — who evaluates and against what set — not the measurement.)*
 
 2. **Install-time mode.** Is the lean / guided split approved, and which ships by default? See
    proposed rows P1 and P2 in the ledger.
@@ -42,3 +45,25 @@ ledger is lost work.
 8. **Design-reference MCP.** INSPO and its alternatives are researched and mentioned in
    `standards/inspiration.md`, but no route installs or recommends one by default. Optional may be
    the right permanent answer.
+
+9. **Pre-existing-failure scoping.** From the flint mobile repair run
+   (`tests/results/weak-model-mobile-flint-2026-11-18.md`): "measure conflates pre-existing type
+   design with the reported defect", and the pack gives a repair agent no scope-of-fix boundary —
+   the repair was correct yet the page still exits 1 on type-scale failures it always had, and
+   nothing records which failures were pre-existing so the agent can cite them as out of scope.
+   Proposed mechanism: the protocol already records the before-state; an instrument-level diff of
+   before/after measure output would label each failing threshold "pre-existing" or "introduced",
+   letting a repair scope its done-claim with authority rather than prose.
+
+10. **Interrupted-run marker.** From the glm redesign run
+    (`tests/results/weak-model-redesign-glm-2026-11-18.md`): "Partial runs leave no incomplete/
+    do-not-trust marker" — the quota cut the run mid-edit and the page reads as a plausible
+    restyle with 22 broken thresholds. Proposed mechanism: a convention the agent writes whenever
+    a run ends without a measured done-claim (e.g. an `INCOMPLETE` marker in the working
+    directory), so a consumer can distinguish "finished and measured" from "abandoned mid-stream".
+
+11. **The over-built SMTP note.** From `fixtures/dead-form/RESULTS.md`: the winning run hand-rolled
+    a Node SMTP server, roughly 250 lines, for a fixture with no backend — a `karpathy-guidelines`
+    violation recorded as a note with no consequence. Open: whether the scoring rubric should treat
+    over-building as a scored row (and what weight it carries against a correct outcome) or keep it
+    as an observed note.
