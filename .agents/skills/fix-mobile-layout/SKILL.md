@@ -81,3 +81,5 @@ before you say it's fixed.
 Stop when the measurement is clean at 320, 390 and 1440, the page reads in a sensible order, and
 nothing important is hidden. If a number is still failing and you can't fix it, say which one
 and why rather than calling it done.
+
+When you are done, prove nothing else changed: `node scripts/compare.mjs <before> <after> --route repair`.

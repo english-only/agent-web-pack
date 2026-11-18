@@ -73,6 +73,10 @@
         {
           "type": "standard",
           "path": "standards/inspiration.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/content.md"
         }
       ],
       "evidence": "node scripts/compare.mjs before.html after.html — the side-by-side must look different; node scripts/measure.mjs <url|file>"

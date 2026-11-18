@@ -63,6 +63,15 @@ direction, `visual-polish` deleted the invented proof rather than dressing it, t
 41% of the first screen and passed `measure --seo` with no threshold broken at 1440, 390 and 320.
 The comparison image and the full account are in `fixtures/generic-landing/`.
 
+### Hardened (2026-11-18, after the weak-model runs)
+
+- **`compare.mjs --route repair`**: the verdict line reads a small change as the success it is on
+  a repair, instead of the redesign wording "invisible". Default unchanged.
+- **The redesign route loads `standards/content.md`**, and `AGENTS.md` states that placeholder or
+  invented content may not sit behind a "done" claim.
+- **"The vendored engine is the default; other installed engines are opt-in"** is now stated in
+  `AGENTS.md`, after a run picked up globally installed engines on its own.
+
 ### Added (charter and weak-model evidence, 2026-11-18)
 
 - **`CHARTER.md`** states the pack's website scope — content, presentation, website-depth middle-end

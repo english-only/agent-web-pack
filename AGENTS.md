@@ -90,6 +90,11 @@ ours: the content check, the standards, and the measurement that says whether th
 Load the engine, then run the guardrail. Never let a guardrail pretend to be an engine, or an
 engine ship without being measured.
 
+**The vendored engine is the default; other installed engines are opt-in.** Another design engine
+being present on the machine — `design-taste-frontend`, `design-engineering`, anything else — does
+not make it part of a route. Load only `taste-engine` unless the person names another engine, or a
+project's own instructions do.
+
 ### Not covered
 
 Say so plainly, then fall back to the project's conventions. These stay out on purpose:
@@ -103,6 +108,12 @@ domains, whole-site performance budgets.
 Before a non-trivial change — a feature, a bug fix, a refactor — load `karpathy-guidelines`.
 It covers assumptions, scope, surgical edits and how to define done.
 
+**Placeholder or invented content is a fault to fix, not a style to preserve.** If
+`measure.mjs` reports placeholder tells, or a page carries invented testimonials, statistics,
+team members or client names, a redesign may not be claimed done while they remain — unless the
+person explicitly says to leave the copy alone, in which case say the failures are declined and
+still show them. "Out of redesign scope" does not make a fake proof go away.
+
 Before claiming a visual, responsive or accessibility change is done, run `scripts/measure.mjs`.
 It reports type sizes and the steps between them, characters per line, spacing tiers, contrast
 failures, accent count, heading order, overflow, tap targets, unlabelled fields, missing alt
@@ -113,9 +124,10 @@ so.
 The instruments bring their own headless browser. Do not start a server, install Playwright, or go
 looking for a browser tool — running the script is the whole step.
 
-Before claiming a redesign landed, run `scripts/compare.mjs <before> <after>` and show the
-side-by-side. Under ten percent changed is invisible; under thirty-five it is a tidy-up, not a
-redesign.
+Before claiming a redesign landed, run `scripts/compare.mjs <before> <after> --route redesign`
+and show the side-by-side. Under ten percent changed is invisible; under thirty-five it is a
+tidy-up, not a redesign. After a repair, pass `--route repair`: a small number is the right
+answer there, because the look should be preserved.
 
 Before claiming a page is fast, run `scripts/perf.mjs`. It reports LCP, CLS, TTFB, transfer
 weight and JS weight against budgets. INP is not measured; say that rather than implying it is.

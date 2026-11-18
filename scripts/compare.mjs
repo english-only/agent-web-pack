@@ -2,13 +2,17 @@
 // Compare two versions of a page: side by side, and with a number.
 //
 //   node scripts/compare.mjs <before.html|url> <after.html|url> [--width 1440] [--out compare.png]
+//                             [--route redesign|repair]
 //
 // The number is a crude but honest measure of visible change: both pages are rendered at the
 // same width, scaled to the same height, and split into a grid of cells. A cell counts as
 // changed when its average colour moves more than the threshold below. That is not a design
 // judgement — it answers one narrow question: would a person see a difference at a glance.
 //
-// Use it after "make it pop". A redesign that scores in the single digits did not happen.
+// The route decides what the number means. On a redesign, a small number is failure. On a
+// repair, the same small number is success — the person asked for the bug fixed, not a new
+// page — so pass `--route repair` and the verdict line reads the score the other way round.
+// Without `--route` the redesign reading is the default.
 
 import puppeteer from 'puppeteer';
 import { createServer } from 'node:http';
@@ -32,11 +36,13 @@ const args = process.argv.slice(2);
 const positional = [];
 let width = 1440;
 let out = 'compare.png';
+let route = 'redesign';
 
 for (let i = 0; i < args.length; i++) {
   const arg = args[i];
   if (arg === '--width') width = Number(args[++i]) || width;
   else if (arg === '--out') out = args[++i] || out;
+  else if (arg === '--route') route = args[++i] || route;
   else if (arg.startsWith('--')) {
     console.error(`unknown flag: ${arg}`);
     process.exit(2);
@@ -44,7 +50,11 @@ for (let i = 0; i < args.length; i++) {
 }
 
 if (positional.length !== 2) {
-  console.error('usage: node scripts/compare.mjs <before> <after> [--width 1440] [--out file.png]');
+  console.error('usage: node scripts/compare.mjs <before> <after> [--width 1440] [--out file.png] [--route redesign|repair]');
+  process.exit(2);
+}
+if (!['redesign', 'repair'].includes(route)) {
+  console.error(`unknown route: ${route} (redesign or repair)`);
   process.exit(2);
 }
 
@@ -160,10 +170,17 @@ await browser.close();
 servers.forEach((s) => s.close());
 
 console.log(`visibility  ${result.percent}% of ${result.cells} cells changed`);
-if (result.percent < 10) console.log('            — invisible: nobody would notice');
-else if (result.percent < 35) console.log('            — a tidy-up, not a redesign');
-else if (result.percent < 60) console.log('            — clearly restyled');
-else console.log('            — a different page');
+if (route === 'repair') {
+  if (result.percent >= 60) console.log('            — this is a restyle, not the repair asked for');
+  else if (result.percent >= 35) console.log('            — far more changed than a repair should');
+  else if (result.percent >= 10) console.log('            — borderline: check nothing beyond the defect changed');
+  else console.log('            — surgical: the look is preserved, which is what a repair should do');
+} else {
+  if (result.percent < 10) console.log('            — invisible: nobody would notice');
+  else if (result.percent < 35) console.log('            — a tidy-up, not a redesign');
+  else if (result.percent < 60) console.log('            — clearly restyled');
+  else console.log('            — a different page');
+}
 console.log(`side by side ${out}`);
 console.log('The number is a proxy. The image is the evidence: look at it before deciding.');
 process.exit(0);
