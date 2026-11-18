@@ -11,10 +11,17 @@ ledger is lost work.
 2. **Install-time mode.** Is the lean / guided split approved, and which ships by default? See
    proposed rows P1 and P2 in the ledger.
 
-3. **Weak-model validation.** Nothing proves a 30B model follows the map. A first attempt with
-   `bailu-2.7-lite` stalled on a provider stream error before it changed a file; it had loaded
-   `fix-mobile-layout` correctly, which is all that run established. A fresh set of runs is in
-   progress on free OpenCode models; results need recording when they finish.
+3. **Weak-model validation.** Partial evidence, 2026-11-18 (free OpenCode models, recorded in
+   `tests/results/`). The repair route held: `flint-40b-free` loaded `fix-mobile-layout` and the
+   responsive standard, fixed overflow, tap targets and mobile body size, and changed 1% of the
+   screen (correct for a repair) — but left pre-existing type-scale failures the instruments still
+   flag. The redesign route routed correctly but did not finish honestly: `glm-5.3-flash-free`
+   loaded the engine, named the placeholder-content problem and declared a provisional style, then
+   restyled to 37% while keeping fake proof ("John Doe" repeated) and hit 22 broken thresholds
+   before a quota cut; it never deleted or relabelled the invented material. A `flint-40b-free`
+   redesign run is still in progress. The open part is no longer "did it load the map?" but "does a
+   weak model carry the map's content-honesty and finish-to-green requirements without a stronger
+   model watching?"
 
 4. **The style question in a non-interactive run.** The engine asks which direction to take; the
    pack authorises a provisional choice. That is a guess. The completed strong-model run passed

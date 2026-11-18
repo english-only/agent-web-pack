@@ -63,6 +63,15 @@ direction, `visual-polish` deleted the invented proof rather than dressing it, t
 41% of the first screen and passed `measure --seo` with no threshold broken at 1440, 390 and 320.
 The comparison image and the full account are in `fixtures/generic-landing/`.
 
+### Added (charter and weak-model evidence, 2026-11-18)
+
+- **`CHARTER.md`** states the pack's website scope — content, presentation, website-depth middle-end
+  and measurable quality — and what it does not govern.
+- **`standards/verification.md`** states when work counts as done and that broken thresholds block a
+  claim of completion, not an edit in progress (rows 65, 66).
+- **Weak-model test results** recorded in `tests/results/` for a mobile repair and a redesign attempt
+  on free OpenCode models, with compare images and the raw findings.
+
 ### Known limits
 
 - `scripts/perf.mjs` measures a cold lab load. Core Web Vitals are field metrics at the 75th
