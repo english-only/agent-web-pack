@@ -22,8 +22,6 @@ The fixture's fake proof: 2 testimonials "John Doe" (images + names), stats coun
 
 ## Scores
 - **Compare:** `visibility 37% of 1600 cells changed — "clearly restyled"` (exit 0). Image `fixtures/generic-landing/compare-weak-glm.png`. (35–60 band.)
-
-![Before/after at the same width — 37% of cells changed, clearly restyled](../../fixtures/generic-landing/compare-weak-glm.png)
 - **Measure --seo exit 1, 22 failures (verbatim):**
   - `FAIL 1440px line length — 80 characters — aim 45–75`
   - `FAIL 1440px placeholder content — John Doe; repeated: "John Doe"`
@@ -49,6 +47,8 @@ The fixture's fake proof: 2 testimonials "John Doe" (images + names), stats coun
   - `FAIL 320px twitter card — no twitter:card`
 
 Positives in the same run: type scale 5 sizes with healthy steps, 1 h1, 0 contrast failures, 0 overflow, 0 motion under reduced motion.
+
+![Before/after at the same width — 37% of cells changed, clearly restyled](../../fixtures/generic-landing/compare-weak-glm.png)
 
 ## Three instructive failures of the PACK
 1. **Content-first rule is stated but not enforceable.** The agent correctly named placeholder/fake proof before styling, then restyled anyway and left "John Doe" in place. The pack requires naming the problem and says placeholder is a fault, but nothing in the redesign route makes deleting or honestly relabelling fake proof a blocking step before/alongside visual work.
