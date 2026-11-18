@@ -5,8 +5,12 @@
 // measure.mjs against the fixture, which is deliberately bad, and asserts the specific faults
 // we recorded by hand are still being found. If one stops appearing, the detector regressed —
 // not the fixture.
+//
+// The exit code is part of the verdict: findings printed with an exit 0 would let a measure
+// hacked to always pass through the whole gate. Every run on a broken fixture must exit
+// non-zero as well as name the faults.
 
-import { execFileSync } from 'node:child_process';
+import { spawnSync } from 'node:child_process';
 
 const FIXTURE = 'fixtures/generic-landing/.work/blue-star/index.html';
 
@@ -23,19 +27,20 @@ const expected = [
   '390px placeholder content',
 ];
 
-let raw;
-try {
-  raw = execFileSync('node', ['scripts/measure.mjs', FIXTURE, '--json'], {
-    encoding: 'utf8',
-    maxBuffer: 32 * 1024 * 1024,
-  });
-} catch (err) {
-  // measure exits non-zero when it finds problems, which is the entire point here.
-  raw = err.stdout;
-}
+// measure exits 1 on a broken fixture, and the exit code is asserted, not swallowed: a
+// measure that always exits 0 must fail here even if it keeps printing the findings.
+const proc = spawnSync(process.execPath, ['scripts/measure.mjs', FIXTURE, '--json'], {
+  encoding: 'utf8',
+  maxBuffer: 32 * 1024 * 1024,
+});
+const raw = proc.stdout || '';
 
-if (!raw) {
-  console.error('✖ measure produced no output — the script itself is broken');
+if (proc.status === 0) {
+  console.error('✖ measure exited 0 on a deliberately broken fixture — findings printed but the exit code claimed a pass');
+  process.exit(1);
+}
+if (proc.status !== 1) {
+  console.error(`✖ measure did not exit 1 on a broken fixture (got ${proc.status}) and produced no usable output`);
   process.exit(1);
 }
 
@@ -68,14 +73,14 @@ const extra = [
 ];
 
 for (const [file, flag, value, labels] of extra) {
-  let out;
-  try {
-    out = execFileSync('node', ['scripts/measure.mjs', file, flag, value, '--json'], {
-      encoding: 'utf8',
-      maxBuffer: 32 * 1024 * 1024,
-    });
-  } catch (err) {
-    out = err.stdout;
+  const proc2 = spawnSync(process.execPath, ['scripts/measure.mjs', file, flag, value, '--json'], {
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  const out = proc2.stdout || '';
+  if (proc2.status !== 1) {
+    console.error(`✖ ${file}: expected exit 1 on a broken fixture, got ${proc2.status}`);
+    process.exit(1);
   }
   let report2;
   try {
@@ -92,5 +97,5 @@ for (const [file, flag, value, labels] of extra) {
   }
 }
 
-console.log(`✓ self-test: ${expected.length} known faults detected on the landing fixture`);
-console.log(`✓ self-test: mobile overflow and form labels detected on their fixtures`);
+console.log(`✓ self-test: ${expected.length} known faults detected on the landing fixture, exit 1`);
+console.log(`✓ self-test: mobile overflow and form labels detected on their fixtures, exit 1`);

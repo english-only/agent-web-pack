@@ -463,9 +463,9 @@ for (const r of results) {
   if (r.overflow > T.overflow.maxPx) {
     check(false, `${where} overflow`, `${r.overflow}px wider than the viewport`);
   }
-  if (r.hiddenOverflow && r.overflow > T.overflow.maxPx) {
-    check(false, `${where} hidden overflow`, 'body has overflow-x: hidden — the symptom is hidden, not fixed');
-  }
+  // overflow-x: hidden on html/body is still reported — as information on the overflow line
+  // below — but it gets no second verdict here: the condition above already fires for exactly
+  // the same pages, so a hidden-overflow verdict could only ever duplicate that FAIL.
   if (mobile && r.tapTargets.under44 > 0) {
     check(false, `${where} tap targets`, `${r.tapTargets.under44} of ${r.tapTargets.total} under ${T.targets.minPx}px`);
   }  if (r.content.tells.length > 0) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Negative-path tests for the gate's own checkers.
+// Negative-path tests for the gate's own checkers and instruments.
 //
 // The gate validates the pack's content; nothing validated the validators. A checker gutted to
 // print ✓ unconditionally would pass `npm run verify` forever. This script builds scratch trees
@@ -8,9 +8,17 @@
 //
 // The checkers accept an optional root argument (default: this repo, behaviour unchanged)
 // precisely so these faults can be built outside the pack.
+//
+// The two browser instruments get the same treatment, because a verdict that cannot fail is
+// not a verdict:
+// - perf.mjs must refuse to run when its budgets are missing, and must exit 1 on a page that
+//   genuinely breaches one;
+// - measure.mjs must not print a second verdict for a fault it already reported.
 
 import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { deflateSync, crc32 } from 'node:zlib';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -139,10 +147,136 @@ for (const check of checks) {
   }
 }
 
-if (failed) {
-  console.error(`\n${failed} of ${checks.length} checker(s) did not fail on their scratch faults.`);
+// ---------- the instruments' failure modes ----------
+//
+// Different invocation shape from the checkers above (these drive measure.mjs and perf.mjs
+// directly), so they get their own section. The heavy page lives under /tmp/opencode, never
+// in the repo.
+
+const page = (body) =>
+  `<!doctype html>\n<html><head><title>instrument scratch</title></head><body>${body}</body></html>\n`;
+
+// A real, decodable PNG: width×height of random noise. Noise does not compress, so the served
+// size is the raw size — and unlike a fake image (which Chrome abandons part-way through when
+// it fails to decode), a valid image is downloaded in full.
+function heavyPng(width, height) {
+  const stride = width * 3 + 1;
+  const raw = Buffer.alloc(stride * height);
+  for (let y = 0; y < height; y++) {
+    raw[y * stride] = 0; // filter: none
+    randomBytes(width * 3).copy(raw, y * stride + 1);
+  }
+  const chunk = (type, data) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, 'ascii'), data]);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(body) >>> 0);
+    return Buffer.concat([len, body, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(width, 0);
+  ihdr.writeUInt32BE(height, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 2; // colour type: truecolour RGB
+  return Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk('IHDR', ihdr),
+    chunk('IDAT', deflateSync(raw)),
+    chunk('IEND', Buffer.alloc(0)),
+  ]);
+}
+
+let instrumentFailures = 0;
+const reportInstrument = (name, problems) => {
+  if (problems.length === 0) console.log(`✓ ${name}`);
+  else {
+    instrumentFailures++;
+    console.error(`✖ ${name}`);
+    for (const problem of problems) console.error(`  ${problem}`);
+  }
+};
+
+// perf.mjs must fail loudly when the performance block is missing from its thresholds file:
+// a silent `{}` default turns a broken ruleset into "every budget passes".
+{
+  const root = join(GATE, 'perf-no-budgets');
+  mkdirSync(join(root, 'rulesets'), { recursive: true });
+  writeFileSync(join(root, 'rulesets', 'thresholds.json'), JSON.stringify({ version: 1 }, null, 2) + '\n');
+  writeFileSync(join(root, 'index.html'), page('<p>A plain page that breaches nothing.</p>\n'));
+  const proc = spawnSync(
+    process.execPath,
+    [join(REPO, 'scripts', 'perf.mjs'), join(root, 'index.html'), '--thresholds', join(root, 'rulesets', 'thresholds.json')],
+    { cwd: REPO, encoding: 'utf8' },
+  );
+  const output = (proc.stdout || '') + (proc.stderr || '');
+  const problems = [];
+  if (proc.status === 0) problems.push('exited 0 — a missing performance block read as "all budgets pass"');
+  if (!output.includes('performance')) problems.push('output never names the missing "performance" block');
+  reportInstrument('perf.mjs fails loudly when the performance block is missing from the thresholds', problems);
+}
+
+// A genuinely heavy page must breach the transfer budget and exit 1. A 1024×1024 noise image
+// is ~3MB served, well over the 1500KB budget in rulesets/thresholds.json.
+{
+  const heavy = '/tmp/opencode/heavy-page';
+  rmSync(heavy, { recursive: true, force: true });
+  mkdirSync(heavy, { recursive: true });
+  writeFileSync(join(heavy, 'heavy.png'), heavyPng(1024, 1024));
+  writeFileSync(join(heavy, 'index.html'), page('<img src="heavy.png" alt="heavy" width="800" height="600">\n'));
+  const proc = spawnSync(process.execPath, [join(REPO, 'scripts', 'perf.mjs'), join(heavy, 'index.html')], {
+    cwd: REPO,
+    encoding: 'utf8',
+    timeout: 120000,
+  });
+  const output = (proc.stdout || '') + (proc.stderr || '');
+  const problems = [];
+  if (proc.status !== 1) problems.push(`expected exit 1, got ${proc.status}`);
+  if (!output.includes('FAIL') || !output.includes('transfer')) problems.push('no transfer breach reported');
+  if (!output.includes('budget(s) exceeded')) problems.push('no "budget(s) exceeded" line');
+  reportInstrument('perf.mjs reports the transfer breach and exits 1 on a heavy page', problems);
+}
+
+// measure.mjs must report an overflowing page exactly once. The former "hidden overflow"
+// verdict fired only ever alongside the plain overflow verdict (same condition), so a page
+// could get two FAIL lines for one fault. The real overflow check must still fire when
+// overflow-x: hidden is masking it — and nothing else may duplicate it.
+{
+  const root = join(GATE, 'measure-hidden-overflow');
+  mkdirSync(root, { recursive: true });
+  writeFileSync(join(root, 'style.css'), 'body { overflow-x: hidden; margin: 0; }\n');
+  writeFileSync(
+    join(root, 'index.html'),
+    `<!doctype html>\n<html><head><title>instrument scratch</title>` +
+      `<link rel="stylesheet" href="style.css"></head>` +
+      `<body><div style="width:2000px;height:80px;background:#333"></div></body></html>\n`,
+  );
+  const proc = spawnSync(
+    process.execPath,
+    [join(REPO, 'scripts', 'measure.mjs'), join(root, 'index.html'), '--width', '390', '--json'],
+    { cwd: REPO, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
+  );
+  let labels = [];
+  try {
+    labels = JSON.parse(proc.stdout || '').findings.filter((f) => !f.ok).map((f) => f.label);
+  } catch {
+    // handled below by the exit and overflow assertions
+  }
+  const problems = [];
+  if (proc.status !== 1) problems.push(`expected exit 1, got ${proc.status}`);
+  if (!labels.includes('390px overflow')) problems.push('the real overflow verdict did not fire');
+  if (labels.includes('390px hidden overflow')) {
+    problems.push('a duplicate "hidden overflow" verdict fired alongside "overflow"');
+  }
+  reportInstrument('measure.mjs reports a hidden-overflow page exactly once', problems);
+}
+
+if (failed || instrumentFailures) {
+  const total = failed + instrumentFailures;
+  console.error(`\n${total} of ${checks.length + 3} test(s) did not fail loudly on their faults.`);
   process.exit(1);
 }
 
 rmSync(GATE, { recursive: true, force: true });
-console.log(`\nall ${checks.length} checker(s) fail loudly on known faults.`);
+rmSync('/tmp/opencode/heavy-page', { recursive: true, force: true });
+console.log(`\nall ${checks.length + 3} test(s) fail loudly on known faults.`);

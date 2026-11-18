@@ -17,7 +17,7 @@
     "compare": "node scripts/compare.mjs",
     "check:perf": "node scripts/perf.mjs samples/landing/index.html && node scripts/perf.mjs samples/form/index.html",
     "perf": "node scripts/perf.mjs",
-    "check:compare": "node scripts/compare.mjs samples/landing/index.html samples/landing/index.html --out /tmp/compare-self.png | grep -q '0% of' && node scripts/compare.mjs samples/landing/index.html samples/landing/index.html --out /tmp/compare-repair-self.png --route repair | grep -q 'surgical' && echo 'compare self-test ok'",
+    "check:compare": "node scripts/compare.mjs samples/landing/index.html samples/landing/index.html --out /tmp/compare-self.png | grep -q '0% of' && node scripts/compare.mjs samples/landing/index.html samples/landing/index.html --out /tmp/compare-repair-self.png --route repair | grep -q 'surgical' && node scripts/compare.mjs samples/landing/index.html samples/form/index.html --out /tmp/compare-different.png | grep -q 'a tidy-up, not a redesign' && echo 'compare self-test ok'",
     "check:links": "node scripts/check-links.mjs",
     "check:form": "node scripts/test-form-sample.mjs",
     "check:gatefail": "node scripts/test-gate.mjs",

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Measure what loads and when.
 //
-//   node scripts/perf.mjs <url|file> [--width 1440] [--json]
+//   node scripts/perf.mjs <url|file> [--width 1440] [--json] [--thresholds rulesets/thresholds.json]
 //
 // Reports the numbers the performance skills talk about — TTFB, FCP, LCP, CLS, transfer size,
 // JS weight — from a cold cache, at one viewport. It does not measure INP: that needs real
@@ -16,7 +16,6 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const T = JSON.parse(readFileSync(join(HERE, '..', 'rulesets', 'thresholds.json'), 'utf8')).performance ?? {};
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -37,9 +36,25 @@ const jsonOut = args.includes('--json');
 const width = Number(args[args.indexOf('--width') + 1]) || 1440;
 
 if (!target) {
-  console.error('usage: node scripts/perf.mjs <url|file> [--width 1440] [--json]');
+  console.error('usage: node scripts/perf.mjs <url|file> [--width 1440] [--json] [--thresholds rulesets/thresholds.json]');
   process.exit(2);
 }
+
+const thresholdsFlag = args.indexOf('--thresholds');
+const thresholdsPath = thresholdsFlag > -1 ? args[thresholdsFlag + 1] : join(HERE, '..', 'rulesets', 'thresholds.json');
+if (thresholdsFlag > -1 && (!thresholdsPath || thresholdsPath.startsWith('--'))) {
+  console.error('--thresholds needs a path to a thresholds file');
+  process.exit(2);
+}
+
+// The budgets are the whole point of the exit code, so they are loaded loudly: a missing
+// performance block is a hard failure, never a silent "every budget passes".
+const rulesets = JSON.parse(readFileSync(thresholdsPath, 'utf8'));
+if (!rulesets.performance || typeof rulesets.performance !== 'object') {
+  console.error(`no "performance" block in ${thresholdsPath} — without budgets nothing here can pass or fail honestly`);
+  process.exit(2);
+}
+const T = rulesets.performance;
 
 let server = null;
 let url = target;
