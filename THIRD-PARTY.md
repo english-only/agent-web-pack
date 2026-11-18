@@ -28,6 +28,7 @@ unverifiable status of `karpathy-guidelines`, and the W3C notice for the DTCG sc
 
 ## Updating a borrowed asset
 
+0. Run `npm run check:drift` to see which pins have moved and which local files use them.
 1. Fetch the upstream at the new commit and diff it against the local copy.
 2. If upstream changed, re-apply only the local overlay, never a hand-merge of prose.
 3. Update the pinned commit in this table and in the file's own source line.

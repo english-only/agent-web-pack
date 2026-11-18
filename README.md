@@ -90,8 +90,13 @@ HTML.
 npm run verify:full
 ```
 
-`verify:full` adds the samples' measurements and a self-test asserting the checker still detects
+`verify:full` adds the samples' measurements, their performance budgets, a comparison self-test,
+a live test of the form sample's status codes, and a self-test asserting the checker still detects
 nine known faults on a deliberately broken page.
+
+Nothing in the gate touches the network. `npm run check:drift` is the one command that does: it
+asks GitHub how far each borrowed pin is behind its repository's head, and names the local files
+that use it. Run it before a release, or weekly.
 
 ## Measuring a page
 

@@ -33,6 +33,7 @@ Both must exit zero. If a check fails, fix the cause — never weaken the check 
 
 - [ ] Every borrowed file appears in `THIRD-PARTY.md` with licence and commit (enforced: `check:skills`
       fails a vendored skill that is unrecorded or has no licence notice).
+- [ ] `npm run check:drift` shows no pin behind upstream, or the movement is recorded as accepted.
 - [ ] No borrowed asset has been silently reworded.
 - [ ] The DTCG schema ships with its W3C notice (`schemas/LICENSE-dtcg.txt`).
 - [ ] `karpathy-guidelines` still has no upstream licence file. Confirm one, or drop the skill,

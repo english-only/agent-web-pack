@@ -19,7 +19,8 @@
     "perf": "node scripts/perf.mjs",
     "check:compare": "node scripts/compare.mjs samples/landing/index.html samples/landing/index.html --out /tmp/compare-self.png | grep -q '0% of' && echo 'compare self-test ok'",
     "check:links": "node scripts/check-links.mjs",
-    "check:form": "node scripts/test-form-sample.mjs"
+    "check:form": "node scripts/test-form-sample.mjs",
+    "check:drift": "node scripts/check-upstream.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0",

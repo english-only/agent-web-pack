@@ -77,6 +77,7 @@ evidence in the row rather than starting the argument again.
 | 61 | **Provenance table covers every borrowed skill**, and the vendored `taste-engine` now includes its `tests/` so upstream's own validator passes and none of its internal links dangle. | A vendored copy that cannot pass its own validation is not a copy, it is a fork. | 2026-11-17 |
 | 62 | **`scripts/perf.mjs` measures what the performance route teaches** — LCP, CLS, TTFB, transfer weight and JS weight from a cold cache, against budgets in `rulesets/thresholds.json`. INP is reported as unmeasured. | The pack taught Core Web Vitals and measured none of them. The fixture turns out to ship 17.4MB of images; no design review would have found that. | 2026-11-17 |
 | 63 | **The vendored engine is the default; other installed engines are opt-in.** A run on this machine auto-selected the globally installed `design-taste-frontend` because it happened to be present. | A pack whose behaviour changes with whatever is installed is not reproducible, and an unlicensed skill should never be chosen automatically. | 2026-11-17 |
+| 64 | **`scripts/check-upstream.mjs` reports drift on every pin.** `npm run check:drift` asks GitHub how far each borrowed commit is behind its repository's head, and names which local paths use it. Informational, never in the gate, because the gate must not need a network. | Pins age silently; the update procedure in `THIRD-PARTY.md` was a chore nobody scheduled. Six repositories, not ten skills, so the API cost is twelve requests. | 2026-11-18 |
 
 ---
 

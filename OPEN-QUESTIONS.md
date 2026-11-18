@@ -38,8 +38,7 @@ ledger is lost work.
 9. **Real-world fixtures.** The landing fixture is borrowed and real; the mobile and form fixtures
    are written here. Worth adding one real page per route when a good one turns up.
 
-10. **Upstream drift.** Ten borrowed skills are pinned to commits. Nothing checks whether upstream
-    has moved; the update procedure in `THIRD-PARTY.md` is manual and run by a person.
+
 
 11. **Design-reference MCP.** INSPO and its alternatives are researched and mentioned in
     `standards/inspiration.md`, but no route installs or recommends one by default. Optional may be

@@ -21,6 +21,9 @@ permissively licensed upstream states those policies.
   for "audit my site" and "what should I fix first".
 - **A build route** — "build me a landing page", "add a hero", "add a pricing section". The engine
   chooses direction, the content standard sets the claim first.
+- **`scripts/check-upstream.mjs`** (`npm run check:drift`): asks GitHub how far each pinned commit
+  is behind its repository's head and which local paths use it. Deliberately outside the gate, so
+  the gate never needs a network.
 - **`check:links`** in the gate: every relative link in the pack's own markdown must resolve, which
   is the lesson the vendored engine taught by shipping references without their files.
 - **`check:engine`** in the gate: the vendored `taste-engine` runs its own validator, so a broken
