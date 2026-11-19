@@ -145,8 +145,9 @@ finding that no design review would have surfaced.
 
 Eleven skills are borrowed, each pinned to a commit in `THIRD-PARTY.md` and kept verbatim apart from
 frontmatter metadata and, in two cases, a labelled overlay. Ten are MIT with the notice shipped
-alongside each skill; `karpathy-guidelines` declares MIT but publishes no licence file and names no
-holder, which `THIRD-PARTY-LICENSES.md` states plainly rather than papering over.
+alongside each skill; `karpathy-guidelines` is MIT by upstream's README and plugin-manifest
+declarations, which name its author (`forrestchang`) — no upstream `LICENSE` file exists, and
+`THIRD-PARTY-LICENSES.md` records the declaration as the grant's source.
 
 Two stronger engines — Impeccable and `design-taste-frontend` — are recommended but not vendored;
 the reasons are in `standards/inspiration.md`, not in the provenance table, because they are

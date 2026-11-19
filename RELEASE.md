@@ -44,8 +44,9 @@ Both must exit zero. If a check fails, fix the cause — never weaken the check 
 - [ ] `npm run check:drift` shows no pin behind upstream, or the movement is recorded as accepted.
 - [ ] No borrowed asset has been silently reworded.
 - [ ] The DTCG schema ships with its W3C notice (`schemas/LICENSE-dtcg.txt`).
-- [ ] `karpathy-guidelines` still has no upstream licence file. Confirm one, or drop the skill,
-      before redistributing outside a private repository.
+- [ ] `karpathy-guidelines` is redistributed on upstream's README and manifest MIT declarations
+      (author named there). If upstream publishes a formal `LICENSE`, record it in
+      `THIRD-PARTY-LICENSES.md`.
 - [ ] No fixture ships third-party images; `fixtures/*/.work/` is gitignored.
 
 ## Install

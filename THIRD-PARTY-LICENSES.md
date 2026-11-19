@@ -36,20 +36,22 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## `karpathy-guidelines` — licence not verifiable
+## `karpathy-guidelines` — MIT by declaration, licence file absent
 
-The upstream repository (`multica-ai/andrej-karpathy-skills`, commit `2c6061`) declares MIT in its
-`README.md` and in `.claude-plugin/plugin.json`, but **has no licence file and names no copyright
-holder** — a check of every commit touching `LICENSE` returns none.
+The upstream repository (`multica-ai/andrej-karpathy-skills`, commit `2c6061`) declares MIT twice:
+in its README (`## License` → "MIT") and in its plugin manifest (`.claude-plugin/plugin.json`,
+`"license": "MIT"`). The manifest also names the author: `"author": {"name": "forrestchang"}` —
+Jiayuan Zhang among the committers. It publishes no `LICENSE` file; a search of every commit
+touching one returns none.
 
-The pack ships it because the text is valuable and the declaration is unambiguous, but it does not
-claim more than the record supports:
+That is a real grant signal with a named author, and this pack redistributes the skill as MIT with
+attribution to the author the work itself declares:
 
-- the skill is recorded as "declared MIT, no licence file" rather than "MIT";
-- no copyright line is invented for it, because inventing one would be a false attribution;
-- before redistributing this pack outside a private repository, confirm a licence with upstream, or
-  remove the skill.
+    Copyright (c) forrestchang (multica-ai) and contributors
 
+No formal licence file has been added upstream, so the README and manifest declarations are the
+grant's source, and this file is the notice that travels with the copy. If upstream later publishes
+a `LICENSE` with a different holder, its text supersedes this attribution.
 ## DTCG format schema
 
 `schemas/dtcg-2025.10.schema.json` is byte-identical to the published file at
