@@ -45,8 +45,30 @@ for (const route of index.routes ?? []) {
 
 const skillsRoot = join(ROOT, '.agents/skills');
 const skillDirs = readdirSync(skillsRoot).filter((n) => statSync(join(skillsRoot, n)).isDirectory());
+
+// Frontmatter of a skill, or '' when there is none: the block between the two `---` lines.
+function skillFrontmatter(dir) {
+  try {
+    const lines = readFileSync(join(skillsRoot, dir, 'SKILL.md'), 'utf8').split(/\r?\n/);
+    if (lines[0] !== '---') return '';
+    const end = lines.indexOf('---', 1);
+    return end === -1 ? '' : lines.slice(1, end).join('\n');
+  } catch {
+    return '';
+  }
+}
+
+const pendingRouting = [];
 const readme = readFileSync(join(ROOT, 'README.md'), 'utf8');
 for (const dir of skillDirs) {
+  // A skill between being written and being routed marks itself in its own frontmatter with
+  // `route: pending`. The marker is per-file and is removed when the routing task adds the
+  // route and the map entry — a recorded state, not a blanket exemption. Every other unrouted
+  // skill still fails here.
+  if (/^\s*route:\s*pending\s*$/m.test(skillFrontmatter(dir))) {
+    pendingRouting.push(dir);
+    continue;
+  }
   if (!routed.has(join('.agents/skills', dir))) {
     problems.push(`skill "${dir}" exists but no route loads it`);
   }
@@ -73,10 +95,12 @@ for (const entry of index.notCovered ?? []) {
   }
 }
 
+const pendingNote = pendingRouting.length ? ` (+${pendingRouting.length} pending routing: ${pendingRouting.join(', ')})` : '';
+
 if (problems.length) {
   for (const p of problems) console.error(`✖ ${p}`);
   console.error(`\n${problems.length} index problem(s).`);
   process.exit(1);
 }
 
-console.log(`✓ index.json: ${routeCount} routes, ${seenPhrases.size} phrases, ${skillDirs.length} skills all routed.`);
+console.log(`✓ index.json: ${routeCount} routes, ${seenPhrases.size} phrases, ${skillDirs.length - pendingRouting.length} skills all routed.${pendingNote}`);

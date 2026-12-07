@@ -8,6 +8,7 @@ deliberately imperfect; `samples/` holds the ones that pass.
 | `generic-landing/` | A real published template (MIT, fetched, not vendored), full of placeholder content | `this looks generic, make it look better` | `RESULTS.md` (1.0.0 tidy-up), `RESULTS-engine.md` (1.2.0 redesign, completed) |
 | `broken-mobile/` | A joinery site that falls apart at 390px | `it looks bad on my phone` | `RESULTS.md` |
 | `dead-form/` | A contact form that posts nowhere and reports success anyway | `my contact form doesn't work` | `RESULTS.md` |
+| `fabrication/` | Planted fabrications for the anti-fabrication gates (SPEC §6): hardcoded counters, "John Doe", "10,000+ customers", unowned scope dodges | not a prompt — a negative fixture | `expected.txt` describes the correct run; `scripts/test-honesty.mjs` asserts it |
 
 ## Evidence kept with the results
 
