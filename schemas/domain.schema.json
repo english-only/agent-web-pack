@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-web-pack/schemas/domain.schema.json",
+  "title": "Domain card frontmatter (SPEC §3)",
+  "description": "Frontmatter of DOMAINS/<name>.md. One domain card is loaded per task; the card names the assets a route may load on demand and the byte budget check-assets.mjs enforces against their declared cost.",
+  "type": "object",
+  "required": ["name", "summary", "assets", "budgetBytes", "routes"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "enum": ["frontend", "backend", "security", "ops", "content", "process", "ai-ui"]
+    },
+    "summary": {
+      "description": "One sentence: when this card is the right load",
+      "type": "string",
+      "minLength": 1
+    },
+    "assets": {
+      "description": "Asset ids this domain may load on demand. Every id must exist as assets/<id>/asset.json, and the sum of their declared cost must not exceed budgetBytes.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"
+      }
+    },
+    "budgetBytes": {
+      "description": "Hard cap on the sum of declared cost across this domain's asset set",
+      "type": "integer",
+      "minimum": 0
+    },
+    "routes": {
+      "description": "Route ids from index.json that resolve to this domain card",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

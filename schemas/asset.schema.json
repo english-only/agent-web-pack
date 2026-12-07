@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-web-pack/schemas/asset.schema.json",
+  "title": "Asset contract (SPEC §4)",
+  "description": "Every asset lives in assets/<type>/<id>/ and declares itself here. The gate (scripts/check-assets.mjs) compiles this schema with Ajv draft 2020-12 and validates every asset.json before any other check runs.",
+  "type": "object",
+  "required": ["id", "type", "title", "licence", "maintainer", "reviewed", "cost"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "<type>/<slug>, matching the directory assets/<type>/<slug>/",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"
+    },
+    "type": {
+      "description": "One of the 30 asset types in SPEC §4",
+      "type": "string",
+      "enum": [
+        "skill", "domain", "manifest", "tokens", "theme", "section", "motion",
+        "font", "a11y", "state", "gate", "config", "hook", "subagent", "command",
+        "rules", "eval", "data", "template", "mcp", "lockfile", "questions",
+        "permissions", "icons", "corpus", "seed", "snippet", "errors", "ci", "env"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "licence": {
+      "description": "Must start with an allowed SPDX-like identifier; 'mixed' marks an asset assembled from several permissive sources, each recorded in LICENSE-NOTICE.md",
+      "type": "string",
+      "pattern": "^(MIT|Apache-2\\.0|ISC|CC0-1\\.0|CC-BY-4\\.0|W3C|PostgreSQL|OFL-1\\.1|MPL-2\\.0|mixed)"
+    },
+    "upstream": {
+      "description": "The source the asset was vendored from, pinned to a commit where the upstream is a git repository",
+      "type": "object",
+      "required": ["url"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "type": "string", "format": "uri" },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }
+      }
+    },
+    "hash": {
+      "description": "sha256 over the asset's payload files (everything in the directory except asset.json), as computed by check-assets.mjs",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "notice": {
+      "description": "Licence notice file inside the asset directory. Required by the gate whenever licence is not MIT or CC0-1.0.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._/-]+$"
+    },
+    "maintainer": {
+      "enum": ["upstream", "pack"]
+    },
+    "reviewed": {
+      "description": "Date of the last licence/content review; check:drift flags anything unreviewed for 12 months",
+      "type": "string",
+      "format": "date"
+    },
+    "requires": {
+      "description": "Asset ids that must be loaded (or already exist) for this asset to work",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9-]*$"
+      },
+      "uniqueItems": true
+    },
+    "verify": {
+      "description": "Command that proves the asset works (SPEC §9: no gate without a failing fixture applies to gates; data assets name their checker here)",
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "description": "Value per byte: the observed or testable failure this asset prevents (SPEC §3). An asset without one stays documented but unbuilt.",
+      "type": "string",
+      "minLength": 1
+    },
+    "files": {
+      "description": "Payload files the asset ships, relative to the asset directory. The gate checks each exists.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9._/-]+$" }
+    },
+    "cost": {
+      "description": "Bytes after rendering: total size of the payload files (everything in the asset directory except asset.json). The gate recomputes and enforces it, and domain budgets consume it.",
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

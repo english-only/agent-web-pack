@@ -1,0 +1,10 @@
+{
+  "lockfileVersion": 1,
+  "note": "Every shipped asset gets exactly one entry: id -> hash + licence. The hash is sha256 over the asset's payload files (everything in assets/<type>/<id>/ except asset.json), in sorted filename order, path and bytes both hashed — the same value scripts/check-assets.mjs computes, so a silent edit to any asset fails the gate until the lock is regenerated deliberately. Upstream commit, where one exists, lives in the asset's asset.json.",
+  "assets": {
+    "data/aria-roles": {
+      "hash": "sha256:d3a2d881f38ee9cf38fe41074542fde0f1896845afae1f27c095cb34b84aa75c",
+      "licence": "Apache-2.0"
+    }
+  }
+}

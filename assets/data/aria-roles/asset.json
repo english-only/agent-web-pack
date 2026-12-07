@@ -1,0 +1,18 @@
+{
+  "id": "data/aria-roles",
+  "type": "data",
+  "title": "ARIA role taxonomy (WAI-ARIA 1.2 slice)",
+  "licence": "Apache-2.0",
+  "upstream": {
+    "url": "https://github.com/A11yance/aria-query",
+    "commit": "c151dafa6ab17143479e5aeaa0826a3d657cc5be"
+  },
+  "hash": "sha256:d3a2d881f38ee9cf38fe41074542fde0f1896845afae1f27c095cb34b84aa75c",
+  "notice": "LICENSE-NOTICE.md",
+  "maintainer": "upstream",
+  "reviewed": "2026-12-07",
+  "requires": [],
+  "value": "Prevents invented ARIA role names and wrong role inheritance: when an agent authors widget markup, focuses a dialog, or explains keyboard behaviour, the role vocabulary and superclass chains come from the WAI-ARIA 1.2 Characteristics tables, not from memory.",
+  "files": ["roles.json", "LICENSE-NOTICE.md"],
+  "cost": 2847
+}
