@@ -15,7 +15,7 @@
 // draft 2020-12 through its dist/2020 entry point.
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { createHash } from 'node:crypto';
+import { hashAssetDir } from './lib/asset-hash.mjs';
 import { join, relative, basename, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
@@ -54,16 +54,8 @@ function walk(dir, out = []) {
 // asset.json, in sorted relative-path order, path and bytes both hashed. This
 // is the hash recorded in asset.json and in assets.lock.json, so a silent edit
 // to an asset fails the gate until the lock is regenerated.
-function payloadHash(dir) {
-  const files = walk(dir).filter((f) => basename(f) !== 'asset.json').sort();
-  const h = createHash('sha256');
-  for (const f of files) {
-    h.update(relative(dir, f).split('\\').join('/'));
-    h.update('\0');
-    h.update(readFileSync(f));
-  }
-  return `sha256:${h.digest('hex')}`;
-}
+// The algorithm lives in scripts/lib/asset-hash.mjs so the gate and the lock generator cannot drift.
+const payloadHash = (dir) => hashAssetDir(dir);
 
 function payloadBytes(dir) {
   return walk(dir)

@@ -15,7 +15,7 @@
     "check:samples": "node scripts/measure.mjs samples/landing/index.html --seo && node scripts/measure.mjs samples/form/index.html --seo",
     "check:triage": "node scripts/test-triage.mjs",
     "selftest": "node scripts/self-test.mjs",
-    "verify": "npm run check:tokens && npm run check:skills && npm run check:index && npm run check:assets && npm run check:tasktypes && npm run check:links && npm run check:engine && npm run check:html && npm run check:discovery && node scripts/check-budget.mjs",
+    "verify": "npm run check:tokens && npm run check:skills && npm run check:index && npm run check:assets && node scripts/lock-assets.mjs --check && npm run check:tasktypes && npm run check:links && npm run check:engine && npm run check:html && npm run check:discovery && node scripts/check-budget.mjs",
     "verify:full": "npm run verify && npm run check:samples && npm run check:perf && npm run check:compare && npm run check:form && npm run check:provenance && npm run check:scopes && npm run check:honesty && npm run selftest && npm run check:gatefail && npm run check:design && npm run check:install && npm run test:discovery && npm run check:triage && node scripts/check-budget.mjs --class=B",
     "compare": "node scripts/compare.mjs",
     "check:perf": "node scripts/perf.mjs samples/landing/index.html && node scripts/perf.mjs samples/form/index.html",
@@ -31,7 +31,8 @@
     "check:honesty": "node scripts/test-honesty.mjs",
     "check:drift": "node scripts/check-upstream.mjs",
     "check:discovery": "node scripts/discover-lint.mjs",
-    "test:discovery": "node scripts/test-discovery.mjs"
+    "test:discovery": "node scripts/test-discovery.mjs",
+    "lock:assets": "node scripts/lock-assets.mjs"
   },
   "devDependencies": {
     "ajv": "^8.20.0",
