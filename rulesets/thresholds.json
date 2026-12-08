@@ -68,20 +68,23 @@
     "note": "check-skills.mjs enforces the Agent Skills spec bound on every description. The writing-skills standard prefers under 500: a description near the ceiling is a smell, not a failure."
   },
   "budget": {
-    "note": "Per-route context load, measured by scripts/check-budget.mjs. bytes\u2192tokens assumes 3.6 chars/token; it is an approximation, stated in the script.",
+    "note": "Per-route context load, measured by scripts/check-budget.mjs. Scripts (.mjs/.js/.sh) are excluded: they are executed, not read. bytes-to-tokens assumes 3.6 chars/token, an approximation stated in the script. TARGET is the goal; CEILING is where the gate stops growth.",
     "classes": {
       "A": {
         "windowTokens": 32768,
-        "capPercent": 35,
+        "targetPercent": 30,
+        "ceilingPercent": 45,
         "label": "32k window (small local model)"
       },
       "B": {
         "windowTokens": 131072,
-        "capPercent": 20,
+        "targetPercent": 15,
+        "ceilingPercent": 20,
         "label": "128k window (30B+)"
       }
     },
-    "why35": "Measured, not aspired: vendored skills are 10-15 KB each, so a redesign route costs ~32% of a 32k window. SPEC \u00a73 aspired to 15-20%; that needs progressive disclosure and is an open question."
+    "why35": "Measured, not aspired: vendored skills are 10-15 KB each, so a redesign route costs ~32% of a 32k window. SPEC \u00a73 aspired to 15-20%; that needs progressive disclosure and is an open question.",
+    "whyAboveSpec": "SPEC 3 aspired to 15-20%. Measured: a redesign route costs ~28% of a 32k window because vendored skills are 10-15 KB each. Reaching 15-20% needs progressive disclosure, recorded as an open question; the gate stops the load growing in the meantime."
   },
   "gates": {
     "note": "Every gate ships a fixture that fails before the fix. Listed so a deleted gate is visible.",

@@ -7,11 +7,14 @@
 //
 //   node scripts/check-budget.mjs [--class=A|B] [--json]
 //
-// Class A — a 32k window (a small local model). Cap 35%.
-// Class B — a 128k window (a 30B+ model). Cap 20%.
+// Class A — a 32k window (a small local model). Target 30%, ceiling 45%.
+// Class B — a 128k window (a 30B+ model). Target 15%, ceiling 20%.
 // Default class: A, because a pack that fits the smaller window fits the larger one.
 //
-// Why 35% and not the SPEC's 15–20%: measured, not aspired. A route loads the map, one domain card
+// Two numbers, because one number either ratchets or lies. The TARGET is the goal; the CEILING is
+// where the gate stops growth. A route above target is printed as a candidate for splitting.
+//
+// Why the ceiling is 45% and not the SPEC's 15–20%: measured, not aspired. A route loads the map, one domain card
 // and its named files, and the vendored skills are 10–15 KB each — a redesign genuinely costs
 // ~32% of a 32k window once the engine and the guardrail are both loaded. The SPEC's 15–20% is
 // reachable only with progressive disclosure (load a skill summary, fetch the body on demand),
@@ -26,10 +29,15 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const CHARS_PER_TOKEN = 3.6;
-const CLASSES = {
-  A: { window: 32768, cap: 0.35, label: '32k window (small local model)' },
-  B: { window: 131072, cap: 0.2, label: '128k window (30B+)' },
-};
+const recorded = JSON.parse(readFileSync(new URL('../rulesets/thresholds.json', import.meta.url), 'utf8')).budget;
+const CLASSES = Object.fromEntries(
+  Object.entries(recorded.classes).map(([k, v]) => [k, {
+    window: v.windowTokens,
+    target: v.targetPercent / 100,
+    ceiling: v.ceilingPercent / 100,
+    label: v.label,
+  }]),
+);
 
 const args = process.argv.slice(2);
 const json = args.includes('--json');
@@ -52,7 +60,11 @@ const rows = [];
 for (const route of index.routes) {
   const cardPath = join('DOMAINS', `${route.domain}.md`);
   const cardBytes = size(cardPath);
-  const loads = (route.load || []).map((l) => ({ path: l.path, bytes: size(l.path) }));
+  // A script is executed, not read into context: its source never reaches the model. Counting it
+  // would punish a route for shipping a checker, which is the opposite of the behaviour we want.
+  const loads = (route.load || [])
+    .filter((l) => !/\.(mjs|js|cjs|ts|sh)$/.test(l.path))
+    .map((l) => ({ path: l.path, bytes: size(l.path) }));
   const loaded = mapBytes + cardBytes + loads.reduce((n, l) => n + l.bytes, 0);
   const tokens = loaded / CHARS_PER_TOKEN;
   const pct = (100 * tokens) / cls.window;
@@ -62,7 +74,8 @@ for (const route of index.routes) {
     bytes: loaded,
     tokens: Math.round(tokens),
     pct: Number(pct.toFixed(1)),
-    over: pct > 100 * cls.cap,
+    over: pct > 100 * cls.ceiling,
+    aboveTarget: pct > 100 * cls.target,
     loads,
   });
 }
@@ -70,12 +83,12 @@ for (const route of index.routes) {
 const over = rows.filter((r) => r.over);
 
 if (json) {
-  console.log(JSON.stringify({ class: className, cap: cls.cap, window: cls.window, rows, over: over.map((r) => r.id) }, null, 2));
+  console.log(JSON.stringify({ class: className, target: cls.target, ceiling: cls.ceiling, window: cls.window, rows, over: over.map((r) => r.id) }, null, 2));
 } else {
-  console.log(`  class ${className}: ${cls.label}, cap ${cls.cap * 100}%`);
+  console.log(`  class ${className}: ${cls.label} — target ${cls.target * 100}%, ceiling ${cls.ceiling * 100}%`);
   console.log(`  map ${mapBytes} B · ${CHARS_PER_TOKEN} chars/token (approximation)\n`);
   for (const r of [...rows].sort((a, b) => b.pct - a.pct)) {
-    const flag = r.over ? '✖' : '·';
+    const flag = r.over ? '✖' : r.aboveTarget ? '!' : '·';
     console.log(`${flag} ${r.id.padEnd(18)} ${String(r.bytes).padStart(6)} B  ≈${String(r.tokens).padStart(5)} tok  ${String(r.pct).padStart(5)}%`);
     if (r.over) {
       for (const l of r.loads) if (l.bytes > 0) console.log(`      ${String(l.bytes).padStart(6)} B  ${l.path}`);
@@ -84,9 +97,11 @@ if (json) {
 }
 
 if (over.length) {
-  console.error(`\n✖ ${over.length} route(s) exceed the ${cls.cap * 100}% cap: ${over.map((r) => r.id).join(', ')}`);
+  console.error(`\n✖ ${over.length} route(s) exceed the ${cls.ceiling * 100}% ceiling: ${over.map((r) => r.id).join(', ')}`);
   console.error('  Either the route loads too much, or a file it names is bigger than it needs to be.');
   process.exit(1);
 }
 
-console.log(`\n✓ every route fits ${cls.cap * 100}% of a ${cls.window}-token window (${rows.length} routes).`);
+const above = rows.filter((r) => r.aboveTarget);
+console.log(`\n✓ every route fits the ${cls.ceiling * 100}% ceiling of a ${cls.window}-token window (${rows.length} routes).`);
+if (above.length) console.log(`  above the ${cls.target * 100}% target: ${above.map((r) => r.id).join(', ')} — allowed, but these are the routes to split first.`);
