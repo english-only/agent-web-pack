@@ -11,6 +11,8 @@ changed. 13 KB, no JavaScript, no images, LCP 52 ms.
 | Check | Before | After |
 |---|---|---|
 | `measure --seo` failures | 39 (at 3 widths) | **0** |
+| `design-score` (0–100) | 27 | **100** |
+| `triage` (0–100, damage) | 84 → rebuild | 0 → repair |
 | `compare` visibility | — | **40%** — "clearly restyled" |
 | Distinct type sizes | 8, steps 1.11–1.14 | **4**, steps 1.23–1.73 |
 | Tap targets under 44px | 11 of 15 | **0 of 10** |
@@ -22,6 +24,11 @@ changed. 13 KB, no JavaScript, no images, LCP 52 ms.
 | LCP / CLS | unmeasured | **52 ms / 0** |
 
 Files: `after-spike.html`, `after-spike.DESIGN.md`, `compare-spike.png`.
+
+The design score found two defects in my own spike before it was saved: the browser's default link
+blue competing with the accent (two blues on actions, −4), and a hero claim that only worked once
+the accent was confined to actions and inline links. 96 → 100 after both were fixed, which is the
+diagnostic loop doing its job rather than a vanity number.
 
 ## What actually produced the delta
 

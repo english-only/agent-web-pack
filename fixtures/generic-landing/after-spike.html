@@ -46,6 +46,9 @@
     background: var(--ink); color: var(--surface);
     padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm);
   }
+  /* Every link takes the accent token: the UA default blue competing with our accent is exactly
+     the "two colours on actions" tell the design score flags. */
+  a { color: var(--accent); }
   :where(a, button, input, textarea, select):focus-visible {
     outline: 3px solid var(--accent); outline-offset: 2px;
   }
@@ -65,7 +68,7 @@
   .wordmark span { color: var(--accent); }
   .nav { display: flex; flex-wrap: wrap; gap: var(--space-md); }
   .nav a {
-    color: var(--ink-muted); text-decoration: none;
+    color: var(--ink-muted); /* nav is ink, not accent: accent stays on actions and inline links */ text-decoration: none;
     font: 500 .8125rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
     letter-spacing: .04em; text-transform: uppercase;
     min-height: 44px; display: inline-flex; align-items: center;
