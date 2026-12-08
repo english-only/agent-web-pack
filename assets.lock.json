@@ -8,6 +8,22 @@
     "manifest/design-md": {
       "hash": "sha256:083ef018e973fcc0c8110bd90ca2ad3f76e5445b1744f88b08af1882c67a760b",
       "licence": "Apache-2.0"
+    },
+    "motion/magnetic-button": {
+      "hash": "sha256:5fc5661bc999940ce985d162f60bd37461523119115c6227f2a667f431b91eae",
+      "licence": "MIT"
+    },
+    "motion/marquee": {
+      "hash": "sha256:584a33bc634635f25e7724dd2e685730d6cd9afbc005aac7b2f3f9cae16408bc",
+      "licence": "MIT"
+    },
+    "motion/reveal-up": {
+      "hash": "sha256:90b9a01be81318114115ec86c657c5b8ce7ab0551548b35a433a8b19798e8f57",
+      "licence": "MIT"
+    },
+    "motion/spotlight-card": {
+      "hash": "sha256:b2dcea99b0b0b58d09db80fa31d3b7afb1ff4e0a112fefb15be83364940ec415",
+      "licence": "MIT"
     }
   }
 }
