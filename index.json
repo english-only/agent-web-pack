@@ -31,6 +31,10 @@
         {
           "type": "standard",
           "path": "standards/visual.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/discovery.md"
         }
       ],
       "evidence": "node scripts/measure.mjs <url|file> --seo, then node scripts/compare.mjs against the previous page if there is one"
@@ -79,6 +83,10 @@
         {
           "type": "standard",
           "path": "standards/content.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/discovery.md"
         }
       ],
       "evidence": "node scripts/compare.mjs before.html after.html — the side-by-side must look different; node scripts/measure.mjs <url|file>"
@@ -425,6 +433,14 @@
         {
           "type": "skill",
           "path": ".agents/skills/content-honesty/SKILL.md"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/content-trust/SKILL.md"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/launch-verification/SKILL.md"
         },
         {
           "type": "checker",
