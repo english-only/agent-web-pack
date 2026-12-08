@@ -4,9 +4,9 @@ summary: What the page says — the claim, the proof, the wording, and the searc
 assets: []
 budgetBytes: 0
 routes:
-  - ui-copy
   - search-visibility
-  - site-audit
+  - ui-copy
+  - content-honesty
 ---
 
 # Content

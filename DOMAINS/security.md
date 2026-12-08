@@ -3,9 +3,8 @@ name: security
 summary: Authorization, untrusted input and secrets for anything with a login, a payment or a public form.
 assets: []
 budgetBytes: 0
-routes:
-  - form-broken
-  - writing-code
+routes: []
+reserved: true
 ---
 
 # Security

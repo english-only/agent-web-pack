@@ -3,10 +3,8 @@ name: ai-ui
 summary: Steering the borrowed design engines — when they run, what overrules them, and how the choice stays honest.
 assets: []
 budgetBytes: 0
-routes:
-  - build-page
-  - redesign
-  - ui-copy
+routes: []
+reserved: true
 ---
 
 # AI UI

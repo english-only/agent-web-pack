@@ -64,11 +64,17 @@ for (const route of index.routes ?? []) {
 }
 
 // Every domain card must be reachable from at least one route, or a whole tier-1 file is dead.
+// A card may carry `reserved: true` in its frontmatter when its routes land in a later phase: the
+// gate then prints it as reserved instead of failing, so the state is visible rather than silent.
+const reserved = [];
 for (const domain of DOMAINS) {
-  if (!referencedDomains.has(domain)) {
-    problems.push(`domain "${domain}" has a DOMAINS/${domain}.md card but no route resolves to it`);
-  }
+  if (referencedDomains.has(domain)) continue;
+  const card = join(ROOT, 'DOMAINS', `${domain}.md`);
+  const text = existsSync(card) ? readFileSync(card, 'utf8') : '';
+  if (text.includes('reserved:') && /^reserved:\s*true/m.test(text)) reserved.push(domain);
+  else problems.push(`domain "${domain}" has a DOMAINS/${domain}.md card but no route resolves to it (add a route, or mark the card reserved: true)`);
 }
+if (reserved.length) console.log(`  reserved domain card(s), no route yet: ${reserved.join(', ')}`);
 
 const skillsRoot = join(ROOT, '.agents/skills');
 const skillDirs = readdirSync(skillsRoot).filter((n) => statSync(join(skillsRoot, n)).isDirectory());

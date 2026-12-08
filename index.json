@@ -37,7 +37,7 @@
     },
     {
       "id": "redesign",
-      "domain": "ai-ui",
+      "domain": "frontend",
       "phrases": [
         "make it pop",
         "make it look better",
@@ -174,7 +174,7 @@
     },
     {
       "id": "form-broken",
-      "domain": "security",
+      "domain": "backend",
       "phrases": [
         "my contact form doesn't work",
         "the form doesn't send",
@@ -293,7 +293,7 @@
     },
     {
       "id": "writing-code",
-      "domain": "backend",
+      "domain": "process",
       "phrases": [
         "add a feature",
         "fix the bug",

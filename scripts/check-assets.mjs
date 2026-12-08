@@ -223,7 +223,11 @@ function parseFrontmatter(text, file) {
       ? value.slice(1, -1).split(',').map((s) => s.trim()).filter(Boolean)
       : /^\d+$/.test(value)
         ? Number(value)
-        : value;
+        : value === 'true'
+          ? true
+          : value === 'false'
+            ? false
+            : value;
   }
   return { doc, body: lines.slice(end + 1).join('\n'), file };
 }

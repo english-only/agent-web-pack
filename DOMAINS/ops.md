@@ -5,7 +5,6 @@ assets: []
 budgetBytes: 0
 routes:
   - performance
-  - site-audit
 ---
 
 # Ops
