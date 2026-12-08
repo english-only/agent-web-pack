@@ -9,7 +9,7 @@ It advises. It has no hooks and cannot block an edit.
 
 ## What it covers
 
-Thirteen routes, in the user's words rather than ours (fourteen with content honesty):
+Fifteen routes, in the user's words rather than ours:
 
 | Someone says | The agent loads |
 |---|---|
@@ -38,15 +38,20 @@ Wensity trio for layout, type and copy, `form-ux-skill` for forms, `seo` and `ac
 `performance` for the plumbing, `karpathy-guidelines` for how to change code. A **guardrail** is
 ours and decides whether the result holds: the content check, the standards, and the measurement.
 
-Fourteen skills: eleven borrowed and pinned in `THIRD-PARTY.md`, three written here —
-`visual-polish`, `fix-mobile-layout`, `wire-a-form` — because no permissive upstream states those
-policies.
+Fifteen skills: eleven borrowed and pinned in `THIRD-PARTY.md`, four written here —
+`visual-polish`, `fix-mobile-layout`, `wire-a-form` and `content-honesty` — because no permissive
+upstream states those policies.
 
 ## Install
 
 ```sh
-./install.sh /path/to/your/project     # or ./install.sh .
+./install.sh /path/to/your/project                      # full profile
+./install.sh /path/to/your/project --profile=core       # map + skills only
+./install.sh /path/to/your/project --dry-run            # show what would change
 ```
+
+Profiles are `core`, `design`, `engineering` and `full`. The installer merges rather than overwrites,
+never deletes a directory holding your files, and refuses system paths and `$HOME`.
 
 Links `AGENTS.md`, `CLAUDE.md`, `.claude/skills`, `.agents/skills`, `standards/`, `tokens/`,
 `rulesets/`, `scripts/` and `schemas/` into the project, and writes a Cursor rule. Real files are
@@ -59,8 +64,10 @@ one line in `.aider.conf.yml`: `read: AGENTS.md`.
 ## Layout
 
 ```
-AGENTS.md        the map: what people say → what to load, plus the rules that always apply
-index.json       the same map, machine-readable
+AGENTS.md        the map: what people say → domain card + what to load (59 lines, read every turn)
+index.json       the same map, machine-readable, with a domain on every route
+DOMAINS/         one card per domain, ≤80 lines, loaded one per task
+assets/          tokens, sections, motion, gates and data, each with a licence notice and a lockfile
 standards/       the opinion: constraints and reasoning, per domain
 .agents/skills/  engines and guardrails, one folder each
 tokens/          the default scale to propose when a project has none
@@ -156,5 +163,9 @@ alternatives rather than assets this repo ships.
 
 ## Status
 
-Version 1.2.0. Thirteen routes, fourteen skills, three measuring instruments, two passing samples,
-and a CI gate. Known gap: INP is not measured, because it needs real interaction.
+Version 1.2.0 plus the v2 foundation on `v2-build`. Fifteen routes over seven domain cards,
+fifteen skills, two assets, three instruments, two passing samples and a CI gate. The gate also
+enforces the asset contract, the per-route context budget, the design manifest and the
+anti-fabrication checks. Known gaps: INP is not measured because it needs real interaction; the
+provenance check accepts a URL it cannot fetch; and weak-model behaviour is measured but not yet
+scored against a rubric.

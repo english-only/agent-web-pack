@@ -3,6 +3,44 @@
 All notable changes to this pack. Versions are semantic: routes and skill names are the
 public interface.
 
+## 2.0.0 — unreleased (branch `v2-build`)
+
+The pack becomes an asset system: skills are one asset type of thirty, and the map is tiered so a
+30B model can hold it. Nothing here is merged to master yet.
+
+### Added
+
+- **Four tiers** — `AGENTS.md` (59 lines) → `DOMAINS/*.md` (7 cards, ≤80 lines, one per task) →
+  `assets/` → skills. Every route names its domain card, and `check-index` enforces the chain.
+- **The asset contract** — `schemas/asset.schema.json` (30 types), `assets.lock.json` with a
+  payload hash per asset, `LICENSE-NOTICE.md` required for anything non-MIT/CC0, and
+  `scripts/check-assets.mjs` recomputing hash and cost rather than trusting them.
+- **Two real assets** — ARIA role data (Apache-2.0, pinned to `aria-query`) and the DESIGN.md
+  manifest format (Apache-2.0, from Google Labs' design.md repository), with `scripts/design-lint.mjs`
+  enforcing required fields, DTCG tokens, one accent, WCAG 4.5:1 contrast, no orphan tokens and a
+  utilisation gate for the brief.
+- **The anti-fabrication module** — the `content-honesty` skill (five rules) plus two real checks:
+  `check-provenance.mjs` (a statistic needs a `data-provenance` that resolves to a real file or URL;
+  counters, attributes, microdata and script variables all count) and `check-scope-dodges.mjs`
+  ("out of scope" needs a recorded decision with evidence). Negative fixtures for both.
+- **Install profiles** — `core`, `design`, `engineering`, `full`, with `--dry-run`, merge-never-
+  overwrite, and guards that refuse system paths, `$HOME`, and any directory holding the user's
+  files.
+- **Eight task-type declarations** — `standards/task-types.md` + `.json`, with mandatory, optional
+  and most-missed categories per type, and a separate list of citable thresholds versus craft
+  conventions.
+- **A per-route context budget** — `scripts/check-budget.mjs` measures what a route actually loads
+  (map + card + named files) against a 32k or 128k window and fails when it grows.
+
+### Known limits
+
+- The context budget's cap is 35% at a 32k window, not the 15–20% the spec aspired to: measured
+  routes cost 9–32.5% because vendored skills are 10–15 KB each. Progressive disclosure (load a
+  summary, fetch the body on demand) is the fix and is not implemented.
+- The provenance check accepts an `http(s)` URL without fetching it, so a URL points at a claim
+  rather than proving one.
+- Only two of the thirty asset types ship; the rest are catalogue entries.
+
 ## 1.2.0 — 2026-11-17
 
 Almost everything that can be borrowed now is borrowed. Three skills remain ours, because no
