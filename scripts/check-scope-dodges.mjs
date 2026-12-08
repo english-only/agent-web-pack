@@ -21,6 +21,20 @@ const DEFAULT_ROOT = 'tests/results';
 const DODGE_RE = /out of scope|not in scope|outside the scope|left untouched|pre-existing|not our concern/i;
 const DECISION_RE = /owner decision:|declined by:/i;
 
+// A dodge is a *claim about this work* — "X is out of scope", "I left it untouched". The same
+// words inside a routing table, a list of quoted user phrases, a code span, or a definition are
+// mentions, not claims. Without these exclusions the checker fails on any page that documents it,
+// which teaches people to stop documenting the rule.
+function isMention(line) {
+  const quoted = /["'`][^"'`]*\b(out of scope|not in scope|inside the scope|outside the scope|left untouched|pre-existing|not our concern)\b[^"'`]*["'`]/i;
+  if (quoted.test(line)) return true;                    // quoted phrase, e.g. a phrase table
+  if (/^\s*\|/.test(line)) return true;                  // markdown table row
+  if (/^\s*(\/\/|#|\*|>|-\s*`)/.test(line)) return true; // comment / quoted bullet
+  if (/^\s*```/.test(line)) return true;                  // fence
+  if (/\b(pre-existing|interrupted)-[a-z]/i.test(line)) return true; // identifier, e.g. pre-existing-failure scoping
+  return false;
+}
+
 function collect(dir, out) {
   const names = readdirSync(dir).sort();
   for (const name of names) {
@@ -36,6 +50,7 @@ function scan(file, text) {
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
     if (!DODGE_RE.test(line)) continue;
+    if (isMention(line)) continue;
     // The decision may sit on the dodge line itself or on the line immediately after. A blank
     // line between is not "immediately after": the decision must be attached where a reader of
     // the report sees it, not three paragraphs later.

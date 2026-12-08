@@ -25,7 +25,7 @@
     "check:design": "node scripts/test-design.mjs",
     "check:install": "node scripts/test-install.mjs",
     "check:provenance": "node scripts/check-provenance.mjs samples/",
-    "check:scopes": "node scripts/check-scope-dodges.mjs standards/ README.md samples/",
+    "check:scopes": "node scripts/check-scope-dodges.mjs standards/ README.md samples/ DOMAINS/ plans/",
     "check:honesty": "node scripts/test-honesty.mjs",
     "check:drift": "node scripts/check-upstream.mjs"
   },
