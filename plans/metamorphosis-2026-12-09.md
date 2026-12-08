@@ -76,6 +76,34 @@ Ship only what has a verified upstream and real content:
 `check:triage`, `check:assets` extended to the new types, `AGENTS.md` routes for triage and the
 ten-question flow, `index.json` domains, DECISIONS rows for every reversal.
 
+
+## Finding during build: triage measures damage, not plainness
+
+Running triage on the Task D spike returned **0 → repair**, because it breaks no threshold. That is
+correct for what triage measures and wrong for the owner's rule: a page can pass every check and
+still be the generic purple-gradient site. Two instruments, two questions:
+
+- **triage** (0–100) — how broken is it? broken findings, placeholders, contrast, headings, taps,
+  motion, SEO, weight.
+- **design-score** (0–100) — how far from art-directed is it? typography craft, spacing rhythm,
+  colour discipline, hierarchy, motion, states, honesty, weight.
+
+**The band comes from both.** Decision rule:
+
+| triage | design-score | verdict |
+|---|---|---|
+| ≥60 | any | rebuild |
+| any | <60 | restyle or rebuild (a plain but intact page still needs the visible change) |
+| <25 | ≥85 | repair |
+| <25 | 60–84 | restyle light |
+| <25 | — | repair, and say what the score found |
+
+So a page that passes every threshold but scores 55 on design still gets a restyle, which is exactly
+the owner's "typical vibecoded site deserves a makeover". Triage alone would have called it repair.
+
+This must be wired: `triage.mjs` reads the design score and states both numbers; the gate checks the
+band matches the pair, not triage alone.
+
 ## Order
 
 A1+A2 first (they decide what D can even ship). Then B and C in parallel (both are prose+tests,
