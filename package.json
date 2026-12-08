@@ -16,7 +16,7 @@
     "check:triage": "node scripts/test-triage.mjs",
     "selftest": "node scripts/self-test.mjs",
     "verify": "npm run check:tokens && npm run check:skills && npm run check:index && npm run check:assets && node scripts/lock-assets.mjs --check && npm run check:tasktypes && npm run check:links && npm run check:engine && npm run check:html && npm run check:discovery && node scripts/check-budget.mjs",
-    "verify:full": "npm run verify && npm run check:samples && npm run check:perf && npm run check:compare && npm run check:form && npm run check:provenance && npm run check:scopes && npm run check:honesty && npm run selftest && npm run check:gatefail && npm run check:design && npm run check:install && npm run test:discovery && npm run check:triage && node scripts/check-budget.mjs --class=B",
+    "verify:full": "npm run verify && npm run check:samples && npm run check:perf && npm run check:compare && npm run check:form && npm run check:provenance && npm run check:scopes && npm run check:honesty && npm run selftest && npm run check:gatefail && npm run check:design && npm run check:install && npm run test:discovery && npm run check:triage && node scripts/check-budget.mjs --class=B && node scripts/test-design-score.mjs",
     "compare": "node scripts/compare.mjs",
     "check:perf": "node scripts/perf.mjs samples/landing/index.html && node scripts/perf.mjs samples/form/index.html",
     "perf": "node scripts/perf.mjs",
