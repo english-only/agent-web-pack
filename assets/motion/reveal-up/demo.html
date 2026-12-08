@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline changelog — every release this quarter</title>
+  <meta name="description" content="Ledgerline releases this quarter: shared workspaces, CSV import, budget rollover and faster reports.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 40rem; margin: 0 auto; }
+    h1 { font-size: 2.25rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2.5rem; color: #4a5464; }
+    .releases { list-style: none; margin: 0; padding: 0; }
+    .releases li { padding: 1.25rem 0; border-top: 1px solid #dcd8cf; }
+    h2 { font-size: 1.25rem; margin: 0 0 0.25rem; }
+    .date { font-size: 0.875rem; color: #6b7280; margin: 0 0 0.5rem; }
+    .releases p { margin: 0; }
+    footer { margin-top: 3rem; font-size: 0.875rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1 data-reveal>Changelog</h1>
+    <p class="intro" data-reveal>Every user-visible change we shipped this quarter, newest first.</p>
+
+    <ol class="releases" data-reveal-group>
+      <li>
+        <article>
+          <h2>2.4 — Shared workspaces</h2>
+          <p class="date">1 December 2026</p>
+          <p>Invite teammates to a workspace with per-ledger roles. Comments on transactions stay threaded with the entry, not in a separate inbox.</p>
+        </article>
+      </li>
+      <li>
+        <article>
+          <h2>2.3 — CSV import you can preview</h2>
+          <p class="date">14 November 2026</p>
+          <p>Map statement columns before anything is written, and the importer now remembers a bank's column layout after the first upload.</p>
+        </article>
+      </li>
+      <li>
+        <article>
+          <h2>2.2 — Budget rollover</h2>
+          <p class="date">30 October 2026</p>
+          <p>Choose per category whether an underspend carries into next month or resets. Rollover history is visible on the budget screen.</p>
+        </article>
+      </li>
+      <li>
+        <article>
+          <h2>2.1 — Reports that open in under a second</h2>
+          <p class="date">9 October 2026</p>
+          <p>Category reports now stream from a pre-aggregated table; the twelve-month view renders in about 300&nbsp;ms on a five-year ledger.</p>
+        </article>
+      </li>
+    </ol>
+
+    <footer>Ledgerline is bookkeeping for two-person studios. Next release: recurring invoices.</footer>
+  </main>
+</body>
+</html>

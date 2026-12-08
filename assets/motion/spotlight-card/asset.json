@@ -1,0 +1,13 @@
+{
+  "id": "motion/spotlight-card",
+  "type": "motion",
+  "title": "Spotlight card (pointer-tracked radial highlight)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-09",
+  "requires": [],
+  "value": "Prevents pointer-follow effects built with JS-owned animations or mousemove layout thrash — here the script writes two custom properties and CSS owns the single opacity transition, so it degrades to a static card under prefers-reduced-motion, on touch, and with JS off. Also prevents the keyboard gap: the same highlight shows on :focus-within.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/spotlight-card",
+  "files": ["recipe.css", "recipe.js", "demo.html", "README.md", "LICENSE-NOTICE.md"],
+  "cost": 7117
+}

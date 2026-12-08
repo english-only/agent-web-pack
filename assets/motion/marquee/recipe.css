@@ -1,0 +1,63 @@
+/* motion/marquee — a continuous horizontal ticker. The track holds the same
+   run of items twice; a linear animation slides it by exactly half its width
+   so the loop is seamless. Under prefers-reduced-motion: reduce the
+   animation never applies: the track stays flex-wrap and every item is
+   visible, wrapping like a normal list. */
+
+:root {
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 280ms;
+  --motion-duration-slow: 480ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A conveyor's period is a design decision, not a token: it must be long
+     enough to read. The 140–520ms token range governs state transitions,
+     e.g. the hover pause cue below. */
+  --marquee-duration: 36s;
+  --marquee-gap: 2.5rem;
+}
+
+[data-marquee] {
+  overflow: hidden;
+}
+
+[data-marquee-track] {
+  display: flex;
+  flex-wrap: wrap; /* static fallback: items wrap, nothing is clipped */
+}
+
+[data-marquee-run] {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: none;
+}
+
+[data-marquee-run] li {
+  padding-inline-end: var(--marquee-gap);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-marquee-track] {
+    flex-wrap: nowrap;
+    width: max-content;
+    animation: motion-marquee var(--marquee-duration) linear infinite;
+  }
+
+  [data-marquee-run] {
+    flex-wrap: nowrap;
+  }
+
+  /* Hover or focus stops the belt, so an item can be read or a link reached. */
+  [data-marquee]:hover [data-marquee-track],
+  [data-marquee]:focus-within [data-marquee-track] {
+    animation-play-state: paused;
+  }
+
+  @keyframes motion-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}

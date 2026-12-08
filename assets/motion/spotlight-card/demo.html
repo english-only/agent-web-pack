@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What studios say about Ledgerline</title>
+  <meta name="description" content="Three studios on what changed after moving to Ledgerline: closing week, CSV import and shared workspaces.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 56rem; margin: 0 auto; }
+    h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2rem; color: #4a5464; max-width: 40rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      box-sizing: border-box;
+      padding: 1.5rem;
+      border: 1px solid #dcd8cf;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgb(28 35 48 / 0.06);
+    }
+    blockquote { margin: 0 0 1rem; font-size: 1.0625rem; }
+    .who { margin: 0; font-size: 0.875rem; color: #6b7280; }
+    .who strong { color: #1c2330; }
+    footer { margin-top: 2.5rem; font-size: 0.875rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>What studios say</h1>
+    <p class="intro">Three customers, asked the same question: what changed after the switch? Run your pointer across a card and the highlight follows it; focus the quote text with a tab and the same cue appears for keyboard users.</p>
+
+    <div class="grid">
+      <article class="card" data-spotlight>
+        <blockquote>Month-end close went from a lost afternoon to about twenty minutes. The CSV importer remembering our bank's column layout is the feature I did not know to ask for.</blockquote>
+        <p class="who"><strong>Priya Raman</strong> — Raman &amp; Okafor, interior design</p>
+      </article>
+      <article class="card" data-spotlight style="--spot-color: 34 84 63;">
+        <blockquote>We stopped arguing about whose ledger was current. Shared workspaces with per-ledger roles ended that argument in a week.</blockquote>
+        <p class="who"><strong>Tomás Herrera</strong> — Herrera Build, contractor</p>
+      </article>
+      <article class="card" data-spotlight style="--spot-color: 47 60 104;">
+        <blockquote>Reports open before I finish switching tabs. On a five-year ledger that used to be a coffee-break wait, so now I actually look at them.</blockquote>
+        <p class="who"><strong>June Aldridge</strong> — Aldridge Lettering</p>
+      </article>
+    </div>
+
+    <footer>Quotes collected in customer interviews, October–November 2026, and lightly edited for length.</footer>
+  </main>
+  <script type="module" src="recipe.js"></script>
+</body>
+</html>

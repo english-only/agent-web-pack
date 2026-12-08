@@ -1,0 +1,13 @@
+{
+  "id": "motion/marquee",
+  "type": "motion",
+  "title": "Marquee (seamless pausable ticker)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-09",
+  "requires": [],
+  "value": "Prevents the classic broken tickers: seams that jump because the track slid by a guess instead of exactly half its width, belts that trap and hide content with no pause affordance, tickers that keep spinning under prefers-reduced-motion (here the belt becomes a wrapped static list), and infinite animations that read item twice to screen readers (the loop copy is aria-hidden).",
+  "verify": "node scripts/verify-motion.mjs assets/motion/marquee",
+  "files": ["recipe.css", "demo.html", "README.md", "LICENSE-NOTICE.md"],
+  "cost": 5455
+}
