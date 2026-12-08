@@ -42,11 +42,20 @@ doesn't fit" — preserves everything and fixes the named defect. *Redesign* —
 looks generic" — replaces the look, and a change nobody can see at a glance is not a redesign.
 Refinement that splits the difference is the failure mode.
 
-**Policy.** `taste-engine` asks one style question and stops. A person present gets asked. In a
-non-interactive run, this pack grants the authorisation the engine requires: choose a provisional,
-reversible style, name it, and continue. The authority is ours, not the engine's — its `SKILL.md`
-permits an autonomous default but does not create one. Do not fabricate an answer, and do not
-stall.
+**Policy. Discovery overrule (SPEC §5) — narrow and recorded.** The engine asks one style
+question and its own `.agents/skills/taste-engine/references/discovery.md` says "do not ask broad questionnaires". For
+build and redesign this pack overrules that deliberately: the weak-model runs assumed an
+audience, a tone and a purpose and designed for none of them, which is a measured reason,
+not a stylistic one. The overrule keeps the engine's shape — its style question remains the
+first question, up to three pack topic questions follow it in one batch, and the interactive
+total never exceeds seven; only a genuinely ambiguous greenfield build escalates to the
+two-batch ceiling of ten. The banks, schema and gate live in `questions/`,
+`schemas/question.json` and `scripts/discover-lint.mjs`, and the procedure in
+`standards/discovery.md` — the engine's text and this rule do not silently disagree. In a
+non-interactive run, this pack still grants the authorisation the engine requires: choose a
+provisional, reversible style, name it, and continue. The authority is ours, not the
+engine's — its `SKILL.md` permits an autonomous default but does not create one. Do not
+fabricate an answer, and do not stall.
 
 **Policy.** Content is checked before the style question, not after it. The engine's sequence
 puts copy at step six; its own anti-slop reference says content comes before ornament. We follow

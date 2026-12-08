@@ -1,0 +1,110 @@
+{
+  "domain": "process",
+  "questions": [
+    {
+      "id": "purpose-engagement",
+      "topic": "purpose",
+      "question": "What is this piece of work really about?",
+      "options": [
+        "A brand-new site from nothing",
+        "Rescuing a site that underperforms",
+        "Steady improvements, a slice each month",
+        "One fixed deliverable with a due date"
+      ],
+      "default": "A brand-new site from nothing",
+      "sets": "brief.purpose",
+      "batch": 1,
+      "domains": ["process"]
+    },
+    {
+      "id": "audience-sign-off",
+      "topic": "audience",
+      "question": "Who signs off the work as it goes?",
+      "options": [
+        "One person, on the spot",
+        "Two or three who talk it over",
+        "A group that meets weekly",
+        "Whoever is free that day"
+      ],
+      "default": "One person, on the spot",
+      "sets": "brief.audience",
+      "batch": 1,
+      "domains": ["process"]
+    },
+    {
+      "id": "success-job-done",
+      "topic": "success",
+      "question": "How will we judge the job done?",
+      "options": [
+        "Against a written checklist we agree now",
+        "By how it feels to use",
+        "By the numbers it moves",
+        "By the date it ships"
+      ],
+      "default": "Against a written checklist we agree now",
+      "sets": "brief.success_criterion",
+      "batch": 1,
+      "domains": ["process", "ops"]
+    },
+    {
+      "id": "constraints-hard-limits",
+      "topic": "constraints",
+      "question": "What are the hard limits we work inside?",
+      "options": [
+        "Budget — fixed and stated",
+        "Time — evenings and weekends only",
+        "Skills — non-technical throughout",
+        "Tools — use what we already pay for"
+      ],
+      "default": "Budget — fixed and stated",
+      "sets": "brief.constraints",
+      "batch": 2,
+      "domains": ["process"]
+    },
+    {
+      "id": "deadline-real-date",
+      "topic": "deadline",
+      "question": "Which date is real, not aspirational?",
+      "options": [
+        "A date set by an outside event",
+        "A date we chose ourselves",
+        "No date — done means done",
+        "A rolling one, no single day"
+      ],
+      "default": "A date we chose ourselves",
+      "sets": "brief.deadline",
+      "batch": 2,
+      "domains": ["process", "ops", "backend"]
+    },
+    {
+      "id": "must-keep-undisrupted",
+      "topic": "must_keep",
+      "question": "What must not be disrupted while the work happens?",
+      "options": [
+        "The current site stays reachable throughout",
+        "Email and other services stay untouched",
+        "Team routines stay exactly as they are",
+        "Nothing is that fragile"
+      ],
+      "default": "The current site stays reachable throughout",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["process", "ops"]
+    },
+    {
+      "id": "scale-delivery-shape",
+      "topic": "scale",
+      "question": "How much of the work should land at once?",
+      "options": [
+        "All at once, one big launch",
+        "In slices, usable each time",
+        "A trial first, then decide",
+        "Behind the scenes until complete"
+      ],
+      "default": "In slices, usable each time",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["process", "frontend"]
+    }
+  ]
+}

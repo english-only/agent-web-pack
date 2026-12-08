@@ -1,0 +1,155 @@
+{
+  "domain": "frontend",
+  "questions": [
+    {
+      "id": "purpose-primary-action",
+      "topic": "purpose",
+      "question": "What is the single most important thing a visitor should do on this site?",
+      "options": [
+        "Book or enquire about a service",
+        "Buy a product there and then",
+        "Get in touch and start a conversation",
+        "Read, learn, and come back for more"
+      ],
+      "default": "Get in touch and start a conversation",
+      "sets": "brief.purpose",
+      "batch": 1,
+      "domains": ["frontend"]
+    },
+    {
+      "id": "audience-first-arrival",
+      "topic": "audience",
+      "question": "Who lands on this site most often, and what do they arrive knowing?",
+      "options": [
+        "First-time searchers who have never heard of us",
+        "Regulars who already know our name",
+        "Other businesses, not the general public",
+        "A local community around a shared interest"
+      ],
+      "default": "First-time searchers who have never heard of us",
+      "sets": "brief.audience",
+      "batch": 1,
+      "domains": ["frontend", "content"]
+    },
+    {
+      "id": "industry-kind-of-work",
+      "topic": "industry",
+      "question": "Which description fits the line of work best?",
+      "options": [
+        "Local services people book by appointment",
+        "A shop selling physical products",
+        "Professional advice such as law, finance or consulting",
+        "Creative work such as photography, design or music"
+      ],
+      "default": "Local services people book by appointment",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["frontend"]
+    },
+    {
+      "id": "tone-first-impression",
+      "topic": "tone",
+      "question": "How should the site come across in its first five seconds?",
+      "options": [
+        "Warm and friendly, like a good local shop",
+        "Calm and precise, like a well-run practice",
+        "Bold and energetic, like a launch day",
+        "Plain and direct, like a good instruction manual"
+      ],
+      "default": "Warm and friendly, like a good local shop",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["frontend", "ai-ui"]
+    },
+    {
+      "id": "success-six-months",
+      "topic": "success",
+      "question": "Six months from now, what result would make this site clearly worth it?",
+      "options": [
+        "More enquiries or bookings than today",
+        "Selling directly through the site",
+        "Fewer phone calls and emails to answer by hand",
+        "A professional first impression we can send to anyone"
+      ],
+      "default": "More enquiries or bookings than today",
+      "sets": "brief.success_criterion",
+      "batch": 1,
+      "domains": ["frontend", "process"]
+    },
+    {
+      "id": "pages-at-launch",
+      "topic": "pages",
+      "question": "Which pages does the site actually need at launch?",
+      "options": [
+        "One long home page plus a way to make contact",
+        "Home, services or products, about, contact",
+        "Home, articles, about, contact",
+        "Home, shop, checkout, contact"
+      ],
+      "default": "Home, services or products, about, contact",
+      "sets": "brief.pages",
+      "batch": 2,
+      "domains": ["frontend", "content"]
+    },
+    {
+      "id": "content-source",
+      "topic": "content",
+      "question": "Where will the words and pictures come from?",
+      "options": [
+        "Ready now — text and photos can be handed over",
+        "Partly ready — some exists, the rest needs writing",
+        "Not yet — the build should start us off with drafts",
+        "Mostly on our phones — photos still need collecting"
+      ],
+      "default": "Partly ready — some exists, the rest needs writing",
+      "sets": "brief.content",
+      "batch": 2,
+      "domains": ["frontend", "content"]
+    },
+    {
+      "id": "must-keep-existing",
+      "topic": "must_keep",
+      "question": "What existing material has to carry over to the new site?",
+      "options": [
+        "Nothing — start from a clean slate",
+        "The logo, colours and type as they are",
+        "The written copy exactly as it stands",
+        "Customer reviews and testimonials"
+      ],
+      "default": "Nothing — start from a clean slate",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["frontend", "content"]
+    },
+    {
+      "id": "scale-finished-size",
+      "topic": "scale",
+      "question": "How big should the finished site be?",
+      "options": [
+        "A single page that tells the whole story",
+        "A handful of pages, one per topic",
+        "Ten or more pages organised in sections",
+        "Small at first, growing page by page"
+      ],
+      "default": "A handful of pages, one per topic",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["frontend", "backend", "ops"]
+    },
+    {
+      "id": "deadline-live-date",
+      "topic": "deadline",
+      "question": "When does this need to be live?",
+      "options": [
+        "No fixed date — right beats soon",
+        "Within the next month",
+        "Before a specific season or event",
+        "Gradually, alongside other work"
+      ],
+      "default": "No fixed date — right beats soon",
+      "sets": "brief.deadline",
+      "batch": 2,
+      "domains": ["frontend", "backend", "ops", "process"]
+    }
+  ]
+}

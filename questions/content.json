@@ -1,0 +1,125 @@
+{
+  "domain": "content",
+  "questions": [
+    {
+      "id": "purpose-takeaway-belief",
+      "topic": "purpose",
+      "question": "What should a visitor come away believing?",
+      "options": [
+        "These people are good at what they do",
+        "This product solves my problem",
+        "This is the place to buy from",
+        "This is worth reading regularly"
+      ],
+      "default": "These people are good at what they do",
+      "sets": "brief.purpose",
+      "batch": 1,
+      "domains": ["content"]
+    },
+    {
+      "id": "audience-who-listens",
+      "topic": "audience",
+      "question": "Who are you talking to when you write?",
+      "options": [
+        "People who have never bought this before",
+        "Repeat customers who know the name",
+        "Professionals reading for work",
+        "A local community"
+      ],
+      "default": "People who have never bought this before",
+      "sets": "brief.audience",
+      "batch": 1,
+      "domains": ["content"]
+    },
+    {
+      "id": "industry-trade-register",
+      "topic": "industry",
+      "question": "What kind of writing fits the trade?",
+      "options": [
+        "Warm and personal, like a chat",
+        "Confident and factual, like a quote",
+        "Precise and plain, like instructions",
+        "Lively and current, like a feed"
+      ],
+      "default": "Warm and personal, like a chat",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["content"]
+    },
+    {
+      "id": "tone-formality",
+      "topic": "tone",
+      "question": "How formal should the words be?",
+      "options": [
+        "Relaxed, contractions welcome",
+        "Neutral and professional",
+        "Buttoned-up and formal",
+        "Playful, where it earns its place"
+      ],
+      "default": "Relaxed, contractions welcome",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["content"]
+    },
+    {
+      "id": "success-words-working",
+      "topic": "success",
+      "question": "What would show the words are doing their job?",
+      "options": [
+        "More enquiries that fit what we actually do",
+        "Fewer confused phone calls",
+        "People quoting the site back to us",
+        "Search bringing in the right readers"
+      ],
+      "default": "More enquiries that fit what we actually do",
+      "sets": "brief.success_criterion",
+      "batch": 1,
+      "domains": ["content"]
+    },
+    {
+      "id": "content-existing-material",
+      "topic": "content",
+      "question": "What material exists today that we can build on?",
+      "options": [
+        "A full set — text and photos ready to go",
+        "Scattered notes, old brochures, phone photos",
+        "Only the essentials — prices and opening hours",
+        "Nothing written yet"
+      ],
+      "default": "Scattered notes, old brochures, phone photos",
+      "sets": "brief.content",
+      "batch": 2,
+      "domains": ["content", "frontend"]
+    },
+    {
+      "id": "pages-write-first",
+      "topic": "pages",
+      "question": "Which pages need writing first?",
+      "options": [
+        "The home page first, then the rest",
+        "Every page drafted before launch",
+        "The money pages — services and prices",
+        "One page done properly, then decide"
+      ],
+      "default": "The home page first, then the rest",
+      "sets": "brief.pages",
+      "batch": 2,
+      "domains": ["content"]
+    },
+    {
+      "id": "must-keep-words",
+      "topic": "must_keep",
+      "question": "Which existing words cannot change?",
+      "options": [
+        "The tagline or slogan",
+        "Legal and pricing text",
+        "Everything — rewrite freely",
+        "Customer quotes and reviews"
+      ],
+      "default": "Everything — rewrite freely",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["content"]
+    }
+  ]
+}
