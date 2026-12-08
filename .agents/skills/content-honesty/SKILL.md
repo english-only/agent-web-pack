@@ -65,3 +65,17 @@ Stop when every claim has a producer and every fault has a status: PASSED (comma
 output), FAILED (blocker) or UNVERIFIED (named, never rounded). The verdict is NOT READY,
 READY WITH CAVEATS or NO BLOCKERS FOUND — never a bare "ready". If you cannot say which, you
 have not finished.
+
+## Sources
+
+The five rules above are authored here; the rest of the vocabulary is borrowed, pinned in
+`THIRD-PARTY.md`:
+
+- ReadyVibe **content-trust** (Apache-2.0, vendored at `.agents/skills/content-trust/`) —
+  the fabrication vocabulary: placeholder tells, unverifiable metrics and testimonials, and
+  the discipline of naming a page's one primary claim real or fake.
+- ReadyVibe **launch-verification** (Apache-2.0, vendored at
+  `.agents/skills/launch-verification/`) — "I edited the file" is not verification, the
+  verified/unverified split, and scoping a verdict to the evidence that exposed the fault.
+- **research-agent-pitfalls** (MIT, linked not vendored — see `THIRD-PARTY.md`) — R01 every
+  number is generated, R02 a legitimate exit always exists, R05 verify by re-execution.
