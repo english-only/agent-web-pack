@@ -100,4 +100,4 @@ Only the numbers below are citable standards — everything else in the type col
 - **CSP** on only 21.9% of mobile pages; **OWASP ASVS L2** for anything with a login or payment, L1 for static marketing.
 - **Automated a11y tools** catch under 50% of real issues. A green axe run is not conformance.
 
-**Craft conventions, not standards:** 1.25+ type ratios, "one accent", 12-column grids, 44 px tap targets (stricter than WCAG's 24 px), JS-KB budgets. They are defensible taste — say "policy" or "heuristic" when citing them, never "the standard says". Only the numbers above are citable.
+**Craft conventions, not standards:** 1.25+ type ratios, "one accent", 12-column grids, 44 px tap targets (stricter than WCAG's 24 px), JS-KB budgets. They are defensible taste — say "policy" or "heuristic" when citing them, never "the standard says". Only the numbers above are citable. Library choices and their weight discipline are pack policy for the same reason — `standards/libraries.md`.

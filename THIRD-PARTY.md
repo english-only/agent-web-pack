@@ -27,6 +27,27 @@ rewritten and republished as ours.
 |---|---|---|---|
 | Research agent pitfalls | https://github.com/jackiectl/research-agent-pitfalls (branch `universal-core`, commit `6e4c5c0a6938bc5fa97437fcc6d909343641c9cc`) | MIT (`LICENSE` in the repo) | 36 numbered rules (R01–R36) that overlap this pack's concerns, but its own README says "prose is context, not enforced configuration" — a vendored copy would be advice without a mechanism. We take the two rules we actually enforce as checkers (`check-provenance.mjs` ≈ R01's "every number is generated"; `check-scope-dodges.mjs` and R02 share the principle that a legitimate exit — reporting the blocker — is taken instead of inventing a clean result) and cite R05 ("verify by re-execution, never the agent's own account") in `content-honesty`. The rest stays upstream, read on demand. |
 
+## Referenced libraries (not vendored)
+
+Recommended dependencies the pack does not carry. Licence facts below were read from the licence
+files on 2026-12-09; re-verify at install (SPEC §8). The decision table that uses them is
+`standards/libraries.md`.
+
+| Library | Upstream | Licence / holder | Weight | Disposition |
+|---|---|---|---|---|
+| React Bits | https://github.com/DavidHDev/react-bits (53.8k★) | MIT + Commons Clause v1.0, "Copyright (c) 2026 David Haz". Use in any product including commercial; may **not** sell, sublicense, or redistribute the components "alone, in a bundle, or as a ported version". Copy-paste distribution, no npm package. | n/a (copy-paste) | **Recommend — in the user's project only.** Never vendored here; a close reimplementation in the pack is a "ported version", which is exactly what the clause forbids (`standards/libraries.md`). |
+| Kokonut UI | https://github.com/kokonut-labs/kokonutui | MIT, "Copyright (c) 2025 kokonutUI" | 133 components | **Recommend.** shadcn registry; vendor, link and copy all allowed with notice. |
+| Watermelon UI | https://github.com/WatermelonCorp/watermelon-platform (the `watermelon-ui/watermelon-ui` URL is a 404 — do not cite it) | MIT, "Copyright (c) 2026 Watermelon Platform Contributors" | 516 components, 131 animated, 189 blocks | **Recommend.** |
+| Apache ECharts | https://github.com/apache/echarts, npm `echarts` 6.1.0 | Apache-2.0, Apache Software Foundation | **60MB unpacked** | **Recommend with caveat** — targeted imports mandatory; a full import ships every chart type for the ones actually rendered. |
+| Anime.js | https://github.com/juliangarnier/anime, npm `animejs` 5.0.1 | MIT, "Copyright (c) 2025 Julian Garnier" | 2.4MB | **Recommend.** |
+| Motion | https://github.com/motiondivision/motion, npm `motion` 15.0.2 | MIT, "Copyright (c) 2024 Motion B.V." | 1.1MB | **Recommend.** |
+| Tailark blocks | https://tailark.com | MIT, Irung 2025 (file spelled `LICENCE.md`) | copy-in blocks | **Recommend.** |
+| Magic UI | https://github.com/magicuidesign/magicui | MIT | copy-in components | **Recommend.** |
+| Motion Primitives | https://github.com/ibelick/motion-primitives | MIT (file `LICENCE.md`) | copy-in components | **Recommend.** |
+| designtaste (reference MCP) | https://github.com/ethanplusai/designtaste; remote MCP `designtaste.wtf/api/mcp/` | MIT for the code; **screenshots belong to the site owners** | 9 tools | **Recommend — the default reference tool.** Extracts real type, scale and spacing into `BRAND.md`, so it produces measured values, not screenshots to copy from. |
+| Awwwards MCP | https://github.com/INSANE0777/Awwwards-mcp (1.2k★, active) | MIT for the code | 42 tools | **Recommend with caveat** — it scrapes awwwards.com, and its own docs call the trademark/legal gate "unresolved". Use as inspiration browsing, never as a copying pipeline. |
+| Design Inspiration MCP | repo URL not verified this session — do not cite one from memory | MIT | 8 platform scrapers | **Avoid.** One commit ever, 10 stars, and it scrapes Mobbin (a paid service) among its 8 platforms — fails on maintenance and on terms of service. |
+
 ## Licence notices
 
 Every borrowed skill carries a `LICENSE` file, and the full notices — MIT text per holder,
