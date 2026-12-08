@@ -6,7 +6,6 @@ metadata:
   pack: agent-web-pack
   upstream: pack
   version: "1.0.0"
-  route: pending
 ---
 
 # Content honesty

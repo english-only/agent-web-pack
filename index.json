@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. check-index.mjs verifies that every path resolves, every phrase is unique, every route has at least three phrases, and every skill is routed and named in AGENTS.md and README.md. It does not compare the two maps' wording.",
+  "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. check-index.mjs verifies that every path resolves, every phrase is unique, every route has at least three phrases and a domain that exists as a DOMAINS/<domain>.md card, that every domain card is referenced by at least one route, and that every skill is routed and named in AGENTS.md and README.md. It does not compare the two maps' wording.",
   "routes": [
     {
       "id": "build-page",
+      "domain": "frontend",
       "phrases": [
         "build me a landing page",
         "build a website",
@@ -36,6 +37,7 @@
     },
     {
       "id": "redesign",
+      "domain": "ai-ui",
       "phrases": [
         "make it pop",
         "make it look better",
@@ -83,6 +85,7 @@
     },
     {
       "id": "polish-defect",
+      "domain": "frontend",
       "phrases": [
         "the hierarchy is wrong",
         "something feels off",
@@ -110,6 +113,7 @@
     },
     {
       "id": "layout-spacing",
+      "domain": "frontend",
       "phrases": [
         "spacing is off",
         "too cramped",
@@ -141,6 +145,7 @@
     },
     {
       "id": "mobile-broken",
+      "domain": "frontend",
       "phrases": [
         "it looks bad on my phone",
         "broken on mobile",
@@ -169,6 +174,7 @@
     },
     {
       "id": "form-broken",
+      "domain": "security",
       "phrases": [
         "my contact form doesn't work",
         "the form doesn't send",
@@ -200,6 +206,7 @@
     },
     {
       "id": "search-visibility",
+      "domain": "content",
       "phrases": [
         "help me rank on google",
         "seo",
@@ -226,6 +233,7 @@
     },
     {
       "id": "performance",
+      "domain": "ops",
       "phrases": [
         "it's slow",
         "takes forever to load",
@@ -261,6 +269,7 @@
     },
     {
       "id": "site-audit",
+      "domain": "process",
       "phrases": [
         "audit my site",
         "check my whole site",
@@ -284,6 +293,7 @@
     },
     {
       "id": "writing-code",
+      "domain": "backend",
       "phrases": [
         "add a feature",
         "fix the bug",
@@ -301,6 +311,7 @@
     },
     {
       "id": "typography",
+      "domain": "frontend",
       "phrases": [
         "pick a font",
         "the type looks off",
@@ -326,6 +337,7 @@
     },
     {
       "id": "ui-copy",
+      "domain": "content",
       "phrases": [
         "write the copy",
         "the copy sounds wrong",
@@ -351,6 +363,7 @@
     },
     {
       "id": "accessibility",
+      "domain": "frontend",
       "phrases": [
         "accessibility",
         "wcag",
@@ -372,6 +385,34 @@
         }
       ],
       "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass."
+    },
+    {
+      "id": "content-honesty",
+      "domain": "content",
+      "phrases": [
+        "is this done",
+        "is it finished",
+        "did you verify",
+        "are these testimonials real",
+        "fake testimonials",
+        "out of scope",
+        "did it pass"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/content-honesty/SKILL.md"
+        },
+        {
+          "type": "checker",
+          "path": "scripts/check-provenance.mjs"
+        },
+        {
+          "type": "checker",
+          "path": "scripts/check-scope-dodges.mjs"
+        }
+      ],
+      "evidence": "node scripts/check-provenance.mjs <files> and node scripts/check-scope-dodges.mjs <files> — exit 1 lists every unprovenanced claim and every unowned dodge."
     }
   ],
   "notCovered": [

@@ -9,7 +9,7 @@ It advises. It has no hooks and cannot block an edit.
 
 ## What it covers
 
-Thirteen routes, in the user's words rather than ours:
+Thirteen routes, in the user's words rather than ours (fourteen with content honesty):
 
 | Someone says | The agent loads |
 |---|---|
@@ -26,6 +26,7 @@ Thirteen routes, in the user's words rather than ours:
 | "pick a font", "text is cramped" | `wensity-typography` (borrowed) |
 | "write the copy", "sounds like an AI wrote it" | `wensity-ui-copy` (borrowed) |
 | "add a feature", "fix the bug", "refactor this" | `karpathy-guidelines` (borrowed) |
+| "is this done", "did you verify", "fake testimonials", "out of scope" | `content-honesty` (ours) + the provenance and scope-dodge checkers |
 
 Anything else — authentication, payments, CMS wiring, deployment, databases — the agent is told
 to say it isn't covered and fall back to the project's own conventions.
