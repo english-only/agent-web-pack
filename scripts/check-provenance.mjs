@@ -31,6 +31,24 @@ const COUNTER_ATTRS = ['data-target-value', 'data-count', 'data-counter'];
 const STAT_RE = /\b\d[\d,.]*\s*(?:%|k\b|m\b|users\b|customers\b|clients\b|projects\b|team members\b)/gi;
 const PLUS_RE = /\b\d+\+/g;
 
+// Wider net: a number presented as an achievement, a rating, a year-of-founding, or a headcount
+// is as fabricated as a user count when it has no source. Each pattern requires a quantity word
+// next to the number so ordinary prose ("3 offices in 2024") only trips when it reads as a claim.
+const CLAIM_RES = [
+  /\b(?:over|more than|up to|nearly|trusted by|serving)\s+\d[\d,.]*/gi,
+  /\b\d[\d,.]*\s*(?:stars?|reviews?|countries|people|employees|staff|members|offices|customers|clients|partners|awards|downloads|installs|subscribers|followers|locations|years)\b/gi,
+  /\b\d+(?:\.\d+)?\s*(?:out of|\/)\s*5\b/gi,
+  /\b\d[\d,.]*\s*(?:k|m)\b/gi,
+];
+
+// Attribute-borne claims: alt text, meta content, aria-label, title. A fabricated stat hidden in
+// an attribute is still a fabricated claim — search engines and screen readers read it out.
+const CLAIM_ATTRS = ['alt', 'content', 'aria-label', 'title', 'value', 'placeholder'];
+
+// JSON-LD and microdata make machine-readable claims; a fabricated aggregateRating is the exact
+// pattern Google penalises. Numbers inside these attributes count as claims.
+const STRUCTURED_ATTRS = ['itemprop', 'aggregaterating', 'ratingvalue', 'reviewcount'];
+
 const ATTR_RE = /([a-zA-Z_][a-zA-Z0-9_:.-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
 const TAG_RE = /<!--[\s\S]*?-->|<[^>]*>/g;
 
@@ -57,8 +75,11 @@ function parseAttrs(body) {
 // Merge overlapping match ranges so one claim is counted once even when two patterns see it.
 function statRanges(text) {
   const ranges = [];
-  for (const m of text.matchAll(STAT_RE)) ranges.push([m.index, m.index + m[0].length]);
-  for (const m of text.matchAll(PLUS_RE)) ranges.push([m.index, m.index + m[0].length]);
+  const patterns = [STAT_RE, PLUS_RE, ...CLAIM_RES];
+  for (const re of patterns) {
+    re.lastIndex = 0;
+    for (const m of text.matchAll(re)) ranges.push([m.index, m.index + m[0].length]);
+  }
   ranges.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
   const merged = [];
   for (const r of ranges) {
@@ -100,6 +121,13 @@ function scan(file, html) {
     const text = html.slice(last, m.index);
     last = m.index + m[0].length;
     const inside = stack[stack.length - 1];
+    // Pages commit their stats in JS as often as in markup: `users = 2400`, `rating: 4.9`.
+    if (text && inside?.name === 'script') {
+      const assign = /\b(?:users|customers|clients|projects|members|downloads|subscribers|reviews|rating)\w*\s*[:=]\s*\d[\d,.]*/gi;
+      for (const sm of text.matchAll(assign)) {
+        record(lineAt(m.index - text.length + sm.index), 'script-stat', sm[0].replace(/\s+/g, ' ').slice(0, 60), provenanceOf());
+      }
+    }
     if (text && inside?.name !== 'script' && inside?.name !== 'style') {
       for (const [start, end] of statRanges(text)) {
         // Show the claim in its sentence, not the bare match: "000+" alone does not tell the
@@ -139,6 +167,24 @@ function scan(file, html) {
     if (COUNTER_ATTRS.some((k) => attrs[k] && attrs[k].trim() !== '')) {
       const excerpt = (tag.length > 60 ? `${tag.slice(0, 57)}…>` : tag).replace(/\s+/g, ' ');
       record(line, 'counter', excerpt, prov || provenanceOf());
+    }
+
+    // A statistic hidden in alt text, meta content, an aria-label or a title is still a claim:
+    // search engines index it and screen readers say it out loud.
+    for (const key of CLAIM_ATTRS) {
+      const value = attrs[key];
+      if (!value) continue;
+      const ranges = statRanges(value);
+      if (!ranges.length) continue;
+      const excerpt = `${key}="${value.replace(/\s+/g, ' ').slice(0, 57)}"`;
+      record(line, 'attr-stat', excerpt, prov || provenanceOf());
+    }
+
+    // JSON-LD / microdata ratings and counts are machine-readable claims, the exact pattern
+    // search engines act on. Any number under a rating/count property needs provenance.
+    const structured = STRUCTURED_ATTRS.find((k) => attrs[k]);
+    if (structured && /\d/.test(attrs[structured] || '')) {
+      record(line, 'structured-claim', `${structured}="${String(attrs[structured]).slice(0, 40)}"`, prov || provenanceOf());
     }
 
     if (!tag.endsWith('/>') && !VOID.has(name)) stack.push({ name, prov });

@@ -24,3 +24,12 @@ node scripts/test-honesty.mjs
 
 Note: the "John Doe" testimonial carries no number, so the provenance gate does not see it;
 it is the placeholder scan in measure.mjs that catches invented names and portraits.
+
+Wider-net cases (added after an audit found the first version caught 2 of 5):
+- <p>Team of 45 people</p>                      → flagged (quantity word)
+- <meta content="Serving 99+ countries">        → flagged (attr-stat)
+- <img alt="Over 300 projects delivered">       → flagged (attr-stat)
+- <p>4.9 stars from 2,300 reviews</p>           → flagged (rating pattern)
+- <div itemprop="ratingValue">4.8</div>         → flagged (structured claim)
+- <script>var users = 2400;</script>            → flagged (script-stat)
+- "Made for small museums since 2016"           → NOT flagged (a fact in a sentence, no claim)

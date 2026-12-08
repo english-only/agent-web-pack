@@ -44,17 +44,20 @@ function fail(message) {
     fail(`check-provenance exited ${proc.status} on the fabricated fixture — expected 1`);
   }
   if (!report) fail('check-provenance produced no parseable JSON');
-  if (report.claims !== 5) fail(`expected 5 statistic claims on the fixture, got ${report.claims}`);
-  if (report.flagged !== 4) fail(`expected 4 unprovenanced claims on the fixture, got ${report.flagged}`);
+  // The fixture plants one claim per failure mode: three counters, a text stat, a quantity word,
+  // an attribute stat, an alt-text stat, a rating, a structured rating, a script stat, and one
+  // provenanced control that must NOT count. 11 issues, 10 flagged, 1 control.
+  if (report.claims !== 11) fail(`expected 11 statistic claims on the fixture, got ${report.claims}`);
+  if (report.flagged !== 10) fail(`expected 10 flagged on the fixture, got ${report.flagged}`);
   const kinds = report.violations.map((v) => v.kind).sort().join(',');
-  if (kinds !== 'counter,counter,counter,stat') {
-    fail(`fixture violations are wrong: expected 3 counters + 1 stat, got [${kinds}]`);
+  if (kinds !== 'attr-stat,attr-stat,counter,counter,counter,script-stat,stat,stat,stat,stat') {
+    fail(`fixture violations are wrong: got [${kinds}]`);
   }
   // The control (a provenanced counter) must not be among the flagged.
   if (report.violations.some((v) => String(v.excerpt).includes('data-provenance'))) {
     fail('the provenanced control counter was flagged — provenance inheritance is broken');
   }
-  console.log('✓ check-provenance: 4 of 5 claims flagged on the fabricated fixture, exit 1, control clean');
+  console.log('✓ check-provenance: 10 of 11 claims flagged on the fabricated fixture, exit 1, control clean');
 }
 
 // A clean page with provenanced claims must pass — provenance satisfies the gate, not absence.
