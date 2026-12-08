@@ -5,6 +5,10 @@
     "data/aria-roles": {
       "hash": "sha256:d3a2d881f38ee9cf38fe41074542fde0f1896845afae1f27c095cb34b84aa75c",
       "licence": "Apache-2.0"
+    },
+    "manifest/design-md": {
+      "hash": "sha256:065c457bebd088d17d22e393ceba65d89ef9c72fb18ac7e6dbde813b50876e23",
+      "licence": "Apache-2.0"
     }
   }
 }
