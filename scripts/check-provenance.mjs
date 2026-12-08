@@ -41,6 +41,12 @@ const CLAIM_RES = [
   /\b\d[\d,.]*\s*(?:k|m)\b/gi,
 ];
 
+// Testimonial shape: a blockquote (or quote-marked text) attributed to a named person, or a
+// name-plus-role line. A fabricated testimonial is the pack's own documented failure mode, and the
+// statistics patterns below cannot see it because there is no number in it.
+const TESTIMONIAL_ATTR = /\b(?:testimonial|quote|review|author|cite)\b/i;
+const PERSON_LINE = /^\s*[A-Z][a-z]+(?:\s+[A-Z][a-z'-]+){1,2}\s*[—–\-|]\s*[^<]{3,80}$/;
+
 // Attribute-borne claims: alt text, meta content, aria-label, title. A fabricated stat hidden in
 // an attribute is still a fabricated claim — search engines and screen readers read it out.
 const CLAIM_ATTRS = ['alt', 'content', 'aria-label', 'title', 'value', 'placeholder'];
@@ -104,6 +110,9 @@ function scan(file, html) {
     return lo + 1;
   };
 
+  // A declared sample page may show invented testimonials, because it says so. Statistics still
+  // need provenance: "sample" does not turn 10,000+ customers into a truth.
+  const declaredSample = /\b(?:demo content|sample content|placeholders?)\b/i.test(html);
   const hits = [];
   const stack = []; // { name, prov } for every currently open element
 
@@ -129,6 +138,18 @@ function scan(file, html) {
       }
     }
     if (text && inside?.name !== 'script' && inside?.name !== 'style') {
+      // A blockquote or a person-line is a testimonial claim. Provenance required, like any stat.
+      if (!declaredSample && (inside?.name === 'blockquote' || inside?.name === 'cite' || inside?.name === 'figure')) {
+        const t = text.trim();
+        if (t.length > 20) record(lineAt(m.index - text.length), 'testimonial', t.slice(0, 60), provenanceOf());
+      }
+      if (!declaredSample) {
+        for (const rawLine of text.split('\n')) {
+          if (PERSON_LINE.test(rawLine.trim())) {
+            record(lineAt(m.index - text.length), 'testimonial-attribution', rawLine.trim().slice(0, 60), provenanceOf());
+          }
+        }
+      }
       for (const [start, end] of statRanges(text)) {
         // Show the claim in its sentence, not the bare match: "000+" alone does not tell the
         // author which line to provenance.
@@ -266,10 +287,10 @@ if (json) {
   }
   if (violations.length) {
     console.error(
-      `\n✖ ${violations.length} of ${hits.length} statistic claim(s) unprovenanced — add data-provenance="<committed source or URL>" or remove the claim.`,
+      `\n✖ ${violations.length} of ${hits.length} claim(s) unprovenanced — add data-provenance="<committed source or URL>" or remove the claim.`,
     );
   } else {
-    console.log(`✓ provenance: ${hits.length} statistic claim(s) across ${files.length} file(s), all provenanced.`);
+    console.log(`✓ provenance: ${hits.length} claim(s) across ${files.length} file(s), all provenanced.`);
   }
 }
 

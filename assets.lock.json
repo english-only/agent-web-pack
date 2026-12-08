@@ -10,19 +10,19 @@
       "licence": "Apache-2.0"
     },
     "motion/magnetic-button": {
-      "hash": "sha256:5fc5661bc999940ce985d162f60bd37461523119115c6227f2a667f431b91eae",
+      "hash": "sha256:30282f1a7a431be3cc116d825ba83408889d289f86ba154cc2cfd3c00990ef08",
       "licence": "MIT"
     },
     "motion/marquee": {
-      "hash": "sha256:584a33bc634635f25e7724dd2e685730d6cd9afbc005aac7b2f3f9cae16408bc",
+      "hash": "sha256:1082977e64dc69f95eff7e330a8c6b686a07f7c1c1230d867a13cab85f87bb80",
       "licence": "MIT"
     },
     "motion/reveal-up": {
-      "hash": "sha256:90b9a01be81318114115ec86c657c5b8ce7ab0551548b35a433a8b19798e8f57",
+      "hash": "sha256:0fba88e798dc201b17f980c4000773654b983bda403528622122f6578bec0807",
       "licence": "MIT"
     },
     "motion/spotlight-card": {
-      "hash": "sha256:b2dcea99b0b0b58d09db80fa31d3b7afb1ff4e0a112fefb15be83364940ec415",
+      "hash": "sha256:b3c52a20765636856194cbbb02747a9b626262de6024ba1b0c3209cea504ac24",
       "licence": "MIT"
     }
   }
