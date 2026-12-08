@@ -69,15 +69,16 @@ function fail(message) {
     [
       '<!doctype html>',
       '<html lang="en"><head><meta charset="utf-8"><title>clean</title></head><body>',
-      '<p data-provenance="audit-2026.md">Trusted by 10,000+ customers worldwide.</p>',
+      '<p data-provenance="https://example.com/audit-2026.md">Trusted by 10,000+ customers worldwide.</p>',
       '<div><span data-target-value="20" data-provenance="https://example.com/audit-2026.md">0</span>',
       '<span>team members</span></div>',
-      '<div><span data-count="45" data-provenance="sources/retention.csv">0</span>',
+      '<div><span data-count="45" data-provenance="audit-2026.md">0</span>',
       '<span>clients retained</span></div>',
       '</body></html>',
       '',
     ].join('\n'),
   );
+  writeFileSync(join(SCRATCH, 'audit-2026.md'), '# Audit\n\n120 clients verified 2026-01-15.\n');
   const { proc, report } = run('check-provenance.mjs', [join(SCRATCH, 'clean.html'), '--json']);
   if (proc.status !== 0) {
     fail(`check-provenance exited ${proc.status} on the provenanced page — expected 0`);

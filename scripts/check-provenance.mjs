@@ -15,8 +15,8 @@
 // open elements, so provenance inheritance is real. It is not a full HTML parser — it is a gate
 // for well-formed shipped pages. Contents of <script> and <style> and comments are not scanned.
 
-import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 
 const USAGE = 'usage: node scripts/check-provenance.mjs <file.html|dir ...> [--json]';
 
@@ -163,6 +163,17 @@ function scan(file, html) {
     const attrs = parseAttrs(body);
     const prov = attrs['data-provenance'] || '';
     const line = lineAt(m.index);
+
+    // A source is only a source if it exists. A file path must resolve; a URL must be a URL.
+    // Without this, `data-provenance="made-up.md"` launders any invented statistic — the exact
+    // failure the checker exists to prevent (found by audit, 2026-12-09).
+    if (prov && !/^https?:\/\//.test(prov)) {
+      // Resolve against the page's own directory first (a provenance path is written relative to
+      // the page), then the working directory, then one level up.
+      const pageDir = dirname(resolve(file));
+      const resolved = [resolve(pageDir, prov), resolve(process.cwd(), prov), resolve(pageDir, '..', prov)];
+      if (!resolved.some((f) => existsSync(f))) record(line, 'bad-provenance', `${prov} does not exist`, null);
+    }
 
     if (COUNTER_ATTRS.some((k) => attrs[k] && attrs[k].trim() !== '')) {
       const excerpt = (tag.length > 60 ? `${tag.slice(0, 57)}…>` : tag).replace(/\s+/g, ' ');
