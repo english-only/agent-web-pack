@@ -35,11 +35,20 @@ Owner merges; the agent never merges to master.
 | B — install profiles, dry-run, guards | complete (`2d37656`, hardened in `7c67e8d`) |
 | C — DESIGN.md manifest + lint | complete (`bc7a74c`) |
 | D — Phase 1 spike | **not started**; deferred by owner to after Phase 0 |
-| E — task types (8 declarations) | in progress |
-| F — discovery module | in progress |
-| G — ledger, DECISIONS, docs truth | this file + commits |
-| H — checker defects (scope target, provenance resolves) | in progress |
-| I — vendor the three anti-fabrication sources | pending ruling 7 |
+| E — task types (8 declarations) | complete (`f38824a`) |
+| F — discovery module | complete (`cafdee8`), wired (`d4feab7`) |
+| G — ledger, DECISIONS, docs truth | complete (`f237427`, this file) |
+| H — checker defects (scope target, provenance resolves) | complete (`3e75b7a`) |
+| I — vendor the three anti-fabrication sources | complete (`97f9c04`, `4e5b2b6`) |
+| J — map line cap gated | complete (`6781afa`) |
+| K — budget gate measured, target/ceiling, rulesets-driven | complete (`d193788`) |
+
+**Phase 0 complete at `d193788`.** `npm run verify` and `npm run verify:full` both exit 0.
+
+Ruling 5 amended: the budget now has a TARGET (30% A / 15% B) and a CEILING (45% A / 20% B).
+`redesign` sits at ~28% against the 30% target — allowed and printed as the first route to split.
+Scripts are excluded from the measurement because they are executed, not read; counting them
+punished routes for shipping checkers.
 
 ## Deferred, with reasons
 
