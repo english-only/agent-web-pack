@@ -25,6 +25,27 @@ Four kinds of file, four jobs. Keep them separate or the drift starts.
 - `.agents/skills/` — procedure. Ours are guardrails; borrowed ones are engines.
 - `tokens/`, `rulesets/`, `scripts/` — values, thresholds and instruments.
 
+## Install profiles
+
+`./install.sh <project> [--profile=core|design|engineering|full] [--dry-run] [--yes]` links the
+pack into a project without copying it. The default profile is `full`, which is the pre-profile
+behaviour: everything the pack ships.
+
+- `core` — the map and the things every job needs: `AGENTS.md`, `CLAUDE.md`, `DOMAINS/`,
+  `.agents/skills/`, `standards/`, `tokens/`, `rulesets/`, `schemas/`, `scripts/`.
+- `design` — core plus the design assets: `assets/{theme,section,motion,font,icons,manifest}`.
+- `engineering` — core plus the engineering assets: `assets/{gate,config,security}`.
+- `full` — core plus every `assets/` subtree, including ones added later.
+
+`--dry-run` prints each planned operation as `would <action> <path>` and writes nothing — run it
+before touching a project, or in CI. The installer is idempotent: a second run reports
+`nothing to do`. A real file already in the project is never overwritten: it is reported as
+`skipped <path> (exists; use --yes to replace)` and left alone unless `--yes` is given.
+
+New asset subtrees join a profile automatically by their `assets/` prefix, so an added subtree
+needs no installer change — name it so it falls in the right profile's prefixes above. The
+profiles are proven by `npm run check:install` (part of `verify:full`).
+
 ## Adding a borrowed skill
 
 The pack prefers borrowing to writing. A new skill is vendored, never reworded.
