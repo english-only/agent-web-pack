@@ -105,6 +105,51 @@
       "sets": "brief.scale",
       "batch": 2,
       "domains": ["process", "frontend"]
+    },
+    {
+      "id": "industry-field-of-work",
+      "topic": "industry",
+      "question": "What line of work is this engagement part of?",
+      "options": [
+        "Retail and products",
+        "Professional services",
+        "Creative and media",
+        "Community and non-profit"
+      ],
+      "default": "Professional services",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["process"]
+    },
+    {
+      "id": "tone-working-style",
+      "topic": "tone",
+      "question": "How should the working relationship sound?",
+      "options": [
+        "Regular short check-ins",
+        "Quiet stretches, then a full review",
+        "Casual and on the fly",
+        "Formal, with everything written down"
+      ],
+      "default": "Regular short check-ins",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["process"]
+    },
+    {
+      "id": "content-starting-material",
+      "topic": "content",
+      "question": "What material do we start from?",
+      "options": [
+        "A finished brief and brand guide",
+        "Rough notes and a few links",
+        "Just conversations so far",
+        "Whatever the existing site holds"
+      ],
+      "default": "Rough notes and a few links",
+      "sets": "brief.content",
+      "batch": 2,
+      "domains": ["process"]
     }
   ]
 }

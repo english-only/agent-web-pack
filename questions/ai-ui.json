@@ -120,6 +120,36 @@
       "sets": "brief.must_keep",
       "batch": 2,
       "domains": ["ai-ui", "frontend"]
+    },
+    {
+      "id": "tone-assistant-voice",
+      "topic": "tone",
+      "question": "How should the AI's voice come across?",
+      "options": [
+        "Warm and conversational",
+        "Crisp and businesslike",
+        "Encouraging, like a good coach",
+        "Barely there — it does the work quietly"
+      ],
+      "default": "Warm and conversational",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["ai-ui"]
+    },
+    {
+      "id": "content-what-it-draws-on",
+      "topic": "content",
+      "question": "What should the AI draw its answers from?",
+      "options": [
+        "The site's own pages and documents",
+        "Live data from our systems",
+        "General knowledge, kept general",
+        "Whatever the visitor types in"
+      ],
+      "default": "The site's own pages and documents",
+      "sets": "brief.content",
+      "batch": 2,
+      "domains": ["ai-ui"]
     }
   ]
 }

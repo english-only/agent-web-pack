@@ -120,6 +120,36 @@
       "sets": "brief.must_keep",
       "batch": 2,
       "domains": ["content"]
+    },
+    {
+      "id": "scale-how-much-writing",
+      "topic": "scale",
+      "question": "How much writing does the finished site need?",
+      "options": [
+        "A few strong pages",
+        "A page for every service or product",
+        "A growing library of articles",
+        "Wherever the words run out"
+      ],
+      "default": "A few strong pages",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["content"]
+    },
+    {
+      "id": "constraints-never-say",
+      "topic": "constraints",
+      "question": "What should the words never do?",
+      "options": [
+        "Promise results we can't guarantee",
+        "Sound like a used-car advert",
+        "Use jargon the audience doesn't use",
+        "Nothing springs to mind yet"
+      ],
+      "default": "Promise results we can't guarantee",
+      "sets": "brief.constraints",
+      "batch": 2,
+      "domains": ["content"]
     }
   ]
 }

@@ -90,6 +90,66 @@
       "sets": "brief.deadline",
       "batch": 2,
       "domains": ["security", "ops"]
+    },
+    {
+      "id": "industry-who-we-are",
+      "topic": "industry",
+      "question": "What kind of organisation is the site speaking for?",
+      "options": [
+        "A small local business",
+        "An online shop taking payments",
+        "A professional firm holding client records",
+        "A community site with many members"
+      ],
+      "default": "A small local business",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["security"]
+    },
+    {
+      "id": "tone-when-refusing",
+      "topic": "tone",
+      "question": "How should the site sound when it has to refuse someone?",
+      "options": [
+        "Neutral and brief, owing no explanation",
+        "Clear about what happened and what to try",
+        "Formal, so it stands as a record",
+        "Friendly, like a doorman turning someone away"
+      ],
+      "default": "Clear about what happened and what to try",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["security"]
+    },
+    {
+      "id": "scale-blast-radius",
+      "topic": "scale",
+      "question": "How many people could be affected if something leaked?",
+      "options": [
+        "A handful of contacts",
+        "Hundreds of customers",
+        "Thousands, across several countries",
+        "Hard to count — accounts spread by word of mouth"
+      ],
+      "default": "Hundreds of customers",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["security"]
+    },
+    {
+      "id": "integrations-trusted-hands",
+      "topic": "integrations",
+      "question": "Which outside services will the site hand data to?",
+      "options": [
+        "A payment provider only",
+        "Email and newsletter tools",
+        "Sign-in through Google or similar",
+        "None — everything stays on the site"
+      ],
+      "default": "A payment provider only",
+      "sets": "brief.integrations",
+      "batch": 2,
+      "domains": ["security"]
     }
   ]
 }

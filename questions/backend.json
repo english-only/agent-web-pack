@@ -105,6 +105,51 @@
       "sets": "brief.deadline",
       "batch": 2,
       "domains": ["backend", "ops", "process"]
+    },
+    {
+      "id": "industry-behind-the-site",
+      "topic": "industry",
+      "question": "What kind of business or service does the site run for?",
+      "options": [
+        "A shop selling things",
+        "A local service taking bookings",
+        "A publisher sharing writing or media",
+        "A team running an internal tool"
+      ],
+      "default": "A local service taking bookings",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["backend"]
+    },
+    {
+      "id": "tone-when-it-fails",
+      "topic": "tone",
+      "question": "When the site has to say something went wrong, how should it sound?",
+      "options": [
+        "Plain and factual, no blame",
+        "Warm and reassuring, with a next step",
+        "Short and technical, for a trained audience",
+        "Light-hearted, but never about the failure itself"
+      ],
+      "default": "Plain and factual, no blame",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["backend"]
+    },
+    {
+      "id": "must-keep-behaviour",
+      "topic": "must_keep",
+      "question": "What working behaviour must survive the work untouched?",
+      "options": [
+        "The way customers check out or pay",
+        "Existing links and bookmarks keep working",
+        "The emails and notifications people expect",
+        "Nothing — this part can be rebuilt"
+      ],
+      "default": "Existing links and bookmarks keep working",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["backend"]
     }
   ]
 }
