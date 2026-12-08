@@ -33,9 +33,13 @@ const PROFILES = [
   { name: 'full', assets: packAssets, forbiddenAssets: [] },
 ];
 
-function run(args) {
+function run(args, { allowFail = false } = {}) {
   const proc = spawnSync('bash', [join(REPO, 'install.sh'), ...args], { cwd: REPO, encoding: 'utf8' });
-  return { status: proc.status ?? -1, output: (proc.stdout || '') + (proc.stderr || '') };
+  const result = { status: proc.status ?? -1, output: (proc.stdout || '') + (proc.stderr || '') };
+  if (!allowFail && result.status !== 0) {
+    throw new Error(`install.sh ${args.join(' ')} exited ${result.status}: ${result.output.slice(0, 200)}`);
+  }
+  return result;
 }
 
 const fresh = (name) => {
@@ -140,10 +144,10 @@ for (const profile of PROFILES) {
   problems('conflict handling with --yes', problems2);
 
   // --- unknown profile and unknown option are rejected ---
-  const badProfile = run([dir, '--profile=nope']);
+  const badProfile = run([dir, '--profile=nope'], { allowFail: true });
   if (badProfile.status !== 1) problems('unknown profile rejected', [`exited ${badProfile.status}, expected 1`]);
   else console.log('✓ unknown profile rejected with exit 1');
-  const badOption = run([dir, '--wat']);
+  const badOption = run([dir, '--wat'], { allowFail: true });
   if (badOption.status !== 1) problems('unknown option rejected', [`exited ${badOption.status}, expected 1`]);
   else console.log('✓ unknown option rejected with exit 1');
 
@@ -168,4 +172,40 @@ if (failed) {
   console.error(`\n${failed} install test group(s) failed.`);
   process.exit(1);
 }
+
+// --- destructive-path guards (added after an audit found --yes could rm -rf user directories) ---
+
+function guardCase(name, fn) {
+  try {
+    const out = fn();
+    console.log(`✓ ${name}${out ? ` — ${out}` : ''}`);
+  } catch (err) {
+    failed++;
+    console.error(`✖ ${name} — ${err.message}`);
+  }
+}
+
+guardCase('user directory with files is never deleted by --yes', () => {
+  const dir = fresh('danger-dir');
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(join(dir, 'scripts'), { recursive: true });
+  writeFileSync(join(dir, 'scripts', 'mine.sh'), 'USER SECRET WORK\n');
+  run([dir, '--yes']);
+  const kept = readFileSync(join(dir, 'scripts', 'mine.sh'), 'utf8');
+  if (!kept.includes('USER SECRET WORK')) throw new Error('user file was deleted');
+  return 'file survived';
+});
+
+guardCase('root is refused', () => {
+  const r = run(['/', '--dry-run'], { allowFail: true });
+  if (!/refusing to install into a system directory/.test(r.output)) throw new Error('no refusal');
+  return 'refused';
+});
+
+guardCase('home is refused', () => {
+  const r = run([process.env.HOME, '--dry-run'], { allowFail: true });
+  if (!/refusing to install directly into the home directory/.test(r.output)) throw new Error('no refusal');
+  return 'refused';
+});
+
 console.log(`\nall install tests passed for ${PROFILES.map((p) => p.name).join(', ')} plus conflict and legacy checks.`);

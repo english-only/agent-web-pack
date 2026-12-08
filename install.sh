@@ -64,11 +64,34 @@ if [ "$TARGET" = "$PACK" ]; then
   exit 1
 fi
 
+# Refuse the destinations where a recursive replace would destroy the machine or the user's home.
+# A pack that can `rm -rf /scripts` under sudo is not a risk worth accepting for convenience.
+case "$TARGET" in
+  / | /bin | /boot | /dev | /etc | /lib | /lib64 | /proc | /root | /sbin | /sys | /usr | /usr/* | /var | /var/* | /opt | /srv)
+    echo "refusing to install into a system directory: $TARGET" >&2
+    exit 1
+    ;;
+esac
+if [ "$TARGET" = "$HOME" ]; then
+  echo "refusing to install directly into the home directory; make a project folder instead" >&2
+  exit 1
+fi
+
 say() { printf '  %s\n' "$1"; }
 made=0
 skipped=0
 
 rel() { printf '%s' "${1#"$TARGET"/}"; }
+
+# True when $1 is a directory holding entries we did not create: those are never replaced in
+# place, whatever --yes says, because the content is the user's.
+holds_user_content() {
+  local dir="$1"
+  [ -d "$dir" ] || return 1
+  [ -L "$dir" ] && return 1
+  [ -n "$(ls -A "$dir" 2>/dev/null)" ]
+}
+
 
 # Create a real directory on the target side when a link needs somewhere to live (.claude,
 # .agents, .cursor/rules, assets). A real non-directory in the way is a conflict like any other.
@@ -77,6 +100,11 @@ ensure_dir() {
   if [ -d "$dir" ]; then return 0; fi
   if [ -e "$dir" ]; then
     if [ "$YES" = 1 ]; then
+      if holds_user_content "$dir"; then
+        echo "refusing to delete $(rel "$dir"): it is a directory with your files in it." >&2
+        skipped=$((skipped + 1))
+        return 0
+      fi
       if [ "$DRY_RUN" = 1 ]; then
         say "would replace $(rel "$dir")"
       else
@@ -115,6 +143,12 @@ link() { # src dest label
   fi
   if [ -e "$dest" ]; then
     if [ "$YES" = 1 ]; then
+      if holds_user_content "$dest"; then
+        echo "refusing to delete $r: it is a real directory with your files in it." >&2
+        echo "  move it aside yourself, or delete it deliberately, then re-run." >&2
+        skipped=$((skipped + 1))
+        return
+      fi
       if [ "$DRY_RUN" = 1 ]; then
         say "would replace $r"
       else
