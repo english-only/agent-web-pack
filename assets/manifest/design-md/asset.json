@@ -7,12 +7,12 @@
     "url": "https://github.com/google-labs-code/design.md",
     "commit": "a99ad1464276ee11fdf0ee875db579304eeed0e5"
   },
-  "hash": "sha256:065c457bebd088d17d22e393ceba65d89ef9c72fb18ac7e6dbde813b50876e23",
+  "hash": "sha256:083ef018e973fcc0c8110bd90ca2ad3f76e5445b1744f88b08af1882c67a760b",
   "notice": "LICENSE-NOTICE.md",
   "maintainer": "upstream",
   "reviewed": "2026-12-08",
   "files": ["LICENSE-NOTICE.md", "template.md"],
   "value": "Prevents designs shipped from an unverified contract: a manifest whose discovery answers never land anywhere (SPEC §5 utilisation gate), whose tokens are not DTCG-valid, that carries zero or two accents instead of one, whose text/background pairs fail WCAG AA 4.5:1, or that declares tokens nothing uses. Each failure is a fixture in fixtures/design-md/.",
   "verify": "node scripts/design-lint.mjs fixtures/design-md/valid/DESIGN.md",
-  "cost": 9437
+  "cost": 10502
 }

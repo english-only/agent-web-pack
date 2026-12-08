@@ -7,9 +7,14 @@ description: A filled DESIGN.md skeleton — copy, rename, and replace every val
 # Pack extension (SPEC §5 discovery), beyond the upstream alpha spec
 # (google-labs-code/design.md @ a99ad14, Apache-2.0). The utilisation
 # gate in scripts/design-lint.mjs proves each answer landed somewhere
-# real: a `{brief.<field>}` reference in the mapped section. All six
-# fields are required and must be non-empty. A landing line marked
+# real: a `{brief.<field>}` reference in the mapped section. The six
+# batch-one fields are required and must be non-empty. A landing line marked
 # "(default" does not count — the gate wants the answer actually used.
+# The seven batch-two (execution) fields below are optional: a build or
+# redesign run fills the ones its questions covered, a repair or a
+# fully-defaulted run omits them. They are the landing spots for
+# questions/<domain>.json answers on scale, constraints, content, pages,
+# integrations, must_keep and deadline.
 # ---------------------------------------------------------------
 brief:
   purpose: Give independent studios a booking site that fills their calendar without a phone call.
@@ -18,6 +23,16 @@ brief:
   tone: Calm, precise, unhurried.
   success_criterion: Booking completion reaches 55% of landing-page visits within 60 days of launch.
   chosen_direction: Quiet Spa — warm limestone surfaces, one clay-red accent, editorial type.
+  # Batch-two execution answers (SPEC §5): each is written by the discovery
+  # question that set it and is optional — present when asked, absent when the
+  # route or the run's mode never asked.
+  scale: Five pages, updated by one non-technical editor, no accounts.
+  constraints: Launch before the summer season; no stock photography of treatments.
+  content: Owner supplies the photos and service list; drafts of the rest go to her for approval.
+  pages: Home, Services, About, Booking, Contact.
+  integrations: A booking widget and a payment link; no CMS, no accounts.
+  must_keep: The existing logo colours and the "booked in 60 seconds" promise on the home page.
+  deadline: Soft launch six weeks out, live before the June rush.
 
 # Tokens are the normative values; the prose explains how to apply them.
 # Rules the lint enforces on this front matter:
