@@ -32,7 +32,9 @@ const TEMPLATE = join(ROOT, 'assets/manifest/design-md/template.md');
 const BANKS_DIR = join(ROOT, 'questions');
 const DOMAINS = ['frontend', 'backend', 'security', 'ops', 'content', 'process', 'ai-ui'];
 const CEILING = 10;
-const FLOOR = 6;
+// The policy is "at least ten questions before any change" (owner, 2026-12-09). The gate enforces
+// the floor as well as the ceiling, so a bank cannot quietly regress to six.
+const FLOOR = 10;
 
 const args = process.argv.slice(2);
 const jsonOut = args.includes('--json');
