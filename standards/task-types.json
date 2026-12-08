@@ -1,0 +1,90 @@
+[
+  {
+    "id": "marketing",
+    "mandatory": ["art", "layout", "type", "motion", "a11y", "perf", "seo", "trust", "code"],
+    "optional": ["security"],
+    "most_missed": [
+      "real proof: testimonials, customer names and user counts that trace to an owner-supplied source",
+      "the LCP image lazy-loaded, pushing LCP past the 2.5 s p75 threshold",
+      "the primary CTA below the fold on mobile"
+    ],
+    "notes": "SECURITY HEADERS are the only optional item (CSP/HSTS on a static host); there is no login surface to harden. 'content/SEO' in SPEC §7 maps to the seo category."
+  },
+  {
+    "id": "portfolio",
+    "mandatory": ["art", "layout", "type", "motion", "a11y", "perf", "code"],
+    "optional": ["seo", "security", "trust"],
+    "most_missed": [
+      "case-study substance: decisions, process and outcomes, not thumbnail grids",
+      "alt text on the work images",
+      "no contact path anywhere on the site"
+    ],
+    "notes": "SEO light (indexable, no content-marketing push), security and trust only as the brief calls for them."
+  },
+  {
+    "id": "docs",
+    "mandatory": ["layout", "type", "a11y", "perf", "seo", "code"],
+    "optional": ["art", "motion"],
+    "most_missed": [
+      "search",
+      "keyboard operability of code blocks: copy buttons reachable, no focus traps",
+      "heading and sidebar a11y, plus stable anchors"
+    ],
+    "notes": "Art light (a type-led look, no art direction exercise) and motion light (reduced-motion respected, nothing decorative)."
+  },
+  {
+    "id": "ecommerce",
+    "mandatory": ["art", "layout", "type", "motion", "a11y", "perf", "seo", "security", "trust", "code"],
+    "optional": [],
+    "most_missed": [
+      "Product schema: price, availability and reviews in JSON-LD",
+      "checkout a11y and error states",
+      "consent before analytics and ad tags fire"
+    ],
+    "notes": "All ten categories are mandatory and nothing is optional: money and personal data raise every bar at once."
+  },
+  {
+    "id": "webapp",
+    "mandatory": ["layout", "type", "a11y", "perf", "security", "code"],
+    "optional": ["art", "motion"],
+    "most_missed": [
+      "empty, loading and error states for every data view",
+      "keyboard operability in menus",
+      "focus trap and focus return in dialogs"
+    ],
+    "notes": "Art light and motion light. SEO is deliberately absent from the set: a login-gated app is noindexed, not optimised."
+  },
+  {
+    "id": "blog",
+    "mandatory": ["type", "a11y", "perf", "seo", "code"],
+    "optional": ["art", "motion"],
+    "most_missed": [
+      "RSS and author/date metadata",
+      "per-post OG images",
+      "CLS from embeds"
+    ],
+    "notes": "Art light and motion light. Line measure (~45–75 characters) is part of the type bar; the craft rules live in standards/task-types.md."
+  },
+  {
+    "id": "local-business",
+    "mandatory": ["a11y", "perf", "seo", "trust", "code"],
+    "optional": ["art", "motion"],
+    "most_missed": [
+      "LocalBusiness schema plus NAP (name, address, phone identical everywhere)",
+      "opening hours",
+      "a tel: link and location pages"
+    ],
+    "notes": "Art light and motion light. Trust here is real proof of the business, not testimonials."
+  },
+  {
+    "id": "event",
+    "mandatory": ["layout", "type", "a11y", "perf", "seo", "trust", "code"],
+    "optional": ["security"],
+    "most_missed": [
+      "schedule a11y and timezone clarity",
+      "add-to-calendar",
+      "archiving the site after the date"
+    ],
+    "notes": "Security optional: a public schedule site has no auth surface unless ticketing is in scope, and then e-commerce's bar applies instead."
+  }
+]

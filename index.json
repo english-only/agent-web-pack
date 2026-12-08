@@ -387,6 +387,29 @@
       "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass."
     },
     {
+      "id": "task-type",
+      "domain": "process",
+      "phrases": [
+        "what kind of site is this",
+        "is this a landing page or a web app",
+        "what should this site have",
+        "which pages do i need",
+        "what does a good portfolio need",
+        "what does an online store need"
+      ],
+      "load": [
+        {
+          "type": "standard",
+          "path": "standards/task-types.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/task-types.json"
+        }
+      ],
+      "evidence": "node scripts/check-task-types.mjs"
+    },
+    {
       "id": "content-honesty",
       "domain": "content",
       "phrases": [
