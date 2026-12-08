@@ -19,7 +19,13 @@ const map = readFileSync(join(ROOT, 'AGENTS.md'), 'utf8');
 // as a DOMAINS/<domain>.md card; hardcoding the list keeps a renamed card a loud failure.
 const DOMAINS = ['frontend', 'backend', 'security', 'ops', 'content', 'process', 'ai-ui'];
 
+// SPEC §13: the map must stay on one screen and a half — it is read on every single turn.
+const MAP_MAX_LINES = 60;
+const mapLines = map.split(/\r?\n/).length - (map.endsWith('\n') ? 1 : 0);
 const problems = [];
+if (mapLines > MAP_MAX_LINES) {
+  problems.push(`AGENTS.md is ${mapLines} lines; the cap is ${MAP_MAX_LINES} because it is read on every turn`);
+}
 const seenPhrases = new Map();
 const routed = new Set();
 const referencedDomains = new Set();
@@ -131,4 +137,5 @@ if (problems.length) {
   process.exit(1);
 }
 
+console.log(`✓ map: AGENTS.md ${mapLines} lines (cap ${MAP_MAX_LINES})`);
 console.log(`✓ index.json: ${routeCount} routes, ${seenPhrases.size} phrases, ${skillDirs.length} skills all routed, ${referencedDomains.size} of ${DOMAINS.length} domains referenced.`);

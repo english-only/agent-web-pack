@@ -33,6 +33,7 @@ Match the **user's words**, not our file names — people say "make it pop" and 
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `DOMAINS/content.md`; `wensity-ui-copy`, then `standards/content.md` |
 | keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `DOMAINS/frontend.md`; `accessibility`, then `standards/accessibility.md` |
 | is this done · is it finished · did you verify · fake testimonials · out of scope | `DOMAINS/content.md`; `content-honesty`, then `scripts/check-provenance.mjs` and `scripts/check-scope-dodges.mjs` |
+| what kind of site is this · what should this site have · which pages do I need | `DOMAINS/process.md`; `standards/task-types.md` |
 
 **Engine, then guardrail.** Load the engine, then run the guardrail — never let a guardrail pretend to be an engine, or an engine ship without being measured. The vendored engine is the default: another design engine installed on the machine (`design-taste-frontend`, `design-engineering`) does not join a route. Load only `taste-engine` unless the person names another engine, or a project's own instructions do.
 
