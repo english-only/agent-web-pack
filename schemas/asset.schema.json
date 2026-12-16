@@ -19,7 +19,8 @@
         "skill", "domain", "manifest", "tokens", "theme", "section", "motion",
         "font", "a11y", "state", "gate", "config", "hook", "subagent", "command",
         "rules", "eval", "data", "template", "mcp", "lockfile", "questions",
-        "permissions", "icons", "corpus", "seed", "snippet", "errors", "ci", "env"
+        "permissions", "icons", "corpus", "seed", "snippet", "errors", "ci", "env",
+        "chart"
       ]
     },
     "title": {

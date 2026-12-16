@@ -1,0 +1,21 @@
+{
+  "id": "chart/echarts",
+  "type": "chart",
+  "title": "Apache ECharts recipes",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents four failures: full-library imports that ship all of ECharts' 60MB unpacked surface for one chart (every recipe pairs an option with its exact targeted-import registration, including the AriaComponent that targeted imports silently drop); charts a screen reader cannot read (aria.enabled plus a real title.text is required by the checker, and the aria component must be registered); series told apart by colour alone (aria.decal.show on every multi-series recipe) or by hues below WCAG 1.4.11 contrast (the palette is pre-checked against the chart surface); and dashboards whose numbers contradict each other (the three recipes share one coherent dataset — the donut total equals the line total — and the demo renders the line recipe with a visible data-table fallback of the same numbers).",
+  "verify": "node scripts/test-charts.mjs",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "demo.html",
+    "recipes/README.md",
+    "recipes/line.json",
+    "recipes/bar.json",
+    "recipes/donut.json"
+  ],
+  "notice": "LICENSE-NOTICE.md",
+  "cost": 19827
+}
