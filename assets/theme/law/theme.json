@@ -1,0 +1,91 @@
+{
+  "id": "theme/law",
+  "industry": "Legal and advisory — professional services where credibility is the product.",
+  "personality": [
+    "authoritative",
+    "restrained",
+    "print-like",
+    "trust-first"
+  ],
+  "colors": {
+    "surface": "#F5F1E8",
+    "surfaceRaised": "#FDFBF6",
+    "ink": "#1B2432",
+    "inkMuted": "#5A6069",
+    "border": "#DAD3C2",
+    "accent": "#7A2230",
+    "accentInk": "#F5F1E8"
+  },
+  "typography": {
+    "display": {
+      "fontFamily": [
+        "Source Serif 4",
+        "Georgia",
+        "serif"
+      ],
+      "fontSize": "40px",
+      "fontWeight": 600,
+      "lineHeight": 1.15,
+      "letterSpacing": "0px"
+    },
+    "title": {
+      "fontFamily": [
+        "Source Serif 4",
+        "Georgia",
+        "serif"
+      ],
+      "fontSize": "22px",
+      "fontWeight": 600,
+      "lineHeight": 1.3,
+      "letterSpacing": "0px"
+    },
+    "body": {
+      "fontFamily": [
+        "Source Sans 3",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "16px",
+      "fontWeight": 400,
+      "lineHeight": 1.6,
+      "letterSpacing": "0px"
+    },
+    "meta": {
+      "fontFamily": [
+        "Source Sans 3",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "12px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "1px"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "32px",
+    "xl": "64px"
+  },
+  "rounded": {
+    "sm": "2px",
+    "md": "4px",
+    "lg": "8px",
+    "full": "9999px"
+  },
+  "motion": {
+    "fast": {
+      "duration": "120ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "reveal": {
+      "duration": "260ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  },
+  "rationale": "Letterhead: Legal and advisory — professional services where credibility is the product. calls for tokens that read as authoritative, restrained, print-like, trust-first — the surfaces stay within one material (cream paper), typography pairs a display face with a work face, and exactly one accent does the interactive work. Corners and motion are tuned to the industry's pace, not the platform's default. WCAG AA contrast, computed with the pack's lint formula: ink #1B2432 on surface #F5F1E8 = 13.85:1; inkMuted #5A6069 on surface = 5.63:1; ink on surfaceRaised #FDFBF6 = 15.10:1; accentInk #F5F1E8 on accent #7A2230 = 8.88:1 — every pair ≥ 4.5:1."
+}

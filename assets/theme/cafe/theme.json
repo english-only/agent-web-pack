@@ -1,0 +1,91 @@
+{
+  "id": "theme/cafe",
+  "industry": "Speciality coffee and baking — a single-location neighbourhood café.",
+  "personality": [
+    "warm",
+    "hand-set",
+    "welcoming",
+    "unhurried"
+  ],
+  "colors": {
+    "surface": "#F7F0E6",
+    "surfaceRaised": "#FFFDF8",
+    "ink": "#3B2A1E",
+    "inkMuted": "#6E5A48",
+    "border": "#E3D5C2",
+    "accent": "#A8492A",
+    "accentInk": "#FFFDF8"
+  },
+  "typography": {
+    "display": {
+      "fontFamily": [
+        "Fraunces",
+        "Georgia",
+        "serif"
+      ],
+      "fontSize": "38px",
+      "fontWeight": 600,
+      "lineHeight": 1.15,
+      "letterSpacing": "-0.25px"
+    },
+    "title": {
+      "fontFamily": [
+        "Fraunces",
+        "Georgia",
+        "serif"
+      ],
+      "fontSize": "22px",
+      "fontWeight": 600,
+      "lineHeight": 1.3,
+      "letterSpacing": "0px"
+    },
+    "body": {
+      "fontFamily": [
+        "Work Sans",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "16px",
+      "fontWeight": 400,
+      "lineHeight": 1.65,
+      "letterSpacing": "0px"
+    },
+    "meta": {
+      "fontFamily": [
+        "Work Sans",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "12px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "1.2px"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "32px",
+    "xl": "56px"
+  },
+  "rounded": {
+    "sm": "6px",
+    "md": "12px",
+    "lg": "20px",
+    "full": "9999px"
+  },
+  "motion": {
+    "fast": {
+      "duration": "130ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "reveal": {
+      "duration": "280ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  },
+  "rationale": "Chalk & Grain: Speciality coffee and baking — a single-location neighbourhood café. calls for tokens that read as warm, hand-set, welcoming, unhurried — the surfaces stay within one material (oat), typography pairs a display face with a work face, and exactly one accent does the interactive work. Corners and motion are tuned to the industry's pace, not the platform's default. WCAG AA contrast, computed with the pack's lint formula: ink #3B2A1E on surface #F7F0E6 = 12.09:1; inkMuted #6E5A48 on surface = 5.77:1; ink on surfaceRaised #FFFDF8 = 13.45:1; accentInk #FFFDF8 on accent #A8492A = 5.66:1 — every pair ≥ 4.5:1."
+}
