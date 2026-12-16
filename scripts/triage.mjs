@@ -65,8 +65,13 @@ const run = (script, name) =>
 
 let measure;
 let perf;
+let design;
 try {
-  [measure, perf] = await Promise.all([run(join(HERE, 'measure.mjs'), 'measure'), run(join(HERE, 'perf.mjs'), 'perf')]);
+  [measure, perf, design] = await Promise.all([
+    run(join(HERE, 'measure.mjs'), 'measure'),
+    run(join(HERE, 'perf.mjs'), 'perf'),
+    run(join(HERE, 'design-score.mjs'), 'design-score'),
+  ]);
 } catch (e) {
   console.error(`triage: ${e.message}`);
   process.exit(2);
@@ -156,16 +161,28 @@ add('missing meta/canonical/OG', 'low', missingSeo.length, Math.min(missingSeo.l
 add('page weight over 1.5 MB', 'low', pageWeightKb, pageWeightKb > 1536 ? 5 : 0, `${pageWeightKb} KB transferred`);
 
 const score = reasons.reduce((a, r) => a + r.points, 0);
-const verdict = score >= 60 ? 'rebuild' : score >= 25 ? 'restyle' : 'repair';
+const designTotal = typeof design?.total === 'number' ? design.total : null;
+
+// Two instruments, two questions (ruling 2026-12-09): triage measures damage, design-score
+// measures plainness. A page that breaks no threshold but scores low on design still needs the
+// visible change — the owner's "typical vibecoded site" case.
+let verdict;
+if (score >= 60) verdict = 'rebuild';
+else if (designTotal !== null && designTotal < 60) verdict = 'restyle';
+else if (score >= 25) verdict = 'restyle';
+else verdict = 'repair';
+// A page that breaks nothing but scores under 35 on design is a 100% makeover case.
+if (verdict === 'restyle' && designTotal !== null && designTotal < 35 && score >= 25) verdict = 'rebuild';
 
 // ---------- report ----------
 if (jsonOut) {
-  console.log(JSON.stringify({ verdict, score, target: BANDS[verdict], reasons, signals }, null, 2));
+  console.log(JSON.stringify({ verdict, score, design: designTotal, target: BANDS[verdict], reasons, signals }, null, 2));
   process.exit(0);
 }
 
 console.log(`TRIAGE  ${target}\n`);
 console.log(`score    ${score} points → ${verdict}`);
+if (designTotal !== null) console.log(`design   ${designTotal}/100 — ${design?.band ?? ''}`);
 console.log(`target   ${BANDS[verdict]}`);
 if (reasons.length === 0) {
   console.log('reasons  none — every measurable threshold passes; the fix is whatever the person named');

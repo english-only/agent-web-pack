@@ -69,6 +69,26 @@ match reality; it does not shrink the owner's brief.
    answers.
 3. **The work**, gated by `measure` and the review rules.
 
+## The band needs both instruments
+
+Triage measures **damage** (broken findings, placeholders, contrast, headings, taps, motion, SEO,
+weight). It cannot see **plainness**: a page can pass every check and still be the generic
+purple-gradient site. `scripts/design-score.mjs` measures plainness (typography craft, spacing
+rhythm, colour discipline, hierarchy, motion, states, honesty, weight) on 0–100.
+
+**The verdict comes from both.** Triage runs design-score itself:
+
+| triage | design-score | verdict |
+|---|---|---|
+| ≥60 | any | rebuild |
+| any | <60 | restyle (a plain but intact page still needs the visible change) |
+| <25 | ≥85 | repair |
+| <25 | 60–84 | restyle, and the reasons say the page is intact but generic |
+| <25 | <35 | rebuild — the owner's 100% makeover case |
+
+`--json` carries `design` with the score; the report prints both lines. A mover of the band names
+evidence for the design score too.
+
 ## When not to triage
 
 A brand-new page with no file yet has nothing to score. Triage is for pages that exist; for

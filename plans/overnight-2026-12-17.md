@@ -51,3 +51,11 @@ owner reviews the branch.
 - No placeholders: real content, real licence notice, real upstream where borrowed.
 - Every demo must pass `measure` / `design-lint`.
 - Commit per unit; no push; no merge.
+
+## Progress
+
+- Wave 1: **done** — themes (5 presets, AA contrast verified), fonts (8 OFL-verified pairings),
+  motion (4 browser-verified primitives). Sections in flight.
+- Wave 3 (item 1): **done** — triage runs design-score and applies the two-instrument band rule;
+  `standards/triage.md` carries the table. Broken-mobile: 54 damage / 68 design → restyle.
+- Wave 2: **in flight** — charts, animation, state kit, a11y patterns.
