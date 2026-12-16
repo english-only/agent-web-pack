@@ -1,0 +1,22 @@
+{
+  "id": "a11y/layouts",
+  "type": "a11y",
+  "title": "Accessibility layout patterns",
+  "licence": "MIT",
+  "notice": "LICENSE-NOTICE.md",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "The structural accessibility failures automated checks rarely catch: no skip link as the first focusable element (2.4.1), error states that only paint a red border so keyboard and screen-reader users never learn what failed or where focus went (3.3.1, 2.4.3), dialogs that leave focus outside on open and trap nothing on close (2.1.1), and navs built on div-onclick or mislabelled with role=\"menu\". The four patterns fix the element choices and the focus choreography, and demo.html proves all four in one page.",
+  "verify": "node scripts/test-a11y-patterns.mjs",
+  "files": [
+    "skip-link.html",
+    "error-summary.html",
+    "focus-trap.html",
+    "nav-menu.html",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 22350
+}

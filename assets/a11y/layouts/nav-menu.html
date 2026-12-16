@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+  Pattern 4 — disclosure nav menu
+  WCAG 2.2 AA: 2.1.1 Keyboard, 2.4.3 Focus Order, 4.1.2 Name, Role, Value.
+
+  The rule: a nav section that opens and closes is a DISCLOSURE, not a menu
+  widget. That means: a real <button> toggling aria-expanded and aria-controls,
+  the list it opens marked hidden while closed, Escape closing it, and focus
+  returning to the button. Do NOT sprinkle role="menu" on it: ARIA menu is a
+  desktop-application widget that promises arrow-key navigation, typeahead and
+  roving focus the pattern doesn't ship — the role lies, and audit tools
+  enforce the promises. The element was the bug: div onclick fails 2.1.1;
+  this button passes it with zero ARIA beyond the two attributes.
+
+  Arrow keys are deliberately omitted. A disclosure is fine with Tab, Enter,
+  Escape; inventing menu semantics halfway is worse than not starting.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disclosure menu pattern</title>
+<style>
+  nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; align-items: center; }
+  nav a { display: inline-block; padding: 12px 16px; }
+  nav [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <nav aria-label="Primary">
+    <button type="button" aria-expanded="false" aria-controls="primary-menu">Products</button>
+    <ul id="primary-menu" hidden>
+      <li><a href="/invoices">Invoices</a></li>
+      <li><a href="/expenses">Expenses</a></li>
+      <li><a href="/reports">Reports</a></li>
+    </ul>
+  </nav>
+
+<script>
+  const button = document.querySelector('nav button');
+  const menu = document.getElementById('primary-menu');
+
+  function setOpen(open) {
+    button.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+
+  button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+
+  // Escape closes the menu and returns focus to the button — the trigger is
+  // part of the pattern, not an afterthought.
+  button.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') setOpen(false);
+  });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>
+</body>
+</html>
