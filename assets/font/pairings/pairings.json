@@ -1,0 +1,149 @@
+{
+  "note": "Eight OFL-1.1 pairings, one per mood. This file names families and links to their sources; it ships no font files. Verified to exist and to carry the SIL Open Font Licence 1.1 on Google Fonts and in the google/fonts repository on 2026-12-17.",
+  "pairings": [
+    {
+      "id": "instrument-editorial",
+      "display": {
+        "family": "Instrument Serif",
+        "sourceUrl": "https://fonts.google.com/specimen/Instrument+Serif",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "Instrument Sans",
+        "sourceUrl": "https://fonts.google.com/specimen/Instrument+Sans",
+        "licence": "OFL-1.1"
+      },
+      "mood": "editorial",
+      "worksFor": ["long-form articles", "studio journals", "essay collections", "portfolio case studies"],
+      "download": "google-fonts",
+      "scaleRatios": [1.2, 1.333],
+      "notes": "Two faces from the same project, so they share a skeleton: Instrument Serif carries headlines with a magazine voice while Instrument Sans does the reading, forms and UI. Instrument Serif has no bold and a single weight — reserve it for display sizes and never use it as a body face; if a layout needs heavy headings, this is the wrong pairing."
+    },
+    {
+      "id": "fraunces-newsreader",
+      "display": {
+        "family": "Fraunces",
+        "sourceUrl": "https://fonts.google.com/specimen/Fraunces",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "Newsreader",
+        "sourceUrl": "https://fonts.google.com/specimen/Newsreader",
+        "licence": "OFL-1.1"
+      },
+      "mood": "warm",
+      "worksFor": ["hospitality and food brands", "small-firm about pages", "literary essays", "newsletters"],
+      "download": "google-fonts",
+      "scaleRatios": [1.2, 1.333],
+      "notes": "Fraunces' soft ink traps and optical-size axis give headlines warmth without a script face; Newsreader is a screen-first text serif whose small optical sizes keep paragraphs quiet and even. Both are variable fonts, so pick instances deliberately and freeze them in the font stack. Not for dashboards or data-heavy screens — neither face has the plain neutrality tables want."
+    },
+    {
+      "id": "bricolage-inter",
+      "display": {
+        "family": "Bricolage Grotesque",
+        "sourceUrl": "https://fonts.google.com/specimen/Bricolage+Grotesque",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "Inter",
+        "sourceUrl": "https://fonts.google.com/specimen/Inter",
+        "licence": "OFL-1.1"
+      },
+      "mood": "bold",
+      "worksFor": ["product launches", "campaign pages", "conference sites", "manifesto-style home pages"],
+      "download": "google-fonts",
+      "scaleRatios": [1.25, 1.333],
+      "notes": "Bricolage's display cut is loud on purpose — wide, low-contrast, with visible ink traps — and Inter is the invisible workhorse that keeps the rest of the page legible and neutral. Set Bricolage at 1.25× steps so the character reads before it becomes noise. Not for quiet long-form or legal copy: the display face pulls attention wherever it is set."
+    },
+    {
+      "id": "geist-system",
+      "display": {
+        "family": "Geist",
+        "sourceUrl": "https://fontsource.org/fonts/geist",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "Geist Mono",
+        "sourceUrl": "https://fontsource.org/fonts/geist-mono",
+        "licence": "OFL-1.1"
+      },
+      "mood": "technical",
+      "worksFor": ["developer docs", "dashboards and internal tools", "changelogs", "design-system documentation"],
+      "download": "fontsource",
+      "scaleRatios": [1.2, 1.333],
+      "notes": "One family and its mono sibling, drawn together by Vercel: code blocks, table figures and labels set in Geist Mono align against Geist prose with no size fudge, and the whole system reads as one instrument. Self-host via Fontsource so docs sites do not depend on a third-party stylesheet. Deliberately plain — that is the point; it will not give an editorial page warmth."
+    },
+    {
+      "id": "playfair-source-serif",
+      "display": {
+        "family": "Playfair Display",
+        "sourceUrl": "https://fonts.google.com/specimen/Playfair+Display",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "Source Serif 4",
+        "sourceUrl": "https://fonts.google.com/specimen/Source+Serif+4",
+        "licence": "OFL-1.1"
+      },
+      "mood": "academic",
+      "worksFor": ["university and research sites", "whitepapers", "journal articles", "annual reports"],
+      "download": "google-fonts",
+      "scaleRatios": [1.2, 1.333],
+      "notes": "Playfair's high-contrast titling reads as institutional seriousness, and Source Serif 4 is a screen-tuned workhorse text face built for dense paragraphs and citations. Reserve Playfair for 24px and up — its hairlines were drawn for display sizes and lose contrast when set small. Not for casual consumer brands: the register is formal and it stays formal."
+    },
+    {
+      "id": "space-grotesk-inter",
+      "display": {
+        "family": "Space Grotesk",
+        "sourceUrl": "https://fonts.google.com/specimen/Space+Grotesk",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "Inter",
+        "sourceUrl": "https://fonts.google.com/specimen/Inter",
+        "licence": "OFL-1.1"
+      },
+      "mood": "neutral",
+      "worksFor": ["SaaS dashboards", "pricing pages", "internal tools", "product documentation"],
+      "download": "google-fonts",
+      "scaleRatios": [1.25, 1.333],
+      "notes": "Space Grotesk gives headings just enough personality — the single-storey a and cut terminals — without a second voice, and Inter stays invisible at body sizes, which is what a neutral system needs. Both ship as variable fonts; lock weights in the stack. Not for editorial long-form: grotesque headings read technical even in a prose-heavy layout."
+    },
+    {
+      "id": "libre-baskerville-lato",
+      "display": {
+        "family": "Libre Baskerville",
+        "sourceUrl": "https://fonts.google.com/specimen/Libre+Baskerville",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "Lato",
+        "sourceUrl": "https://fonts.google.com/specimen/Lato",
+        "licence": "OFL-1.1"
+      },
+      "mood": "institutional",
+      "worksFor": ["law firms and councils", "healthcare", "schools", "professional services"],
+      "download": "google-fonts",
+      "scaleRatios": [1.2, 1.333],
+      "notes": "Baskerville carries authority without didone stiffness, and Lato's humanist warmth keeps navigation and forms from feeling cold. Libre Baskerville runs large for its point size — it needs generous line height and a measure capped around 75 characters. Not for dense app UI: the face is wide, and everything it touches grows."
+    },
+    {
+      "id": "dm-serif-dm-sans",
+      "display": {
+        "family": "DM Serif Display",
+        "sourceUrl": "https://fonts.google.com/specimen/DM+Serif+Display",
+        "licence": "OFL-1.1"
+      },
+      "body": {
+        "family": "DM Sans",
+        "sourceUrl": "https://fonts.google.com/specimen/DM+Sans",
+        "licence": "OFL-1.1"
+      },
+      "mood": "playful",
+      "worksFor": ["cafés and boutiques", "event sites", "lifestyle brands", "community projects"],
+      "download": "google-fonts",
+      "scaleRatios": [1.2, 1.333],
+      "notes": "Designed as a set: DM Serif Display's high contrast and round terminals sit on DM Sans's geometric warmth, so headlines and body read as one brand rather than two choices. DM Serif Display has only a regular and an italic — weight contrast must come from DM Sans. Not for corporate or legal registers; the pairing reads casual however it is set."
+    }
+  ]
+}
