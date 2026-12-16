@@ -1,0 +1,16 @@
+<!-- section/cta — the closing accent band with one form.
+     The section heading ships as h1 because the blueprint is demonstrated
+     standalone; in a page demote it one level (h2). This is the only
+     section that wears the accent as a background; one per page. -->
+<section class="sg-band sg-band--accent" aria-labelledby="{{heading-id}}">
+  <div class="sg-container">
+    <h1 id="{{heading-id}}" class="sg-title">{{heading}}</h1>
+    <p class="sg-lead">{{lead}}</p>
+    <form class="sg-form" action="{{action}}" method="post">
+      <label for="{{field-id}}">{{field-label}}</label>
+      <input class="sg-input" id="{{field-id}}" name="{{field-name}}" type="{{field-type}}" autocomplete="{{autocomplete}}" required>
+      <button class="sg-btn" type="submit">{{submit-label}}</button>
+    </form>
+    <p class="sg-fineprint"><small>{{reassurance}}</small></p>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+{
+  "id": "section/footer",
+  "type": "section",
+  "title": "Footer — links, contact, legal",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents the link-soup footer: inline link rows under 44px tall, an unnamed nav landmark, and contact details with no address element. Links are stacked padded targets inside one labelled nav, and the legal line stays at AA contrast.",
+  "verify": "node scripts/test-sections.mjs",
+  "files": [
+    "blueprint.html",
+    "section.json",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md",
+    "../sections.css"
+  ],
+  "cost": 6256
+}

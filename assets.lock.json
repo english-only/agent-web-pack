@@ -1,6 +1,18 @@
 {
   "lockfileVersion": 1,
   "assets": {
+    "a11y/layouts": {
+      "hash": "sha256:c75655734985a31e177c50bd403bab0ec91a617794e4ae172e7d0ac554b425a5",
+      "licence": "MIT"
+    },
+    "animation/library-recipes": {
+      "hash": "sha256:e9c408eced4df894676cfe09d57809cc6202a943c1794cb881e5af13c871e893",
+      "licence": "MIT"
+    },
+    "chart/echarts": {
+      "hash": "sha256:ff59a482e4cf83993c057d78a274a99531c95703425c4cca62e72221a37fc905",
+      "licence": "MIT"
+    },
     "data/aria-roles": {
       "hash": "sha256:d3a2d881f38ee9cf38fe41074542fde0f1896845afae1f27c095cb34b84aa75c",
       "licence": "Apache-2.0"
@@ -27,6 +39,34 @@
     },
     "motion/spotlight-card": {
       "hash": "sha256:b3c52a20765636856194cbbb02747a9b626262de6024ba1b0c3209cea504ac24",
+      "licence": "MIT"
+    },
+    "section/cta": {
+      "hash": "sha256:9df7897655d1ea877ccc107681b75db5a4703af907044cc976c6efe2fc88cc4d",
+      "licence": "MIT"
+    },
+    "section/features": {
+      "hash": "sha256:f9eaae8b0a038e03dc1e315b854071b8e9952b65dcbca84c9351a445f1b0a355",
+      "licence": "MIT"
+    },
+    "section/footer": {
+      "hash": "sha256:f27d3bc4266d5fd5ea3c7ab3364a5d11d9ae31535e26689b74dd0b7c5964035a",
+      "licence": "MIT"
+    },
+    "section/hero": {
+      "hash": "sha256:6a4c4fe3504b544e5a67518d96493b30863bfd55ea1e28ee31f8a23f64f7bbf9",
+      "licence": "MIT"
+    },
+    "section/pricing": {
+      "hash": "sha256:38953b7fa5cad857e2c9bc19ba920bbfbd81d038bd88f5ef1bc2898c01175dd3",
+      "licence": "MIT"
+    },
+    "section/proof": {
+      "hash": "sha256:de83f31a334e592d503f42dcd534d79b0000c42556ba2009013dba6253b09d0a",
+      "licence": "MIT"
+    },
+    "state/kit": {
+      "hash": "sha256:d7b3ed33490af77285bae69ead0220866695e0db324d51fe3560444afa19f396",
       "licence": "MIT"
     },
     "theme/cafe": {

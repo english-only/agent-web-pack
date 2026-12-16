@@ -1,0 +1,20 @@
+{
+  "id": "section/cta",
+  "type": "section",
+  "title": "Call to action — the one accent band with a form",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents the dead-end call to action: an unlabelled field, a submit under 44px, or a second accent fighting the button. The field is labelled with for, type and autocomplete are set, and the accent band is the only place the accent appears as a background.",
+  "verify": "node scripts/test-sections.mjs",
+  "files": [
+    "blueprint.html",
+    "section.json",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md",
+    "../sections.css"
+  ],
+  "cost": 5657
+}
