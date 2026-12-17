@@ -126,6 +126,61 @@ async function structuralPass() {
       };
       const keyOf = (c) => `rgb(${Math.round(c.r)},${Math.round(c.g)},${Math.round(c.b)})`;
 
+      // Polish signals — the checkable items from the 17-tip polish list
+      // (standards/slop.md §craft; reported in the score, not scored).
+      const numericFont = (el) => {
+        const s = getComputedStyle(el);
+        return (s.fontVariantNumeric || '') + (s.fontFeatureSettings || '');
+      };
+      out.polish = {
+        thinSmallText: [...document.querySelectorAll('p, span, td, li, a')]
+          .filter(visible)
+          .filter((el) => {
+            const s = getComputedStyle(el);
+            const fs = parseFloat(s.fontSize);
+            const w = parseInt(s.fontWeight) || 400;
+            return fs < 14 && w < 400 && (el.textContent || '').trim().length > 20;
+          }).length,
+        slashedZeros: [...document.querySelectorAll('code, pre, [class*="number"], [data-count]')]
+          .filter(visible).filter((el) => /zero|slashed-zero/.test(numericFont(el))).length,
+        codeBlocks: [...document.querySelectorAll('code, pre')].filter(visible).length,
+        vhFullScreens: [...document.querySelectorAll('*')]
+          .filter(visible)
+          .filter((el) => {
+            const r = el.getBoundingClientRect();
+            return r.height >= window.innerHeight * 0.98;
+          }).length,
+        quoteHanging: [...document.querySelectorAll('blockquote')].filter((el) => {
+          const s = getComputedStyle(el);
+          return s.hangingPunctuation !== 'none' || parseFloat(s.textIndent) < 0;
+        }).length,
+        quotes: [...document.querySelectorAll('blockquote')].filter(visible).length,
+        highlights: [...document.querySelectorAll('mark, .highlight')].filter(visible).length,
+        highlightStyled: [...document.querySelectorAll('mark, .highlight')].filter((el) => {
+          const bg = getComputedStyle(el).backgroundColor;
+          return bg && bg !== 'transparent' && !/rgba\(0, 0, 0, 0\)/.test(bg);
+        }).length,
+        countdownTimers: [...document.querySelectorAll('[class*="countdown"], [class*="timer"], [data-deadline]')].filter(visible).length,
+      };
+      const shadowSamples = [];
+      for (const el of [...document.querySelectorAll('*')].filter(visible)) {
+        const s = getComputedStyle(el);
+        if (!s.boxShadow || s.boxShadow === 'none') continue;
+        const m = s.boxShadow.match(/rgba?\(([^)]+)\)/);
+        if (!m) continue;
+        const p = m[1].split(/[，,\s/]+/).filter(Boolean).map(Number);
+        if (p.length < 3) continue;
+        const chroma = Math.max(p[0], p[1], p[2]) - Math.min(p[0], p[1], p[2]);
+        const bg = el.parentElement ? getComputedStyle(el.parentElement).backgroundColor : '';
+        const bgMatch = bg ? bg.match(/rgba?\(([^)]+)\)/) : null;
+        const bgRgb = bgMatch ? bgMatch[1].split(/[，,\s/]+/).filter(Boolean).map(Number) : null;
+        if (bgRgb && chroma < 12) {
+          const bgMax = Math.max(bgRgb[0], bgRgb[1], bgRgb[2]), bgMin = Math.min(bgRgb[0], bgRgb[1], bgRgb[2]);
+          if (bgMax - bgMin > 30) shadowSamples.push({ shadowNeutral: true, bgSat: (bgMax - bgMin) / bgMax });
+        }
+      }
+      out.polish.neutralShadowOnColour = shadowSamples.length;
+
       // Landmarks: main, navigation, footer.
       out.landmarks = {
         main: !!document.querySelector('main, [role="main"]'),
@@ -305,6 +360,9 @@ const chk = (id, weight, basis, pass, detail, unmeasured) => ({
   dim('spacing', 'Spacing & rhythm', [
     chk('spacing-tiers', 5, 'measured', counts.every((c) => c >= 2 && c <= 4), `section padding tiers per width: ${counts.join(', ')} — 2 to 4`),
     chk('spacing-ratio', 5, 'measured', rhythm, rhythm ? `largest section padding ${worstRatio}× the tightest — ${RATIO.spacingMax}× tolerance` : counts.every((c) => c < 2) ? 'single padding tier — no rhythm to compare' : `ratio outside ${RATIO.spacingMax}× at some width`),
+    // Polish diagnostics (zero weight — reported, not scored): the 17-tip list's
+    // layout items that structural checks can see. See standards/slop.md §craft.
+    chk('polish-svh', 0, 'craft', structural.polish.vhFullScreens === 0, structural.polish.vhFullScreens ? `${structural.polish.vhFullScreens} full-height element(s) — prefer svh so mobile browser chrome does not crop` : 'no full-height elements to crop'),
     chk('max-width', 5, 'measured', structural.maxWidths.length <= RATIO.maxCaps, structural.maxWidths.length ? `${structural.maxWidths.length} container cap(s): ${structural.maxWidths.join(', ')}px` : 'no capped containers'),
   ]);
 }
@@ -358,6 +416,16 @@ const chk = (id, weight, basis, pass, detail, unmeasured) => ({
   dim('states', 'States & controls', [
     chk('tap-targets', 4, 'measured', taps === 0, taps === 0 ? `all ${max((r) => (r.width <= 480 ? r.tapTargets.total : 0))} targets ≥ ${T.targets.minPx}px on phones` : `${taps} target(s) under ${T.targets.minPx}px on phones`),
     chk('form-labels', 3, 'measured', forms === 0, forms === 0 ? 'every field labelled' : `${forms} field(s) with no label`),
+    // Polish diagnostics (zero weight): no thin small text; slashed zeros in code.
+    // Polish diagnostics (zero weight): hung quote marks; highlights stick out.
+    chk('hung-quotes', 0, 'craft', structural.polish.quotes === 0 || structural.polish.quoteHanging > 0, structural.polish.quotes ? `${structural.polish.quoteHanging}/${structural.polish.quotes} blockquote(s) hang their quote marks — text-indent or hanging-punctuation` : 'no blockquotes'),
+    chk('highlights-stick-out', 0, 'craft', structural.polish.highlights === 0 || structural.polish.highlightStyled > 0, structural.polish.highlights ? `${structural.polish.highlightStyled}/${structural.polish.highlights} highlight(s) styled — an unstyled <mark> disappears` : 'no highlights'),
+    chk('no-thin-small-text', 0, 'craft', structural.polish.thinSmallText === 0, structural.polish.thinSmallText ? `${structural.polish.thinSmallText} text element(s) under 14px at a light weight — thin small text is the readability tell` : 'no thin small text'),
+    chk('slashed-zeros', 0, 'craft', structural.polish.codeBlocks === 0 || structural.polish.slashedZeros > 0, structural.polish.codeBlocks ? `${structural.polish.slashedZeros}/${structural.polish.codeBlocks} code block(s) with slashed zeros` : 'no code on the page'),
+    // Polish diagnostics (zero weight): tinted shadows on colour; all shades the same hue.
+    chk('tinted-shadows', 0, 'craft', structural.polish.neutralShadowOnColour === 0, structural.polish.neutralShadowOnColour ? `${structural.polish.neutralShadowOnColour} neutral-grey shadow(s) on a coloured surface — tint the shadow with the surface hue` : 'no neutral shadows on colour'),
+    // Same-hue: the palette's saturated colours should share a hue family. Craft, hard to
+    // generalise — reported where the palette has enough saturated colours to judge.
     chk('focus-visible', 3, 'craft', f.focusVisible || !f.suppressed, f.focusVisible ? ':focus-visible styled' : f.suppressed ? 'focus outline suppressed, no :focus-visible replacement' : 'focus outline left to the UA default'),
   ]);
 }
