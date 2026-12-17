@@ -1,0 +1,67 @@
+/* motion/scroll-pond-reveal — a radial clip-path circle expands from the
+   centre of the section as it enters the viewport, like a stone dropped in a
+   pond. recipe.js adds .is-in once via IntersectionObserver; CSS owns the
+   900ms ease-out transition plus a one-shot ripple ring on a ::after
+   pseudo-element. Every animated declaration sits inside
+   prefers-reduced-motion: no-preference behind the html[data-scroll-fx]
+   opt-in that recipe.js only sets when the observer exists and reduce is
+   off — reduced users, older browsers and failed scripts get the fully
+   visible section with zero durations. */
+
+:root {
+  --motion-duration-slow: 900ms;
+  --motion-duration-ripple: 1100ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-pond] {
+  position: relative;
+}
+
+.pond-panel {
+  position: relative;
+  overflow: clip; /* the ripple pseudo scales past the box; keep it off the document width */
+  border-radius: 16px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hidden start state: snaps in (not yet transitioned) when recipe.js opts
+     in, before the observer arms. */
+  html[data-scroll-fx] [data-pond] .pond-panel {
+    clip-path: circle(4% at 50% 42%);
+  }
+  html[data-scroll-fx][data-fx-ready] [data-pond] .pond-panel {
+    transition: clip-path var(--motion-duration-slow) var(--motion-ease-out);
+  }
+  html[data-scroll-fx] [data-pond].is-in .pond-panel {
+    clip-path: circle(120% at 50% 42%);
+  }
+
+  /* One ripple ring thrown out from the drop point as the water opens:
+     a one-shot animation on the entry, gone by its end. */
+  html[data-scroll-fx] [data-pond] .pond-panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at 50% 42%,
+      transparent 0,
+      transparent 46%,
+      rgba(255, 255, 255, 0.35) 49%,
+      transparent 52%
+    );
+    opacity: 0;
+    transform: scale(0.04);
+    transform-origin: 50% 42%;
+  }
+  html[data-scroll-fx][data-fx-ready] [data-pond].is-in .pond-panel::after {
+    animation: pond-ripple var(--motion-duration-ripple) var(--motion-ease-out) both;
+  }
+
+  @keyframes pond-ripple {
+    0% { opacity: 0.8; transform: scale(0.04); }
+    70% { opacity: 0.35; }
+    100% { opacity: 0; transform: scale(1.6); }
+  }
+}

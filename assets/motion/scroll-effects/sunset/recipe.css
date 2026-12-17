@@ -1,0 +1,56 @@
+/* motion/scroll-sunset — the sky sets as the user scrolls: an oversized
+   gradient layer (240% of the section) translates upward via transform as
+   scroll progress advances, so the section's light shifts from high blue to
+   low amber while the content drifts a few pixels the other way for
+   parallax. This is the compositor-friendly equivalent of animating
+   background-position: the gradient never repaints, only the layer moves.
+   recipe.js writes two transforms, rAF-throttled, 90ms linear smoothing.
+   Static fallback: the gradient fills the section (inset: 0) and the
+   content sits still — every animated declaration sits inside
+   prefers-reduced-motion: no-preference behind the html[data-scroll-fx]
+   opt-in that recipe.js only sets when reduce is off. */
+
+:root {
+  --sunset-sky-travel: 140%; /* how far the sky slides across the section */
+  --sunset-content-travel: 56px;
+}
+
+[data-sunset] {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Static sky: a full gradient filling the section — the fallback state. */
+.sunset-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #24345e 0%,
+    #3d4d7d 28%,
+    #a5647e 58%,
+    #e2a05e 80%,
+    #f7d9a3 100%
+  );
+}
+
+.sunset-content {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opt-in: the sky becomes oversized and slideable; the content becomes
+     drift-capable. recipe.js drives both with translate3d. */
+  html[data-scroll-fx] [data-sunset] .sunset-sky {
+    inset: 0 0 auto 0;
+    height: 240%;
+    transform: translate3d(0, 0, 0);
+    transition: transform 90ms linear; /* scroll smoothing */
+  }
+  html[data-scroll-fx] [data-sunset] .sunset-content {
+    transform: translate3d(0, 0, 0);
+    transition: transform 90ms linear;
+  }
+}

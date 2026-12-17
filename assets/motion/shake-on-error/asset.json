@@ -6,7 +6,7 @@
   "maintainer": "pack",
   "reviewed": "2026-12-17",
   "requires": [],
-  "value": "Prevents the failure where a shake is the only error signal: the recipe carries the failure in role=\"alert\", aria-invalid, a turned border and focus, with the 400ms horizontal shake as a pointer at the field — and every duration inside the reduced-motion query, so reduced users get the full error state with zero computed animation time.",
+  "value": "Prevents the failure where a shake is the only error signal: the recipe carries the failure in role=\"alert\", aria-invalid, a turned border and focus, with the 400ms horizontal shake as a pointer at the field \u2014 and every duration inside the reduced-motion query, so reduced users get the full error state with zero computed animation time.",
   "verify": "node scripts/verify-motion.mjs assets/motion/micro-interactions/shake-on-error",
   "files": [
     "recipe.css",
@@ -15,5 +15,5 @@
     "README.md",
     "LICENSE-NOTICE.md"
   ],
-  "cost": 7636
+  "cost": 7778
 }

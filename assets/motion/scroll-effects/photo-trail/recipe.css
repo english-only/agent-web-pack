@@ -1,0 +1,73 @@
+/* motion/scroll-photo-trail — a horizontal strip of photographs pinned in the
+   viewport (sticky stage) that translates sideways as the user scrolls
+   vertically through the tall section. recipe.js writes one transform on the
+   track, rAF-throttled, 90ms linear smoothing. Static fallback: the strip is
+   a normal wrapped grid — every image visible, nothing pinned, zero
+   durations. All animation declarations sit inside
+   prefers-reduced-motion: no-preference behind the html[data-scroll-fx]
+   opt-in that recipe.js only sets when reduce is off. */
+
+:root {
+  --motion-duration-slow: 480ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Static fallback: a wrapped grid of figures. */
+.photo-trail-track {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.photo-trail-figure { margin: 0; }
+.photo-trail-plate {
+  display: block;
+  width: min(280px, 100%);
+  aspect-ratio: 4 / 3;
+  border-radius: 3px;
+}
+/* Sample "photographs": CSS plates stand in for image files in the demo. */
+.photo-trail-figure:nth-child(1) .photo-trail-plate { background: linear-gradient(160deg, #9db4c0 0%, #5c7d8e 60%, #31465a 100%); }
+.photo-trail-figure:nth-child(2) .photo-trail-plate { background: linear-gradient(160deg, #d8c9a5 0%, #a58a5e 55%, #6e5433 100%); }
+.photo-trail-figure:nth-child(3) .photo-trail-plate { background: linear-gradient(160deg, #b7c4ad 0%, #6f8465 55%, #3d4f38 100%); }
+.photo-trail-figure:nth-child(4) .photo-trail-plate { background: linear-gradient(160deg, #c9b7b1 0%, #96695f 55%, #5a3a33 100%); }
+.photo-trail-figure:nth-child(5) .photo-trail-plate { background: linear-gradient(160deg, #b4b8cc 0%, #6f77a0 55%, #43486b 100%); }
+.photo-trail-figcaption { margin: 0.6rem 0 0; font-size: 0.875rem; color: #5c5348; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opt-in: the section becomes tall and the stage pins for one viewport. */
+  html[data-scroll-fx] [data-photo-trail] { min-height: 240vh; }
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  /* clip (not hidden): not a scroll container, so sticky still tracks the
+     viewport, and the translated strip cannot widen the document. */
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-window { overflow: clip; }
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-track {
+    flex-wrap: nowrap;
+    width: max-content;
+    transform: translate3d(0, 0, 0);
+    transition: transform 90ms linear; /* scroll smoothing */
+  }
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-plate { width: clamp(220px, 32vw, 360px); }
+
+  /* Entrance: plates settle up once, so the section is alive on arrival. */
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-figure {
+    animation: photo-trail-enter var(--motion-duration-slow) var(--motion-ease-out) both;
+  }
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-figure:nth-child(2) { animation-delay: 70ms; }
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-figure:nth-child(3) { animation-delay: 140ms; }
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-figure:nth-child(4) { animation-delay: 210ms; }
+  html[data-scroll-fx] [data-photo-trail] .photo-trail-figure:nth-child(5) { animation-delay: 280ms; }
+
+  @keyframes photo-trail-enter {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+}
