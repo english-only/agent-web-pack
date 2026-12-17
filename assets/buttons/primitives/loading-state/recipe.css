@@ -1,0 +1,79 @@
+/* buttons/loading-state — a button with a real send cycle: idle (text only) →
+   busy (spinner + disabled + aria-busy) → done (check + "Sent", announced
+   through a visually-hidden role="status" region) → back to idle after 2s.
+   The spinner's rotation is the only animation and it sits inside the
+   reduced-motion block; a reduced-motion user sees a static ring plus the
+   "Sending…" label, which carries the state. */
+
+.btn-busy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff; /* on #0b5fe6: 5.54:1 */
+  background: #0b5fe6;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-busy:disabled {
+  cursor: default;
+}
+
+.btn-busy__glyph {
+  display: none;
+}
+
+.btn-busy[data-state="busy"] .btn-busy__spinner {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid rgb(255 255 255 / 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.btn-busy[data-state="done"] .btn-busy__check {
+  display: block;
+  color: #ffffff; /* check vs #0b5fe6: 5.54:1 (non-text ≥3:1) */
+}
+
+/* The spinner is decorative (aria-hidden, the label carries the state), so a
+   static ring under reduced motion is fine — nothing here hides content. The
+   rotation is declared on the element itself (it is hidden while idle, and
+   rendered only in the busy state). */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-busy__spinner {
+    animation: buttons-busy-spin 900ms linear infinite;
+  }
+
+  @keyframes buttons-busy-spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+.btn-busy:focus-visible {
+  outline: 2px solid #1a1a1a; /* vs #0b5fe6: 3.14:1 */
+  outline-offset: 2px;
+}
+
+/* Visually hidden live region the script updates on success. */
+.btn-busy-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

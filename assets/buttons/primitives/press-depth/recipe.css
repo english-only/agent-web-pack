@@ -1,0 +1,63 @@
+/* buttons/press-depth — a solid primary button that reads as a physical key:
+   it rests on a 4px darker base edge, sinks translateY(4px) on :active while
+   the base collapses to nothing, then springs back with an overshoot bezier.
+   Pressing is fast and plain (70ms ease-out); the return carries the spring
+   (240ms back-out). Under prefers-reduced-motion: reduce this stylesheet
+   animates nothing at all — computed durations are all 0s, and the press state
+   still applies instantly. */
+
+:root {
+  --motion-duration-press: 70ms;
+  --motion-duration-return: 240ms;
+  --motion-ease-out: ease-out;
+  --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* back-out overshoot */
+}
+
+.btn-press {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff; /* on #0b5fe6: 5.54:1 */
+  background: #0b5fe6;
+  border: 0;
+  border-radius: 10px;
+  box-shadow:
+    0 4px 0 #084294, /* the base edge — decorative shading */
+    0 6px 12px rgb(26 26 26 / 0.18);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.btn-press:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 0 0 #084294,
+    0 2px 4px rgb(26 26 26 / 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-press {
+    transition:
+      transform var(--motion-duration-return) var(--motion-ease-spring),
+      box-shadow var(--motion-duration-return) var(--motion-ease-spring);
+  }
+
+  /* The transition declared on the resting state governs the return; this one
+     governs going down. Fast and plain down, slow and springy back. */
+  .btn-press:active {
+    transition-duration: var(--motion-duration-press), var(--motion-duration-press);
+    transition-timing-function: var(--motion-ease-out), var(--motion-ease-out);
+  }
+}
+
+.btn-press:focus-visible {
+  outline: 2px solid #1a1a1a; /* vs #0b5fe6: 3.14:1 — distinct from hover */
+  outline-offset: 2px;
+}

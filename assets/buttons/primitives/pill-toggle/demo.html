@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline — weekly client digest</title>
+  <meta name="description" content="Follow a Ledgerline project to get the weekly client digest: what shipped, what is invoiced, what is overdue.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.25rem;
+      box-sizing: border-box;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .card {
+      max-width: 24rem;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 1.75rem;
+      border: 1px solid #dcd8cf;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgb(28 35 48 / 0.06);
+    }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    .sub { margin: 0 0 1.5rem; color: #4a5464; }
+    .fineprint { margin: 1.25rem 0 0; font-size: 0.875rem; color: #4d4d4d; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>The Halström Studio project</h1>
+    <p class="sub">Twelve tracked hours this week. Follow it to get the Monday digest.</p>
+
+    <button class="pill-toggle" type="button" aria-pressed="false" data-pill-toggle>
+      <span class="pill-toggle__switch" aria-hidden="true"><span class="pill-toggle__knob"></span></span>
+      <span class="pill-toggle__label pill-toggle__label--off">Follow Ledgerline</span>
+      <span class="pill-toggle__label pill-toggle__label--on">Following</span>
+    </button>
+
+    <p class="fineprint">Activate the pill: the knob slides, the fill turns accent and the label swaps to “Following” — the box never changes size. Screen readers hear a toggle button whose name and pressed state both update. Keyboard focus shows a plain ring. Demo content — the product name and copy are placeholders.</p>
+  </main>
+  <script type="module" src="recipe.js"></script>
+</body>
+</html>

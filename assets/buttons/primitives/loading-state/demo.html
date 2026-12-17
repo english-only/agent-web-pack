@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline — send the December invoice</title>
+  <meta name="description" content="Ledgerline drafts, sends and tracks the December invoice; you approve and press the button.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.25rem;
+      box-sizing: border-box;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .card {
+      max-width: 24rem;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 1.75rem;
+      border: 1px solid #dcd8cf;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgb(28 35 48 / 0.06);
+    }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    .sub { margin: 0 0 1.5rem; color: #4a5464; }
+    .fineprint { margin: 1.25rem 0 0; font-size: 0.875rem; color: #4d4d4d; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Send the December invoice</h1>
+    <p class="sub">Drafted from nine tracked hours at $95. Halström Studio, net 14.</p>
+
+    <button
+      class="btn-busy"
+      type="button"
+      data-btn-busy
+      data-busy-label="Sending…"
+      data-done-label="Sent"
+      aria-describedby="send-status"
+    >
+      <span class="btn-busy__glyph btn-busy__spinner" aria-hidden="true"></span>
+      <svg class="btn-busy__glyph btn-busy__check" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 12.5 9.5 18 20 6.5"></path>
+      </svg>
+      <span class="btn-busy__text">Send invoice</span>
+    </button>
+    <span class="btn-busy-live" role="status" id="send-status"></span>
+
+    <p class="fineprint">Press the button: it disables itself, shows the spinner and “Sending…”, then confirms with the check and “Sent” — announced to screen readers through a status region — and resets after two seconds. Under reduced motion the ring sits still and the label carries the state. Demo content — the product name and copy are placeholders.</p>
+  </main>
+  <script type="module" src="recipe.js"></script>
+</body>
+</html>
