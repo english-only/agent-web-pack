@@ -9,6 +9,38 @@
       "hash": "sha256:e9c408eced4df894676cfe09d57809cc6202a943c1794cb881e5af13c871e893",
       "licence": "MIT"
     },
+    "buttons/arrow-slide": {
+      "hash": "sha256:ebce4de8313b048ed95892198c00136a786dc1cf76431c8cf516cdf19b2729d0",
+      "licence": "MIT"
+    },
+    "buttons/bg-fill-rise": {
+      "hash": "sha256:6c4440a61193ce0ccd8fcf4d194d8da22cb1fa1097204cb89b85db25fdb3fee0",
+      "licence": "MIT"
+    },
+    "buttons/border-draw": {
+      "hash": "sha256:bc8ae9f8cd7da9686d40c83df4949459d4486b26e824638a23c048c83c35846c",
+      "licence": "MIT"
+    },
+    "buttons/ghost-to-solid": {
+      "hash": "sha256:032ad13ddadc284cc12dbb185c1dbfbc8706158dd7ea0a516f382ba61b54f172",
+      "licence": "MIT"
+    },
+    "buttons/icon-nudge": {
+      "hash": "sha256:557ae00f7b6073e12ebb57e26863e1a4f564edf86ca0b82f8a461d3f5e33d549",
+      "licence": "MIT"
+    },
+    "buttons/loading-state": {
+      "hash": "sha256:3ef69ebc2e40cdf71043857fc01a9566c218df714ac670b07efee03d87b9e3bc",
+      "licence": "MIT"
+    },
+    "buttons/pill-toggle": {
+      "hash": "sha256:e835319f1889502bbe6f9de78a1af30cd2902f15cc79aca6b9b8244ea3d73316",
+      "licence": "MIT"
+    },
+    "buttons/press-depth": {
+      "hash": "sha256:c1514e09ea635262a56c8b043e5c95e859262f1cc1c03a7dd7386dda56b9e2f8",
+      "licence": "MIT"
+    },
     "chart/echarts": {
       "hash": "sha256:ff59a482e4cf83993c057d78a274a99531c95703425c4cca62e72221a37fc905",
       "licence": "MIT"
@@ -25,6 +57,14 @@
       "hash": "sha256:083ef018e973fcc0c8110bd90ca2ad3f76e5445b1744f88b08af1882c67a760b",
       "licence": "Apache-2.0"
     },
+    "motion/directional-slide": {
+      "hash": "sha256:8936ab4811de9db741d69978e5d5c05e6bf5f47259bf854c91adc1fa1bc9be9a",
+      "licence": "MIT"
+    },
+    "motion/instant-theme-switch": {
+      "hash": "sha256:8232fc6803d914a56d6b761b33109484efb73bbdef07b80bc9391c6589ec31a0",
+      "licence": "MIT"
+    },
     "motion/magnetic-button": {
       "hash": "sha256:30282f1a7a431be3cc116d825ba83408889d289f86ba154cc2cfd3c00990ef08",
       "licence": "MIT"
@@ -33,12 +73,52 @@
       "hash": "sha256:1082977e64dc69f95eff7e330a8c6b686a07f7c1c1230d867a13cab85f87bb80",
       "licence": "MIT"
     },
+    "motion/press-scale": {
+      "hash": "sha256:46ea0349a96ae7285a5d6069d90afb73e62eea1f036c8ede5bb1c8d3eeb63afd",
+      "licence": "MIT"
+    },
     "motion/reveal-up": {
       "hash": "sha256:0fba88e798dc201b17f980c4000773654b983bda403528622122f6578bec0807",
       "licence": "MIT"
     },
+    "motion/scroll-photo-trail": {
+      "hash": "sha256:7b69e2bc35ecd8a93fce28677bff2ccd599be3166d1b64d55ee2038f97e695d2",
+      "licence": "MIT"
+    },
+    "motion/scroll-polaroid": {
+      "hash": "sha256:051ccf1ad46773ce0a29d3e77ba96954d1c88bd903fa59921e463956aa8cf4e0",
+      "licence": "MIT"
+    },
+    "motion/scroll-pond-reveal": {
+      "hash": "sha256:8081b85b0c8d725f09f75066f0e9bbbc8d75732342d1cd080bbb4c65bdae2d75",
+      "licence": "MIT"
+    },
+    "motion/scroll-pour": {
+      "hash": "sha256:c6b05c5e2c69256ceba8f3b581bc5be915adf594c5f614312faeaa049745c7e4",
+      "licence": "MIT"
+    },
+    "motion/scroll-sunset": {
+      "hash": "sha256:5c74f3518ba892e4f8904c35a5fc35f78e7bcff6c24afab25913ee9d17cf2655",
+      "licence": "MIT"
+    },
+    "motion/shake-on-error": {
+      "hash": "sha256:57cf5def278f78e523fedb7846356be2c0f00fab05d2ece358417541784b7361",
+      "licence": "MIT"
+    },
+    "motion/smooth-height": {
+      "hash": "sha256:b47bafcffcd29ecbd96eb871337fddd3821f939b2b8bdaaeddc51c66f07d3e4a",
+      "licence": "MIT"
+    },
     "motion/spotlight-card": {
       "hash": "sha256:b3c52a20765636856194cbbb02747a9b626262de6024ba1b0c3209cea504ac24",
+      "licence": "MIT"
+    },
+    "motion/spring-return": {
+      "hash": "sha256:e90533fa835078b7b47c4fca0b862304cd2332a4db46b7ef7945e8ceb63b7952",
+      "licence": "MIT"
+    },
+    "motion/tooltip-delay": {
+      "hash": "sha256:40e7aec789e1817a52ab862e0da2de44aadc216b767bf40339647e3e71177eff",
       "licence": "MIT"
     },
     "section/cta": {
