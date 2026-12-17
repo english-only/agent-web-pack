@@ -64,6 +64,13 @@ owner reviews the branch.
   confirmed Baseline via MDN). All six wave gates wired into `verify:full`.
 - **Wave 3 — done.** Triage reads the design score (`282a661`): broken-mobile 54 damage / 68 design
   → restyle; the spike 0 / 100 → repair. Routing item remaining.
+- **Wave 2 — complete.** Buttons ×8 and micro-interactions ×7 committed and flattened into
+  `motion/<id>` per the flat-directory contract (row 86); all 15 verified 6/6 plus interaction
+  suites. Golden corpus: **20 pages green** (`test-golden.mjs`), A/B harness working
+  (prepare → collect → compare, validated on the broken-mobile fixture), slop checker live
+  (12 tells on the vibecoded fixture, clean page spotless), polish diagnostics in the design
+  score (zero weight, reported not scored). Docs refreshed.
+- **Remaining:** the A/B run itself (needs a model + hours), the final ledger row, owner handoff.
 
 - Wave 1: **done** — themes (5 presets, AA contrast verified), fonts (8 OFL-verified pairings),
   motion (4 browser-verified primitives). Sections in flight.
