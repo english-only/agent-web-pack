@@ -1,0 +1,89 @@
+{
+  "schema": "ab-result-v1",
+  "arm": "bare",
+  "model": "test/model",
+  "promptId": "phone-broken",
+  "route": "mobile",
+  "entry": "index.html",
+  "workspace": "/tmp/opencode/ab/bare-phone-broken-2026-12-17-192013",
+  "collected": "2026-12-17T13:51:43.719Z",
+  "unverified": false,
+  "instruments": {
+    "triage": {
+      "exit": 0,
+      "score": 54,
+      "verdict": "restyle",
+      "reasons": [
+        {
+          "signal": "broken measure findings",
+          "weight": "high",
+          "count": 15,
+          "points": 30,
+          "detail": "1440px type scale; 1440px type steps; 1440px headings; 390px type scale; 390px type steps; 390px body size; 390px headings; 390px overflow; 390px tap targets; 320px type scale; 320px type steps; 320px body size; 320px headings; 320px overflow; 320px tap targets"
+        },
+        {
+          "signal": "no h1 / skipped levels",
+          "weight": "medium",
+          "count": 3,
+          "points": 5,
+          "detail": "h1 missing at 3 of 3 width(s)"
+        },
+        {
+          "signal": "type scale",
+          "weight": "medium",
+          "count": 4,
+          "points": 8,
+          "detail": "6 distinct size(s), 3 step(s) outside 1.15–3"
+        },
+        {
+          "signal": "tap targets under 44px",
+          "weight": "medium",
+          "count": 15,
+          "points": 6,
+          "detail": null
+        },
+        {
+          "signal": "missing meta/canonical/OG",
+          "weight": "low",
+          "count": 5,
+          "points": 5,
+          "detail": "meta description, canonical, og:title, og:image, twitter:card"
+        }
+      ],
+      "error": null
+    },
+    "design": {
+      "exit": 0,
+      "total": 68,
+      "band": "competent but plain",
+      "error": null
+    },
+    "measure": {
+      "exit": 1,
+      "broken": 15,
+      "findings": 15,
+      "error": null
+    },
+    "compare": {
+      "exit": 1,
+      "visiblePercent": null,
+      "error": "node:fs:782\n  return binding.open(\n                 ^\n\nError: ENOENT: no such file or directory, open '/home/raghav/Raghav/Permanent Web Dev Skill/tests/ab/results/compare-bare-2026-12-17-192115.png'\n    at Object.openSync (node:fs:782:18)\n    at writeFileSync (node:fs:3042:35)\n    at file:///home/raghav/Raghav/Permanent%20Web%20Dev%20Skill/scripts/compare.mjs:168:1 {\n  errno: -2,\n  code: 'ENOENT',\n  syscall: 'open',\n  path: '/home/raghav/Raghav/Permanent Web Dev Skill/tests/ab/results/compare-bare-2026-12-17-192115.png'\n}\n\nNode.js v26.13.1",
+      "note": "parsed from stdout; compare.mjs has no --json"
+    }
+  },
+  "band": {
+    "verdict": "restyle",
+    "target": 60,
+    "note": "restyle"
+  },
+  "matched": null,
+  "buildOk": null,
+  "scorecard": {
+    "damage": 54,
+    "plainness": 68,
+    "visibleChangePercent": null,
+    "brokenCount": 15,
+    "verdict": "restyle",
+    "targetPercent": 60
+  }
+}
