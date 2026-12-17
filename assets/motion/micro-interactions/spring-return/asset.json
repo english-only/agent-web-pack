@@ -1,0 +1,19 @@
+{
+  "id": "motion/spring-return",
+  "type": "motion",
+  "title": "Spring return (value settles on an overshooting curve)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents values that stop dead after a change and invented spring easing: the over-shoot-hold-then-release sequence and the cubic-bezier(.34,1.56,.64,1) return are fixed here, transform-only so no text reflows mid-settle. The script skips the whole routine under reduced motion, where the value simply flips.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/micro-interactions/spring-return",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 6478
+}

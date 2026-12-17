@@ -1,0 +1,79 @@
+/* motion/smooth-height — an accordion whose panel grows to its content's own
+   height by transitioning a grid track: one row sized 0fr when closed and 1fr
+   when open. Both endpoints are numbers, so the browser interpolates — the
+   height that max-height hacks can only guess. The child of the track needs
+   overflow: hidden (it drops the grid item's automatic content minimum to
+   zero and clips while the row grows) and padding belongs one level deeper,
+   or the padding keeps a visible strip at 0fr. State lives outside the motion
+   query; the single transition sits inside prefers-reduced-motion:
+   no-preference, so reduced users get instant open/close with zero computed
+   transition time. Older browsers (pre-Chrome 107 / Edge 107 / Safari 16 /
+   Firefox 66) simply snap — the fallback is an instant toggle, not breakage. */
+
+:root {
+  --acc-duration: 320ms;
+  --acc-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.acc-item {
+  border-top: 1px solid #dcd8cf;
+}
+
+.acc-item h3 { margin: 0; }
+
+.acc-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 48px;
+  padding: 0.875rem 0;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+
+.acc-trigger:focus-visible {
+  outline: 2px solid #9a4a26;
+  outline-offset: 2px;
+}
+
+/* State: collapsed by default, one track tall when open. */
+.acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.acc-item.is-open .acc-panel {
+  grid-template-rows: 1fr;
+}
+
+.acc-inner {
+  min-height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.acc-item.is-open .acc-inner {
+  visibility: visible;
+}
+
+/* Padding one level deeper, so 0fr leaves no visible strip. */
+.acc-body { padding: 0 0 1.125rem; }
+.acc-body p { margin: 0 0 0.75rem; }
+.acc-body p:last-child { margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .acc-panel {
+    transition: grid-template-rows var(--acc-duration) var(--acc-ease-out);
+  }
+
+  /* Discrete: stays visible while closing, hides only at the end. */
+  .acc-inner {
+    transition: visibility var(--acc-duration) linear;
+  }
+}

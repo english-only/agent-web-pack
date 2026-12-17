@@ -1,0 +1,32 @@
+/* motion/press-scale — controls and cards compress to 0.97 while pressed and
+   spring back on release. The press is near-instant (70ms) so the feedback
+   lands inside the finger-down moment; the release runs 160ms on a spring
+   curve that overshoots once, so the control settles instead of stopping
+   dead. Pure CSS: no listeners, no JavaScript. Every duration sits inside
+   prefers-reduced-motion: no-preference, so reduced users get controls with
+   zero computed transition time — pressing still works, nothing moves. */
+
+:root {
+  --press-scale: 0.97;
+  --press-duration-in: 70ms;   /* down: exits run shorter than entrances */
+  --press-duration-out: 160ms; /* up: spring return */
+  --press-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --press-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-press] {
+  transform-origin: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-press] {
+    transition: transform var(--press-duration-out) var(--press-ease-spring);
+  }
+
+  [data-press]:active {
+    transform: scale(var(--press-scale));
+    transition-duration: var(--press-duration-in);
+    transition-timing-function: var(--press-ease-out);
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "id": "motion/smooth-height",
+  "type": "motion",
+  "title": "Smooth height (accordion grows to content via 0fr→1fr grid track)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents the max-height hack: a grid row transitioning 0fr to 1fr always grows to the content's own height — no guessed pixel cap, no clipped long panels, no half-second of dead time on short ones. The three load-bearing child rules (overflow hidden, min-height 0, padding one level deeper) and the verified browser support table are fixed here, and reduced users get an instant toggle.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/micro-interactions/smooth-height",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 8537
+}

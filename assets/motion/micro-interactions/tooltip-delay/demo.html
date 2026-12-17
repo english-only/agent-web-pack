@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entry toolbar — tooltips that wait 300ms before showing</title>
+  <meta name="description" content="Tooltips that appear after a 300ms hover delay, vanish instantly on leave, and also open on keyboard focus — never hover-only.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 26rem; margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2rem; color: #4a5464; }
+    .entry {
+      padding: 1.25rem;
+      background: #ffffff;
+      border: 1px solid #d5d0c4;
+      border-radius: 8px;
+    }
+    .entry h2 { font-size: 1.125rem; margin: 0 0 0.25rem; }
+    .entry .date { font-size: 0.875rem; color: #6b7280; margin: 0 0 0.75rem; }
+    .entry p { margin: 0 0 1rem; }
+    .entry p:last-of-type { margin: 0; }
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    button.tip-trigger {
+      min-height: 44px;
+      padding: 0.625rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      color: #1c2330;
+      background: #ffffff;
+      border: 1px solid #d5d0c4;
+      border-radius: 8px;
+    }
+    button.tip-trigger:focus-visible {
+      outline: 2px solid #9a4a26;
+      outline-offset: 2px;
+    }
+    footer { margin-top: 3rem; font-size: 0.875rem; color: #6b7280; }
+    /* Page-level press feedback on the demo's toolbar buttons (demo only; the
+       recipe owns the tooltip logic). Inside the no-preference query, per the
+       motion rules. */
+    @media (prefers-reduced-motion: no-preference) {
+      button.tip-trigger {
+        transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      button.tip-trigger:active {
+        transform: scale(0.97);
+        transition-duration: 70ms;
+        transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Entry toolbar</h1>
+    <p class="intro">Hover a button and hold for a moment: the tooltip appears after a 300ms dwell, so a pointer passing through the toolbar stays quiet. Leave and it vanishes immediately; tab to a button and it opens on focus.</p>
+
+    <article class="entry">
+      <h2>Sunday, long route from Kettle Bridge</h2>
+      <p class="date">13 December 2026 · 11.4 miles · 3h 40m</p>
+      <p>Ridge was iced over past the second stile, so we dropped to the lane and rejoined at the ford. Two herons in the shallows.</p>
+      <p>Boots held up; gaiters would have been the right call.</p>
+
+      <div class="toolbar">
+        <span class="tip-wrap">
+          <button type="button" class="tip-trigger" aria-describedby="tip-export">Export</button>
+          <span class="tip" role="tooltip" id="tip-export">Download this entry as plain text</span>
+        </span>
+        <span class="tip-wrap">
+          <button type="button" class="tip-trigger" aria-describedby="tip-duplicate">Duplicate</button>
+          <span class="tip" role="tooltip" id="tip-duplicate">Copy today’s conditions into a new entry</span>
+        </span>
+        <span class="tip-wrap">
+          <button type="button" class="tip-trigger" aria-describedby="tip-share">Share</button>
+          <span class="tip" role="tooltip" id="tip-share">Create a read-only link that expires in 7 days</span>
+        </span>
+      </div>
+    </article>
+
+    <footer>Demo content — Waymark trail logbook. Keyboard users: tab to a button, the tooltip opens on focus too.</footer>
+  </main>
+</body>
+</html>

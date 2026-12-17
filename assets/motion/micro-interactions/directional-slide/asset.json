@@ -1,0 +1,19 @@
+{
+  "id": "motion/directional-slide",
+  "type": "motion",
+  "title": "Directional slide (popover enters from its trigger's side)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents two failures: popovers that pop with no sense of where they came from (the enter-from side is data, one --slide-direction variable, so a left-edge trigger genuinely enters from the left) and overlay scripts that ignore the keyboard — the script keeps aria-expanded honest, moves focus in and back, and closes on Escape and outside click, while reduced users get instant open/close.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/micro-interactions/directional-slide",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 8883
+}

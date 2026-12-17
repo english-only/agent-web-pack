@@ -1,0 +1,79 @@
+/* motion/tooltip-delay — tooltips that wait: 300ms of dwell before the
+   reveal, so a pointer passing over the toolbar does not spawn a cluster of
+   popups, and an instant vanishing on leave so a stale tooltip never lingers.
+   Hover reveal is pointer-gated inside (hover: hover) and (pointer: fine);
+   keyboard users get the tooltip on :focus-visible with no gate, so the
+   information is never hover-only. Under prefers-reduced-motion: reduce the
+   transition block does not apply and the reveal is instant — no fade, no
+   rise, still fully readable. The hide transition is deliberately 0s: the
+   delay belongs to deciding, not to leaving. */
+
+:root {
+  --tip-delay: 300ms;
+  --tip-duration: 120ms;
+  --tip-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tip-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  max-width: 14rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  color: #ffffff;
+  background: #1c2330;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 4px);
+}
+
+/* The show state (who displays it) is state, not motion. */
+@media (hover: hover) and (pointer: fine) {
+  .tip-trigger:hover + .tip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+.tip-trigger:focus-visible + .tip {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tip {
+    /* 0s on the way out: vanishes the frame the pointer leaves. */
+    transition:
+      opacity 0s linear 0s,
+      visibility 0s linear 0s,
+      transform 0s linear 0s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tip-trigger:hover + .tip {
+      transition:
+        opacity var(--tip-duration) var(--tip-ease-out) var(--tip-delay),
+        transform var(--tip-duration) var(--tip-ease-out) var(--tip-delay),
+        visibility 0s linear var(--tip-delay); /* visible only when shown */
+    }
+  }
+
+  .tip-trigger:focus-visible + .tip {
+    transition:
+      opacity var(--tip-duration) var(--tip-ease-out) var(--tip-delay),
+      transform var(--tip-duration) var(--tip-ease-out) var(--tip-delay),
+      visibility 0s linear var(--tip-delay);
+  }
+}

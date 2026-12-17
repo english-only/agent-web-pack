@@ -1,0 +1,37 @@
+/* motion/instant-theme-switch — a light/dark toggle that repaints instantly.
+   There is deliberately NO transition on any theme property: a theme switch
+   is a state change the user needs to be correct immediately, and animating
+   it flashes in-between colours over the whole page (see README.md). This
+   stylesheet declares no durations at all — the toggle button's own press
+   feedback (transform-only, unrelated to the flip) lives in the demo's page
+   styles, inside prefers-reduced-motion: no-preference. */
+
+:root {
+  color-scheme: light;
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --ink: #1c2330;
+  --muted: #4a5464;
+  --border: #d5d0c4;
+  --accent: #9a4a26;
+  --accent-ink: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171a21;
+  --surface: #20242e;
+  --ink: #e8e6e1;
+  --muted: #a8aeb9;
+  --border: #363c49;
+  --accent: #d98e5f;
+  --accent-ink: #171a21;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* ...every element below reads only custom properties, so the flip is one
+   repaint with no interpolation anywhere... */
