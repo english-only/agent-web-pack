@@ -32,6 +32,7 @@ Match the **user's words**, not our file names — people say "make it pop" and 
 | pick a font · text is cramped · line height · typography | `DOMAINS/frontend.md`; `wensity-typography`, then `standards/visual.md` |
 | write the copy · better wording · error message · empty state · sounds like an AI wrote it | `DOMAINS/content.md`; `wensity-ui-copy`, then `standards/content.md` |
 | keyboard users can't use it · screen reader says nothing · alt text is missing · WCAG · an auditor raised it | `DOMAINS/frontend.md`; `accessibility`, then `standards/accessibility.md` |
+| should I redesign or fix · how good is my site · rate my website | `DOMAINS/process.md`; `standards/triage.md` + `standards/design-score.md` → `scripts/triage.mjs`, `scripts/design-score.mjs` |
 | is this done · is it finished · did you verify · fake testimonials · out of scope | `DOMAINS/content.md`; `content-honesty`, plus the vendored `content-trust` and `launch-verification`, then `scripts/check-provenance.mjs` and `scripts/check-scope-dodges.mjs` |
 | what kind of site is this · what should this site have · which pages do I need | `DOMAINS/process.md`; `standards/task-types.md` |
 

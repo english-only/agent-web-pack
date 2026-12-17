@@ -452,6 +452,45 @@
         }
       ],
       "evidence": "node scripts/check-provenance.mjs <files> and node scripts/check-scope-dodges.mjs <files> — exit 1 lists every unprovenanced claim and every unowned dodge."
+    },
+    {
+      "id": "site-diagnosis",
+      "domain": "process",
+      "phrases": [
+        "should I redesign or just fix",
+        "how much work does my site need",
+        "how good is my site",
+        "score my design",
+        "is my site good enough",
+        "what is wrong with my site",
+        "rate my website",
+        "does my site look professional",
+        "how does my site compare",
+        "design quality check"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/content-honesty/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/triage.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/design-score.md"
+        },
+        {
+          "type": "asset",
+          "path": "scripts/triage.mjs"
+        },
+        {
+          "type": "asset",
+          "path": "scripts/design-score.mjs"
+        }
+      ],
+      "evidence": "node scripts/triage.mjs <url|file>; node scripts/design-score.mjs <url|file>"
     }
   ],
   "notCovered": [
