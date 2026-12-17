@@ -54,6 +54,17 @@ owner reviews the branch.
 
 ## Progress
 
+- **Wave 1 — done.** Themes (5, AA contrast, design-lint clean), fonts (8 OFL-verified pairings),
+  sections (6 blueprints; shared-stylesheet contract recorded as DECISIONS row 84), motion (4
+  browser-verified primitives). 22 assets locked, `check-assets` clean.
+- **Wave 2 — done.** ECharts recipes (v6 verified via Context7, aria components, targeted imports),
+  Anime.js v5 + Motion v15 recipes (both APIs verified via Context7; the brief's guess about
+  `mediaQueries` was corrected to the documented form), state kit (16 state templates, announced,
+  reduced-motion safe), a11y layouts (skip link, error summary, focus trap, disclosure; `inert`
+  confirmed Baseline via MDN). All six wave gates wired into `verify:full`.
+- **Wave 3 — done.** Triage reads the design score (`282a661`): broken-mobile 54 damage / 68 design
+  → restyle; the spike 0 / 100 → repair. Routing item remaining.
+
 - Wave 1: **done** — themes (5 presets, AA contrast verified), fonts (8 OFL-verified pairings),
   motion (4 browser-verified primitives). Sections in flight.
 - Wave 3 (item 1): **done** — triage runs design-score and applies the two-instrument band rule;
