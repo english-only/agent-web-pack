@@ -6,6 +6,44 @@ public interface.
 ## 2.0.0 — unreleased (branch `v2-build`)
 
 The pack becomes an asset system: skills are one asset type of thirty, and the map is tiered so a
+
+### Added (metamorphosis wave, 2026-12-17)
+
+- **Triage** — `scripts/triage.mjs` + `standards/triage.md`: a damage score from `measure` and
+  `perf` that bands a page as rebuild (≥90% target), restyle (≥60%) or repair (<10%). It runs
+  `design-score` itself, because damage alone cannot see a plain-but-intact page.
+- **Design score** — `scripts/design-score.mjs` + `standards/design-score.md`: 100 points across
+  eight dimensions, each labelled `measured` or `craft` in the output. Calibration: ≥85 reads as
+  professionally art-directed, 60–84 competent but plain, <60 template-grade.
+- **Ten questions before any change** — every domain bank now holds exactly ten, split 5+5, the
+  floor enforced by `discover-lint`; repair asks ten too, about scope and constraints.
+- **Eight task-type declarations** — `standards/task-types.md` + `.json`, mandatory/optional/
+  most-missed per type, with citable thresholds separated from craft conventions.
+- **22 real assets** — 4 motion primitives (browser-verified reduced-motion), 6 section
+  blueprints (slotted HTML, measured demos), 5 industry themes (design-lint clean, computed AA
+  contrast), font pairings (16 families verified OFL), the DESIGN.md format, ARIA role data,
+  ECharts recipes (v6 API verified via Context7), Anime.js v5 + Motion v15 recipes (both APIs
+  verified via Context7), the state kit (16 state templates), a11y layout patterns.
+- **The anti-fabrication layer widened** — the provenance checker now catches attribute-borne
+  statistics, microdata ratings, script variables, and fabricated testimonials (blockquotes and
+  name-plus-role lines), accepting them only when the page declares itself sample content;
+  "verified" means the claimed source file exists.
+- **`standards/libraries.md`** — the library decision table with verified licences and real
+  weights (ECharts 60MB, Anime.js 2.4MB, Motion 1.1MB); React Bits recorded as recommend-only
+  under its MIT + Commons Clause licence.
+- **A per-route context budget gate** (`check-budget`), the map line cap, and a lockfile
+  generator sharing one hash implementation with the gate.
+- **Installer guards** — `--yes` refuses system paths, `$HOME`, and any directory holding the
+  user's files.
+
+### Known limits (v2 branch)
+
+- The per-route budget cap is 45% of a 32k window, not the spec's 15–20%: measured routes cost
+  9–32% because vendored skills are 10–15 KB each. Progressive disclosure is the fix and is not
+  implemented.
+- The provenance check accepts an `http(s)` URL without fetching it.
+- Weak-model behaviour is instrumented but not yet scored: the golden corpus and A/B harness are
+  the next pieces.
 30B model can hold it. Nothing here is merged to master yet.
 
 ### Added

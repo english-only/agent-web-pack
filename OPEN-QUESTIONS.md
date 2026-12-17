@@ -76,3 +76,21 @@ ledger is lost work.
     violation recorded as a note with no consequence. Open: whether the scoring rubric should treat
     over-building as a scored row (and what weight it carries against a correct outcome) or keep it
     as an observed note.
+
+11. **Progressive disclosure for the context budget.** Measured: a redesign route costs ~28% of a
+    32k window because vendored skills are 10–15 KB each, so the gate's ceiling is 45%, not the
+    spec's 15–20%. The fix is structural — load a skill summary, fetch the body on demand — and
+    needs a summary format per vendored skill plus a loader convention. Until then the cap stops
+    growth rather than meeting the aspiration.
+
+12. **Fabrication beyond the instrument's reach.** The provenance checker now catches counters,
+    attribute-borne statistics, microdata ratings, script variables and unlabelled testimonials,
+    but honest gaps remain: spelled-out numbers ("over twelve thousand users"), split text
+    (the number in one element, the unit in the next), CSS `content` claims, and JSON-LD
+    `aggregateRating` inside a script block. Each needs a different detector; the question is
+    which of these a weak model actually produces, which the A/B run will answer.
+
+13. **The scope checker's vocabulary.** It catches "out of scope", "deferred", "not addressed",
+    "won't fix" and friends, and requires an owner-decision marker with evidence. What it cannot
+    verify is that the marker points at a real decision by the owner rather than one the agent
+    typed. A decision ledger format (machine-readable, referenced by path) would close it.
