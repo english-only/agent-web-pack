@@ -101,12 +101,27 @@ pairs.
 
 **Agent-accessible (an MCP, so the agent can search rather than guess).**
 
-INSPO — a curated archive of production sites with design notes, over MCP. Our default
-recommendation. Free.
+**Verified 2026-12-09 and 2026-12-17 (licence + existence checked, not just search results).**
 
-A1 Gallery — curated real sites with structured metadata over MCP. The alternative.
+designtaste (ethanplusai/designtaste, MIT code, 266★) — the default. A remote MCP at
+`designtaste.wtf/api/mcp/` (9 tools: browse, search, find_similar, random) over its own curated
+gallery, no API key, plus an agent skill whose helper extracts **measured** type, scale and spacing
+values from an anchor site into `BRAND.md`. Measured values, not screenshots; its MIT covers code
+and docs only, screenshots stay the property of the sites shown.
 
-Made Good Designs — a free public MCP over a large inspiration archive. Optional third.
+awwwards-mcp (`INSANE0777/Awwwards-mcp`, MIT code, 1.2k★, active, 42 tools) — the alternative with
+a caveat we accept and repeat: it scrapes awwwards.com, its own docs call the trademark and legal
+gate "unresolved", and several tools are labelled non-commercial. Install it only on request, and
+never point it at work being published under this pack.
+
+design-inspiration-mcp (notsointresting, MIT) — **avoid.** One commit ever, 10 stars, and it
+scrapes eight platforms including Mobbin, a paid product. Existence is not quality.
+
+Made Good Designs (`madegooddesigns.com/inspiration/mcp`, free, no key, includes CC0 content) —
+the cleanest legal position of the set; optional third.
+
+INSPO and A1 Gallery remain fine if already installed; they were our earlier defaults and nothing
+here revokes them.
 
 **Human-browsable (use only if the person is driving).**
 
