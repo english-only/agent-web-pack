@@ -42,27 +42,27 @@
       "licence": "MIT"
     },
     "section/cta": {
-      "hash": "sha256:9df7897655d1ea877ccc107681b75db5a4703af907044cc976c6efe2fc88cc4d",
+      "hash": "sha256:8acef1cba40ce7d105c856ea5834adf22282691db6087859d129b488d1dc9131",
       "licence": "MIT"
     },
     "section/features": {
-      "hash": "sha256:f9eaae8b0a038e03dc1e315b854071b8e9952b65dcbca84c9351a445f1b0a355",
+      "hash": "sha256:a261bda09afbc4a84ecba61ec8b95e028585bac94d905860c62de9f82bd9290f",
       "licence": "MIT"
     },
     "section/footer": {
-      "hash": "sha256:f27d3bc4266d5fd5ea3c7ab3364a5d11d9ae31535e26689b74dd0b7c5964035a",
+      "hash": "sha256:1f7d6961dc207048d1ff0306e5ab870dc396a7cf79d927648e33bf521e238e35",
       "licence": "MIT"
     },
     "section/hero": {
-      "hash": "sha256:6a4c4fe3504b544e5a67518d96493b30863bfd55ea1e28ee31f8a23f64f7bbf9",
+      "hash": "sha256:f5c94d4217e41cd6c39078cb06ca3757ad4905d3d05b03b251a3255dba6e7b9f",
       "licence": "MIT"
     },
     "section/pricing": {
-      "hash": "sha256:38953b7fa5cad857e2c9bc19ba920bbfbd81d038bd88f5ef1bc2898c01175dd3",
+      "hash": "sha256:fba3bef4ab6981c4ea20345dd3a3cbf92e85c15f5acb1aa61f4fecc258523a88",
       "licence": "MIT"
     },
     "section/proof": {
-      "hash": "sha256:de83f31a334e592d503f42dcd534d79b0000c42556ba2009013dba6253b09d0a",
+      "hash": "sha256:47c3d3826d759715322921662af81dd4cbd58fdadd0abb69832e2ff73e9e21ef",
       "licence": "MIT"
     },
     "state/kit": {
