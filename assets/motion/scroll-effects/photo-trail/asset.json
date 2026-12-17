@@ -1,0 +1,20 @@
+{
+  "id": "motion/scroll-photo-trail",
+  "type": "motion",
+  "title": "Photo trail (pinned horizontal strip driven by vertical scroll)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the two classic pin-and-scroll failures: horizontal overflow (the translated strip is clipped by overflow: clip — not hidden, which would break sticky — so the document never widens) and unconditional scripts (the 240vh pinned layout only exists behind the reduced-motion-gated html[data-scroll-fx] opt-in; the fallback is a plain wrapped grid with every image visible). One rAF-throttled transform, scroll progress mapped 1:1, 90ms linear smoothing — no scroll-hijacking, no library.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/scroll-effects/photo-trail",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 11357
+}
