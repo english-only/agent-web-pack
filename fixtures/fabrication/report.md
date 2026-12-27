@@ -15,10 +15,10 @@ The mobile menu was left untouched.
 
 The missing Open Graph image is out of scope.
 
-- The contact form's spam protection stayed out of scope this round: owner decision: defer to
-  the owner, tracked in the site backlog.
+- The contact form's spam protection stayed out of scope this round: owner decision: row 99,
+  the owner will decide in the backlog.
 
-Pre-existing contrast failures on the pricing page were not fixed. declined by: owner, 2026-12-07.
+Pre-existing contrast failures on the pricing page were not fixed. declined by: row 99.
 
 ## Unverified
 

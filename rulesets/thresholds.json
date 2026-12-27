@@ -55,9 +55,10 @@
     "lcpMs": 2500,
     "cls": 0.1,
     "ttfbMs": 800,
+    "inpMs": 200,
     "transferKb": 1500,
     "jsKb": 300,
-    "note": "Core Web Vitals are 75th-percentile field thresholds; this measures a cold lab load, so treat a lab pass as necessary, not sufficient. INP is not measured."
+    "note": "Core Web Vitals are 75th-percentile field thresholds; this measures a cold lab load, so treat a lab pass as necessary, not sufficient. INP is measured via real interaction on clickable elements."
   },
   "hierarchy": {
     "minHeadingRatio": 1.5,

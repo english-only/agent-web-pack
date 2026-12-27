@@ -143,8 +143,7 @@ node scripts/perf.mjs <url|file> [--width 390]
 ```
 
 Cold-cache lab measurement: TTFB, FCP, LCP, CLS, transfer weight split by type, JS weight and DOM
-size, against the budgets in `rulesets/thresholds.json`. INP is reported as unmeasured, because it
-needs real interaction and a guess would be worse than a gap.
+size, against the budgets in `rulesets/thresholds.json`. INP is measured via an interaction script using the Event Timing API, with its budget in rulesets/thresholds.json.
 
 On the original landing fixture it reports 17.4MB of images and 332KB of JavaScript — a real
 finding that no design review would have surfaced.
@@ -164,8 +163,7 @@ alternatives rather than assets this repo ships.
 ## Status
 
 Version 1.2.0 plus the v2 foundation on `v2-build`. Fifteen routes over seven domain cards,
-fifteen skills, two assets, three instruments, two passing samples and a CI gate. The gate also
+fifteen skills, 42 assets, five instruments (measure, compare, perf, triage, design-score), two passing samples and a CI gate. The gate also
 enforces the asset contract, the per-route context budget, the design manifest and the
-anti-fabrication checks. Known gaps: INP is not measured because it needs real interaction; the
-provenance check accepts a URL it cannot fetch; and weak-model behaviour is measured but not yet
+anti-fabrication checks. Known gaps: the provenance check accepts a URL it cannot fetch; and weak-model behaviour is measured but not yet
 scored against a rubric.

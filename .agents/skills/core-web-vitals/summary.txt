@@ -1,0 +1,1 @@
+Use when asked to improve Core Web Vitals, fix LCP, reduce CLS, or optimize INP.

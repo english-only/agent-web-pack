@@ -31,6 +31,16 @@ Weakening a threshold, skipping a fixture, or editing a test to match a bad resu
 cause. If the threshold is wrong, change it in `rulesets/thresholds.json`, state why, and update the
 standard that cites it in the same change.
 
+## Interrupted runs
+
+When a run ends without a measured done-claim — quota cut, network loss, the agent stopped before
+verifying — write an `INCOMPLETE` marker file in the working directory. It names the run, the
+fixture or page, what was changed before stopping, and which checks did not run.
+
+Consumers check for the marker before trusting any "done" claim: a page with an `INCOMPLETE`
+marker reads as a plausible restyle but unverified; the marker is the signal to re-run the gate
+before shipping.
+
 ## What to report
 
 State what changed, which files, what you ran, the exit code and the relevant output, and what you

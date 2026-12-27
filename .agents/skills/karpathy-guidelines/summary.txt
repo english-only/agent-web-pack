@@ -1,0 +1,1 @@
+Use when writing, reviewing, or refactoring code to avoid overcomplication.

@@ -109,10 +109,10 @@ function fail(message) {
     [
       '# Clean report',
       '',
-      '- The OG image stayed out of scope this release: owner decision: ship without it,',
+      '- The OG image stayed out of scope this release: owner decision: row 99,',
       '  revisit after launch.',
       '',
-      'Pre-existing type-scale drift remains recorded. declined by: owner, 2026-12-07.',
+      'Pre-existing type-scale drift remains recorded. declined by: row 99.',
       '',
     ].join('\n'),
   );

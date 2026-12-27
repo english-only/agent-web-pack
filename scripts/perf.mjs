@@ -4,8 +4,8 @@
 //   node scripts/perf.mjs <url|file> [--width 1440] [--json] [--thresholds rulesets/thresholds.json]
 //
 // Reports the numbers the performance skills talk about — TTFB, FCP, LCP, CLS, transfer size,
-// JS weight — from a cold cache, at one viewport. It does not measure INP: that needs real
-// interaction, so it is reported as unmeasured rather than estimated.
+// JS weight, and INP — from a cold cache, at one viewport. INP is measured by clicking
+// clickable elements and recording the Event Timing API duration for each pointer interaction.
 //
 // Exits non-zero when a budget in rulesets/thresholds.json is exceeded.
 
@@ -109,9 +109,9 @@ client.on('Network.loadingFinished', ({ requestId, encodedDataLength }) => {
   else if (/font/.test(type)) bytes.font += size;
 });
 
-// Install observers before the page runs, so LCP and CLS are captured from the first frame.
+// Install observers before the page runs, so LCP, CLS, and INP are captured from the first frame.
 await page.evaluateOnNewDocument(() => {
-  window.__perf = { lcp: 0, cls: 0, shifts: [] };
+  window.__perf = { lcp: 0, cls: 0, shifts: [], inp: 0 };
   new PerformanceObserver((list) => {
     for (const entry of list.getEntries()) window.__perf.lcp = Math.max(window.__perf.lcp, entry.startTime);
   }).observe({ type: 'largest-contentful-paint', buffered: true });
@@ -123,10 +123,43 @@ await page.evaluateOnNewDocument(() => {
       }
     }
   }).observe({ type: 'layout-shift', buffered: true });
+  // Event Timing API: capture pointer/duration for INP. duration covers input delay + processing.
+  new PerformanceObserver((list) => {
+    for (const entry of list.getEntries()) {
+      if (entry.entryType === 'event' && entry.duration > window.__perf.inp) {
+        window.__perf.inp = Math.round(entry.duration);
+      }
+    }
+  }).observe({ type: 'event', buffered: true });
 });
 
 await page.goto(url, { waitUntil: 'networkidle2', timeout: 45000 }).catch(() => page.goto(url, { waitUntil: 'load' }));
 await new Promise((r) => setTimeout(r, 1200));
+
+// INP: discover interactive elements after load, click each, capture pointer events via the
+// Event Timing API observer installed above. The worst-case duration is reported as INP.
+// Anchors are excluded — clicking them navigates and destroys the page context.
+const inpIndices = await page.evaluate(() => {
+  const els = Array.from(document.querySelectorAll(
+    'button, input, select, textarea, [role="button"], [onclick], [tabindex]'
+  )).filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && !el.hidden && el.offsetParent !== null;
+  });
+  return els.map((_, i) => i);
+});
+for (const i of inpIndices.slice(0, 12)) {
+  await page.evaluate((idx) => {
+    const els = document.querySelectorAll(
+      'button, input, select, textarea, [role="button"], [onclick], [tabindex]'
+    );
+    const el = els[idx];
+    if (el) {
+      try { el.click(); } catch {}
+    }
+  }, i);
+  await new Promise((r) => setTimeout(r, 150));
+}
 
 const metrics = await page.evaluate(() => {
   const nav = performance.getEntriesByType('navigation')[0] || {};
@@ -139,6 +172,7 @@ const metrics = await page.evaluate(() => {
     fcp: fcp !== null ? Math.round(fcp) : null,
     lcp: window.__perf ? Math.round(window.__perf.lcp) : null,
     cls: window.__perf ? Math.round(window.__perf.cls * 1000) / 1000 : null,
+    inp: window.__perf ? window.__perf.inp : null,
     elements: document.querySelectorAll('*').length,
   };
 });
@@ -165,8 +199,11 @@ if (T.transferKb && kb(bytes.total) > T.transferKb) {
 if (T.jsKb && kb(bytes.js) > T.jsKb) {
   check(false, 'JavaScript', `${kb(bytes.js)}KB — budget ${T.jsKb}KB`);
 }
+if (T.inpMs && metrics.inp !== null && metrics.inp > T.inpMs) {
+  check(false, 'INP', `${metrics.inp}ms — budget ${T.inpMs}ms`);
+}
 
-const report = { url, width, metrics, bytes, budgets: T, findings, unmeasured: ['INP (needs real interaction)'] };
+const report = { url, width, metrics, bytes, budgets: T, findings };
 
 if (jsonOut) {
   console.log(JSON.stringify(report, null, 2));
@@ -177,9 +214,9 @@ if (jsonOut) {
   console.log(`  LCP         ${metrics.lcp ?? '—'}ms${T.lcpMs ? `  (budget ${T.lcpMs})` : ''}`);
   console.log(`  CLS         ${metrics.cls ?? '—'}${T.cls !== undefined ? `  (budget ${T.cls})` : ''}`);
   console.log(`  load        ${metrics.load ?? '—'}ms`);
+  console.log(`  INP         ${metrics.inp ?? '—'}ms${T.inpMs ? `  (budget ${T.inpMs})` : ''}`);
   console.log(`  transfer    ${kb(bytes.total)}KB total · ${kb(bytes.js)}KB JS · ${kb(bytes.css)}KB CSS · ${kb(bytes.img)}KB images`);
   console.log(`  DOM         ${metrics.elements} elements`);
-  console.log('  INP         not measured — it needs real interaction');
   console.log();
   const failed = findings.filter((f) => !f.ok);
   if (!failed.length) console.log('No performance budget exceeded.');

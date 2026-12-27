@@ -3,7 +3,7 @@
 All notable changes to this pack. Versions are semantic: routes and skill names are the
 public interface.
 
-## 2.0.0 — unreleased (branch `v2-build`)
+## 2.0.0 — released on `v2-build`
 
 The pack becomes an asset system: skills are one asset type of thirty, and the map is tiered so a
 
@@ -39,8 +39,8 @@ The pack becomes an asset system: skills are one asset type of thirty, and the m
 ### Known limits (v2 branch)
 
 - The per-route budget cap is 45% of a 32k window, not the spec's 15–20%: measured routes cost
-  9–32% because vendored skills are 10–15 KB each. Progressive disclosure is the fix and is not
-  implemented.
+  9–32% because vendored skills are 10–15 KB each. Progressive disclosure — summary-first loading —
+  is implemented and gate-enforced via `check:summary`.
 - The provenance check accepts an `http(s)` URL without fetching it.
 - Weak-model behaviour is instrumented but not yet scored: the golden corpus and A/B harness are
   the next pieces.
@@ -74,10 +74,21 @@ The pack becomes an asset system: skills are one asset type of thirty, and the m
 
 - The context budget's cap is 35% at a 32k window, not the 15–20% the spec aspired to: measured
   routes cost 9–32.5% because vendored skills are 10–15 KB each. Progressive disclosure (load a
-  summary, fetch the body on demand) is the fix and is not implemented.
+  summary, fetch the body on demand) is implemented — summary-first loading active, gate-enforced
+  via `check:summary`.
 - The provenance check accepts an `http(s)` URL without fetching it, so a URL points at a claim
   rather than proving one.
 - Only two of the thirty asset types ship; the rest are catalogue entries.
+
+### Completed (v2 close)
+
+- **DECISIONS rows 87–101** — the 15 answered open questions, settled in the decision ledger.
+- **INP measured via the Event Timing API** — `scripts/perf.mjs` measures INP from real pointer
+  interactions; budget `inpMs: 200` in `rulesets/thresholds.json`.
+- **`scripts/diff-findings.mjs`** — pre-existing vs introduced failure diff.
+- **INCOMPLETE marker convention** — `standards/verification.md`.
+- **`scripts/check-summaries.mjs` + 17 `summary.txt` files** — under `.agents/skills/*/`, enforced
+  by `check:summary` in the `verify` gate.
 
 ## 1.2.0 — 2026-11-17
 

@@ -1,0 +1,1 @@
+Use when someone names a visual defect; checks the claim before styling.

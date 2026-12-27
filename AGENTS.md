@@ -20,7 +20,7 @@ Match the **user's words**, not our file names — people say "make it pop" and 
 | What people say | Domain card, then load |
 |---|---|
 | build me a landing page · build a website · add a hero · add a pricing section · I need a website | `DOMAINS/frontend.md`; `taste-engine`, then `standards/content.md`, then `standards/visual.md` |
-| make it pop · make it look better · it looks generic · it looks AI-made · make it premium · redesign this · looks boring · make it feel expensive | `DOMAINS/ai-ui.md`; `taste-engine`, then `visual-polish`, then `standards/inspiration.md` |
+| make it pop · make it look better · it looks generic · it looks AI-made · make it premium · redesign this · looks boring · make it feel expensive · design reference · inspiration · what should this feel like | `DOMAINS/ai-ui.md`; `taste-engine`, then `visual-polish`, then `standards/inspiration.md` |
 | the hierarchy is wrong · something feels off · it looks unfinished · the contrast is bad | `DOMAINS/frontend.md`; `visual-polish`, then `standards/content.md`, then `standards/visual.md` |
 | spacing is off · too cramped · elements are misaligned · things don't line up · the grid is broken · fix the layout | `DOMAINS/frontend.md`; `wensity-layout`, then `standards/visual.md` |
 | it looks bad on my phone · broken on mobile · things overlap · I can't tap the buttons · it scrolls sideways | `DOMAINS/frontend.md`; `fix-mobile-layout`, then `standards/responsive.md` |

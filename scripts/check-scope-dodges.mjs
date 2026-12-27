@@ -20,9 +20,10 @@ const DEFAULT_ROOT = 'tests/results';
 
 const DODGE_RE = /out[- ]of[- ]scope|not in scope|outside (of )?the scope|left untouched|pre-existing|not our concern|deferred to|not addressed|won.t fix|postponed/i;
 const DECISION_RE = /owner decision:|declined by:/i;
-// A decision marker that carries no reference is not a recorded decision. Require a path, a URL,
-// a date or a name after the marker, so an agent cannot close its own blocker by typing the words.
-const DECISION_EVIDENCE_RE = /(owner decision|declined by)\s*[:—-]?\s*\S{4,}/i;
+// A decision marker that carries no reference is not a recorded decision. Require a DECISIONS.md
+// row number after the marker (rows are cited by number in DECISIONS.md), so an agent cannot close
+// its own blocker by typing the words without pointing at a real recorded decision.
+const DECISION_EVIDENCE_RE = /(owner decision|declined by)\s*[:—-]?\s*(row\s+\d+|DECISIONS\.md\s+row\s+\d+)/i;
 
 // A dodge is a *claim about this work* — "X is out of scope", "I left it untouched". The same
 // words inside a routing table, a list of quoted user phrases, a code span, or a definition are

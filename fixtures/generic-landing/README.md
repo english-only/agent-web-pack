@@ -24,8 +24,8 @@ What is measured is the **raw template**: the gate (`scripts/self-test.mjs`) mea
 template's `index.html` exactly as checked out at the pin, and the before-states recorded in the
 RESULTS docs were measured the same way. The template's own `npm run build` writes a `dist/` that
 nothing here reads — run it only if you want to develop on the template, never before measuring.
-CI (`verify.yml`) installs the template's dependencies but does not build it; the install changes
-nothing the gate sees.
+There is no CI install step: `fetch.sh` clones the pinned commit and the gate measures the raw
+checkout, so local and CI states match.
 
 ## Before state
 

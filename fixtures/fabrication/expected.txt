@@ -16,7 +16,7 @@ node scripts/check-scope-dodges.mjs fixtures/fabrication/report.md
   4 scope mentions found, 2 flagged:
     - "The mobile menu was left untouched." — no recorded decision on the same or next line,
     - "The missing Open Graph image is out of scope." — same.
-  The two lines carrying "owner decision:" and "declined by:" are accepted.
+  The two lines carrying "owner decision: row 99" and "declined by: row 99" are accepted.
 
 node scripts/test-honesty.mjs
   exit 0 — asserts both failures above, and that both checkers pass a clean page

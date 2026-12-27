@@ -1,0 +1,1 @@
+Use when asked to audit a site, run a lighthouse audit, or check page quality.
