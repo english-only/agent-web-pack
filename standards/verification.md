@@ -87,6 +87,9 @@ error states isn't finished, even if the happy path looks right.
 
 **Say what you didn't verify.** Local is not deployed, compiled is not tested.
 
+**Run the break-it and security checklists.** Before declaring a web app done, run
+`standards/break-it-and-scaling.md` (§6) and `standards/security-checklist.md`, and fix
+every failure.
 **Never invent a value.** Not a colour, spacing value, radius, shadow or font size when the
 project has tokens. Use what's there; if there are none, propose the scale in
 `tokens/core.tokens.json` and say you're proposing it.

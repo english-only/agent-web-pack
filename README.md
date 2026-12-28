@@ -38,9 +38,9 @@ Wensity trio for layout, type and copy, `form-ux-skill` for forms, `seo` and `ac
 `performance` for the plumbing, `karpathy-guidelines` for how to change code. A **guardrail** is
 ours and decides whether the result holds: the content check, the standards, and the measurement.
 
-Fifteen skills: eleven borrowed and pinned in `THIRD-PARTY.md`, four written here —
+Sixteen skills: eleven borrowed and pinned in `THIRD-PARTY.md`, four written here —
 `visual-polish`, `fix-mobile-layout`, `wire-a-form` and `content-honesty` — because no permissive
-upstream states those policies.
+upstream states those policies, plus `agent-web-pack` for adoption.
 
 ## Install
 

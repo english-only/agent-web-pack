@@ -17,7 +17,8 @@
         "build a page",
         "make a portfolio site",
         "build a dashboard",
-        "make me a homepage"
+        "make me a homepage",
+        "effects"
       ],
       "load": [
         {
@@ -35,6 +36,10 @@
         {
           "type": "standard",
           "path": "standards/discovery.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/effects.md"
         }
       ],
       "evidence": "node scripts/measure.mjs <url|file> --seo, then node scripts/compare.mjs against the previous page if there is one"
@@ -69,7 +74,9 @@
         "design reference",
         "inspiration",
         "what should this feel like",
-        "looks like this site"
+        "looks like this site",
+        "navigation patterns",
+        "make it not look ai"
       ],
       "load": [
         {
@@ -91,6 +98,10 @@
         {
           "type": "standard",
           "path": "standards/discovery.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/effects.md"
         }
       ],
       "evidence": "node scripts/compare.mjs before.html after.html — the side-by-side must look different; node scripts/measure.mjs <url|file>"
@@ -198,7 +209,13 @@
         "newsletter form",
         "booking form",
         "let people get in touch",
-        "the submit button does nothing"
+        "the submit button does nothing",
+        "scale this",
+        "security audit",
+        "what a hacker will try",
+        "break it",
+        "distributed systems",
+        "backend checklist"
       ],
       "load": [
         {
@@ -212,6 +229,14 @@
         {
           "type": "standard",
           "path": "standards/forms.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/backend-distributed.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/security-checklist.md"
         }
       ],
       "evidence": "Submit the form yourself: read the status, the body, and the received message."
@@ -261,7 +286,10 @@
         "inp",
         "layout shift",
         "largest contentful paint",
-        "first input"
+        "first input",
+        "scale to a thousand users",
+        "load test",
+        "break-it testing"
       ],
       "load": [
         {
@@ -275,6 +303,10 @@
         {
           "type": "standard",
           "path": "standards/performance.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/break-it-and-scaling.md"
         }
       ],
       "evidence": "node scripts/perf.mjs <url|file> — LCP, CLS, TTFB, transfer and JS weight; INP is unmeasured."
@@ -492,6 +524,10 @@
         {
           "type": "asset",
           "path": "scripts/design-score.mjs"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/agent-web-pack/SKILL.md"
         }
       ],
       "evidence": "node scripts/triage.mjs <url|file>; node scripts/design-score.mjs <url|file>"

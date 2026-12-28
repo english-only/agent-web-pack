@@ -34,6 +34,8 @@ most attacked endpoint on most small sites.
   reach a browser; rate limiting on expensive endpoints.
 - Cookie auth carries CSRF protection; uploads validated; no raw exception
   text reaches a person.
+- Run `standards/security-checklist.md` (the 14 hacker items) before declaring
+  done; each item gets a defence or an explicit 'not applicable' with a reason.
 
 ## Failure modes
 

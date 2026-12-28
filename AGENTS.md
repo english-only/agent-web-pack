@@ -55,6 +55,6 @@ Fourteen routes over fifteen skills. Eleven are borrowed engines — `taste-engi
 the three Wensity skills (layout, type, copy), `form-ux-skill`, and Addy Osmani's `seo`,
 `accessibility`, `performance`, `core-web-vitals`, `web-quality-audit` — plus `karpathy-guidelines`
 for how to change code. Four are ours: the guardrails `visual-polish`, `fix-mobile-layout`,
-`wire-a-form`, and the authored `content-honesty`. `README.md` lists every file; `THIRD-PARTY.md`
+`wire-a-form`, and the authored `content-honesty` — plus `agent-web-pack` for adoption. `README.md` lists every file; `THIRD-PARTY.md`
 records every pin and licence. The instruments are `scripts/measure.mjs`, `scripts/compare.mjs`
 and `scripts/perf.mjs`, with their numbers in `rulesets/thresholds.json`.
