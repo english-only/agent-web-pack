@@ -1,9 +1,10 @@
 {
   "version": 1,
-  "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. check-index.mjs verifies that every path resolves, every phrase is unique, every route has at least three phrases, and every skill is routed and named in AGENTS.md and README.md. It does not compare the two maps' wording.",
+  "note": "Machine-readable routing. AGENTS.md is the human-facing map; this is what an agent searches. check-index.mjs verifies that every path resolves, every phrase is unique, every route has at least three phrases and a domain that exists as a DOMAINS/<domain>.md card, that every domain card is referenced by at least one route, and that every skill is routed and named in AGENTS.md and README.md. It does not compare the two maps' wording.",
   "routes": [
     {
       "id": "build-page",
+      "domain": "frontend",
       "phrases": [
         "build me a landing page",
         "build a website",
@@ -16,7 +17,8 @@
         "build a page",
         "make a portfolio site",
         "build a dashboard",
-        "make me a homepage"
+        "make me a homepage",
+        "effects"
       ],
       "load": [
         {
@@ -30,12 +32,21 @@
         {
           "type": "standard",
           "path": "standards/visual.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/discovery.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/effects.md"
         }
       ],
       "evidence": "node scripts/measure.mjs <url|file> --seo, then node scripts/compare.mjs against the previous page if there is one"
     },
     {
       "id": "redesign",
+      "domain": "frontend",
       "phrases": [
         "make it pop",
         "make it look better",
@@ -59,7 +70,13 @@
         "it looks old",
         "it looks dated",
         "make it stand out",
-        "it looks like every other site"
+        "it looks like every other site",
+        "design reference",
+        "inspiration",
+        "what should this feel like",
+        "looks like this site",
+        "navigation patterns",
+        "make it not look ai"
       ],
       "load": [
         {
@@ -77,12 +94,21 @@
         {
           "type": "standard",
           "path": "standards/content.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/discovery.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/effects.md"
         }
       ],
       "evidence": "node scripts/compare.mjs before.html after.html — the side-by-side must look different; node scripts/measure.mjs <url|file>"
     },
     {
       "id": "polish-defect",
+      "domain": "frontend",
       "phrases": [
         "the hierarchy is wrong",
         "something feels off",
@@ -110,6 +136,7 @@
     },
     {
       "id": "layout-spacing",
+      "domain": "frontend",
       "phrases": [
         "spacing is off",
         "too cramped",
@@ -141,6 +168,7 @@
     },
     {
       "id": "mobile-broken",
+      "domain": "frontend",
       "phrases": [
         "it looks bad on my phone",
         "broken on mobile",
@@ -169,6 +197,7 @@
     },
     {
       "id": "form-broken",
+      "domain": "backend",
       "phrases": [
         "my contact form doesn't work",
         "the form doesn't send",
@@ -180,7 +209,13 @@
         "newsletter form",
         "booking form",
         "let people get in touch",
-        "the submit button does nothing"
+        "the submit button does nothing",
+        "scale this",
+        "security audit",
+        "what a hacker will try",
+        "break it",
+        "distributed systems",
+        "backend checklist"
       ],
       "load": [
         {
@@ -194,12 +229,21 @@
         {
           "type": "standard",
           "path": "standards/forms.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/backend-distributed.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/security-checklist.md"
         }
       ],
       "evidence": "Submit the form yourself: read the status, the body, and the received message."
     },
     {
       "id": "search-visibility",
+      "domain": "content",
       "phrases": [
         "help me rank on google",
         "seo",
@@ -226,6 +270,7 @@
     },
     {
       "id": "performance",
+      "domain": "ops",
       "phrases": [
         "it's slow",
         "takes forever to load",
@@ -241,7 +286,10 @@
         "inp",
         "layout shift",
         "largest contentful paint",
-        "first input"
+        "first input",
+        "scale to a thousand users",
+        "load test",
+        "break-it testing"
       ],
       "load": [
         {
@@ -255,12 +303,17 @@
         {
           "type": "standard",
           "path": "standards/performance.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/break-it-and-scaling.md"
         }
       ],
       "evidence": "node scripts/perf.mjs <url|file> — LCP, CLS, TTFB, transfer and JS weight; INP is unmeasured."
     },
     {
       "id": "site-audit",
+      "domain": "process",
       "phrases": [
         "audit my site",
         "check my whole site",
@@ -284,6 +337,7 @@
     },
     {
       "id": "writing-code",
+      "domain": "process",
       "phrases": [
         "add a feature",
         "fix the bug",
@@ -301,6 +355,7 @@
     },
     {
       "id": "typography",
+      "domain": "frontend",
       "phrases": [
         "pick a font",
         "the type looks off",
@@ -326,6 +381,7 @@
     },
     {
       "id": "ui-copy",
+      "domain": "content",
       "phrases": [
         "write the copy",
         "the copy sounds wrong",
@@ -351,6 +407,7 @@
     },
     {
       "id": "accessibility",
+      "domain": "frontend",
       "phrases": [
         "accessibility",
         "wcag",
@@ -372,6 +429,108 @@
         }
       ],
       "evidence": "node scripts/measure.mjs <url|file>, then the manual keyboard and zoom pass."
+    },
+    {
+      "id": "task-type",
+      "domain": "process",
+      "phrases": [
+        "what kind of site is this",
+        "is this a landing page or a web app",
+        "what should this site have",
+        "which pages do i need",
+        "what does a good portfolio need",
+        "what does an online store need"
+      ],
+      "load": [
+        {
+          "type": "standard",
+          "path": "standards/task-types.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/task-types.json"
+        }
+      ],
+      "evidence": "node scripts/check-task-types.mjs"
+    },
+    {
+      "id": "content-honesty",
+      "domain": "content",
+      "phrases": [
+        "is this done",
+        "is it finished",
+        "did you verify",
+        "are these testimonials real",
+        "fake testimonials",
+        "out of scope",
+        "did it pass"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/content-honesty/SKILL.md"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/content-trust/SKILL.md"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/launch-verification/SKILL.md"
+        },
+        {
+          "type": "checker",
+          "path": "scripts/check-provenance.mjs"
+        },
+        {
+          "type": "checker",
+          "path": "scripts/check-scope-dodges.mjs"
+        }
+      ],
+      "evidence": "node scripts/check-provenance.mjs <files> and node scripts/check-scope-dodges.mjs <files> — exit 1 lists every unprovenanced claim and every unowned dodge."
+    },
+    {
+      "id": "site-diagnosis",
+      "domain": "process",
+      "phrases": [
+        "should I redesign or just fix",
+        "how much work does my site need",
+        "how good is my site",
+        "score my design",
+        "is my site good enough",
+        "what is wrong with my site",
+        "rate my website",
+        "does my site look professional",
+        "how does my site compare",
+        "design quality check"
+      ],
+      "load": [
+        {
+          "type": "skill",
+          "path": ".agents/skills/content-honesty/SKILL.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/triage.md"
+        },
+        {
+          "type": "standard",
+          "path": "standards/design-score.md"
+        },
+        {
+          "type": "asset",
+          "path": "scripts/triage.mjs"
+        },
+        {
+          "type": "asset",
+          "path": "scripts/design-score.mjs"
+        },
+        {
+          "type": "skill",
+          "path": ".agents/skills/agent-web-pack/SKILL.md"
+        }
+      ],
+      "evidence": "node scripts/triage.mjs <url|file>; node scripts/design-score.mjs <url|file>"
     }
   ],
   "notCovered": [

@@ -1,0 +1,49 @@
+/* motion/scroll-pour — content pours in from the top as its section scrolls
+   into view: each [data-pour] element drops into place (translateY) while a
+   clip-path inset reveals it downward, staggered by data-pour order.
+   recipe.js watches the unclipped [data-pour-group] containers (a fully
+   clipped element reports zero intersection, so the clip lives on the
+   children and the observer never clips) and adds .is-in once per group.
+   Every animated declaration sits inside prefers-reduced-motion:
+   no-preference AND behind the html[data-scroll-fx] opt-in, which recipe.js
+   only sets when the observer exists and reduce is off — a reduced-motion
+   user, an older browser or a failed script gets the finished, fully
+   visible page with zero durations. Transitions arm after the ready frame
+   (double rAF in recipe.js), so opt-in never flashes. */
+
+:root {
+  --motion-duration-slow: 520ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* easeOutQuart */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opt-in hidden state: snaps in (not yet transitioned) when recipe.js
+     sets data-scroll-fx, before the observer arms. */
+  html[data-scroll-fx] [data-pour-group] [data-pour] {
+    opacity: 0;
+    transform: translateY(-28px);
+    clip-path: inset(0 0 100% 0);
+  }
+
+  /* Compositor-friendly properties only; armed after the ready frame. */
+  html[data-scroll-fx][data-fx-ready] [data-pour-group] [data-pour] {
+    transition:
+      opacity var(--motion-duration-slow) var(--motion-ease-out),
+      transform var(--motion-duration-slow) var(--motion-ease-out),
+      clip-path var(--motion-duration-slow) var(--motion-ease-out);
+  }
+
+  html[data-scroll-fx] [data-pour-group].is-in [data-pour] {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+
+  /* One stagger step per order attribute, up to 7. */
+  html[data-scroll-fx] [data-pour-group].is-in [data-pour="2"] { transition-delay: 70ms; }
+  html[data-scroll-fx] [data-pour-group].is-in [data-pour="3"] { transition-delay: 140ms; }
+  html[data-scroll-fx] [data-pour-group].is-in [data-pour="4"] { transition-delay: 210ms; }
+  html[data-scroll-fx] [data-pour-group].is-in [data-pour="5"] { transition-delay: 280ms; }
+  html[data-scroll-fx] [data-pour-group].is-in [data-pour="6"] { transition-delay: 350ms; }
+  html[data-scroll-fx] [data-pour-group].is-in [data-pour="7"] { transition-delay: 420ms; }
+}

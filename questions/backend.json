@@ -1,0 +1,155 @@
+{
+  "domain": "backend",
+  "questions": [
+    {
+      "id": "purpose-behind-scenes",
+      "topic": "purpose",
+      "question": "What job does the site's behind-the-scenes part do?",
+      "options": [
+        "Take bookings or appointments",
+        "Sell things and take payments",
+        "Collect enquiries into one place",
+        "Sign people in and keep their records"
+      ],
+      "default": "Collect enquiries into one place",
+      "sets": "brief.purpose",
+      "batch": 1,
+      "domains": ["backend"]
+    },
+    {
+      "id": "audience-who-uses-it",
+      "topic": "audience",
+      "question": "Who ends up using what gets built here?",
+      "options": [
+        "Visitors filling in forms themselves",
+        "You or your team reading what came in",
+        "Staff managing stock or bookings daily",
+        "Other software reading it automatically"
+      ],
+      "default": "Visitors filling in forms themselves",
+      "sets": "brief.audience",
+      "batch": 1,
+      "domains": ["backend"]
+    },
+    {
+      "id": "success-proves-it-works",
+      "topic": "success",
+      "question": "What would prove the behind-the-scenes part is working?",
+      "options": [
+        "Nothing gets lost or missed anymore",
+        "The team saves hours every week",
+        "Customers can self-serve without phoning",
+        "Questions get answered without a spreadsheet"
+      ],
+      "default": "Nothing gets lost or missed anymore",
+      "sets": "brief.success_criterion",
+      "batch": 1,
+      "domains": ["backend", "ops"]
+    },
+    {
+      "id": "integrations-outside-services",
+      "topic": "integrations",
+      "question": "Which outside services need to be connected?",
+      "options": [
+        "None — keep it self-contained",
+        "Email, so enquiries reach an inbox",
+        "Payments, such as Stripe or PayPal",
+        "A booking or calendar tool already in use"
+      ],
+      "default": "Email, so enquiries reach an inbox",
+      "sets": "brief.integrations",
+      "batch": 2,
+      "domains": ["backend"]
+    },
+    {
+      "id": "scale-activity-level",
+      "topic": "scale",
+      "question": "Roughly how much activity should it handle at launch?",
+      "options": [
+        "A trickle — a few enquiries a week",
+        "Steady — a handful a day",
+        "Busy — dozens a day at peak times",
+        "Spiky — quiet most days, storms on some"
+      ],
+      "default": "Steady — a handful a day",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["backend", "ops"]
+    },
+    {
+      "id": "constraints-build-around",
+      "topic": "constraints",
+      "question": "What should we build around rather than change?",
+      "options": [
+        "The tools the team already uses",
+        "A budget that cannot stretch",
+        "Data that must not move anywhere",
+        "A live site that keeps running throughout"
+      ],
+      "default": "The tools the team already uses",
+      "sets": "brief.constraints",
+      "batch": 2,
+      "domains": ["backend", "ops", "process"]
+    },
+    {
+      "id": "deadline-working-version",
+      "topic": "deadline",
+      "question": "When does a working version need to exist?",
+      "options": [
+        "No fixed date — right is better than soon",
+        "Within a month",
+        "Tied to a launch date or event",
+        "In stages, most important part first"
+      ],
+      "default": "No fixed date — right is better than soon",
+      "sets": "brief.deadline",
+      "batch": 2,
+      "domains": ["backend", "ops", "process"]
+    },
+    {
+      "id": "industry-behind-the-site",
+      "topic": "industry",
+      "question": "What kind of business or service does the site run for?",
+      "options": [
+        "A shop selling things",
+        "A local service taking bookings",
+        "A publisher sharing writing or media",
+        "A team running an internal tool"
+      ],
+      "default": "A local service taking bookings",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["backend"]
+    },
+    {
+      "id": "tone-when-it-fails",
+      "topic": "tone",
+      "question": "When the site has to say something went wrong, how should it sound?",
+      "options": [
+        "Plain and factual, no blame",
+        "Warm and reassuring, with a next step",
+        "Short and technical, for a trained audience",
+        "Light-hearted, but never about the failure itself"
+      ],
+      "default": "Plain and factual, no blame",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["backend"]
+    },
+    {
+      "id": "must-keep-behaviour",
+      "topic": "must_keep",
+      "question": "What working behaviour must survive the work untouched?",
+      "options": [
+        "The way customers check out or pay",
+        "Existing links and bookmarks keep working",
+        "The emails and notifications people expect",
+        "Nothing — this part can be rebuilt"
+      ],
+      "default": "Existing links and bookmarks keep working",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["backend"]
+    }
+  ]
+}

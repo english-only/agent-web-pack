@@ -1,0 +1,20 @@
+{
+  "id": "section/pricing",
+  "type": "section",
+  "title": "Pricing — plans as a comparison table",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents the squeezed comparison table that overflows a 390px phone (the table scrolls in its own labelled, focusable region instead) and filler cells repeated across plans that fail the honesty gate. Prices live in a real table a screen reader navigates row by row.",
+  "verify": "node scripts/test-sections.mjs",
+  "files": [
+    "blueprint.html",
+    "section.json",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md",
+    "../sections.css"
+  ],
+  "cost": 8935
+}

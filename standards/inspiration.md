@@ -42,11 +42,20 @@ doesn't fit" — preserves everything and fixes the named defect. *Redesign* —
 looks generic" — replaces the look, and a change nobody can see at a glance is not a redesign.
 Refinement that splits the difference is the failure mode.
 
-**Policy.** `taste-engine` asks one style question and stops. A person present gets asked. In a
-non-interactive run, this pack grants the authorisation the engine requires: choose a provisional,
-reversible style, name it, and continue. The authority is ours, not the engine's — its `SKILL.md`
-permits an autonomous default but does not create one. Do not fabricate an answer, and do not
-stall.
+**Policy. Discovery overrule (SPEC §5) — narrow and recorded.** The engine asks one style
+question and its own `.agents/skills/taste-engine/references/discovery.md` says "do not ask broad questionnaires". For
+build and redesign this pack overrules that deliberately: the weak-model runs assumed an
+audience, a tone and a purpose and designed for none of them, which is a measured reason,
+not a stylistic one. The overrule keeps the engine's shape — its style question remains the
+first question, up to three pack topic questions follow it in one batch, and the interactive
+total never exceeds seven; only a genuinely ambiguous greenfield build escalates to the
+two-batch ceiling of ten. The banks, schema and gate live in `questions/`,
+`schemas/question.json` and `scripts/discover-lint.mjs`, and the procedure in
+`standards/discovery.md` — the engine's text and this rule do not silently disagree. In a
+non-interactive run, this pack still grants the authorisation the engine requires: choose a
+provisional, reversible style, name it, and continue. The authority is ours, not the
+engine's — its `SKILL.md` permits an autonomous default but does not create one. Do not
+fabricate an answer, and do not stall.
 
 **Policy.** Content is checked before the style question, not after it. The engine's sequence
 puts copy at step six; its own anti-slop reference says content comes before ornament. We follow
@@ -92,12 +101,27 @@ pairs.
 
 **Agent-accessible (an MCP, so the agent can search rather than guess).**
 
-INSPO — a curated archive of production sites with design notes, over MCP. Our default
-recommendation. Free.
+**Verified 2026-12-09 and 2026-12-17 (licence + existence checked, not just search results).**
 
-A1 Gallery — curated real sites with structured metadata over MCP. The alternative.
+designtaste (ethanplusai/designtaste, MIT code, 266★) — the default. A remote MCP at
+`designtaste.wtf/api/mcp/` (9 tools: browse, search, find_similar, random) over its own curated
+gallery, no API key, plus an agent skill whose helper extracts **measured** type, scale and spacing
+values from an anchor site into `BRAND.md`. Measured values, not screenshots; its MIT covers code
+and docs only, screenshots stay the property of the sites shown.
 
-Made Good Designs — a free public MCP over a large inspiration archive. Optional third.
+awwwards-mcp (`INSANE0777/Awwwards-mcp`, MIT code, 1.2k★, active, 42 tools) — the alternative with
+a caveat we accept and repeat: it scrapes awwwards.com, its own docs call the trademark and legal
+gate "unresolved", and several tools are labelled non-commercial. Install it only on request, and
+never point it at work being published under this pack.
+
+design-inspiration-mcp (notsointresting, MIT) — **avoid.** One commit ever, 10 stars, and it
+scrapes eight platforms including Mobbin, a paid product. Existence is not quality.
+
+Made Good Designs (`madegooddesigns.com/inspiration/mcp`, free, no key, includes CC0 content) —
+the cleanest legal position of the set; optional third.
+
+INSPO and A1 Gallery remain fine if already installed; they were our earlier defaults and nothing
+here revokes them.
 
 **Human-browsable (use only if the person is driving).**
 

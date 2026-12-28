@@ -1,0 +1,20 @@
+{
+  "id": "motion/scroll-sunset",
+  "type": "motion",
+  "title": "Sunset (gradient sky and content parallax driven by scroll progress)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Implements the scroll-driven gradient without the usual background-position repaint: an oversized gradient layer (240% of the section) slides on translate3d — the compositor-friendly equivalent — with a 56px counter-drift on content for parallax, both written by one rAF-throttled scroll handler under the reduced-motion-gated html[data-scroll-fx] opt-in. The static fallback is the gradient filling the section, content still, zero durations. The demo is tall enough to actually exercise the range on desktop.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/scroll-effects/sunset",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 9374
+}

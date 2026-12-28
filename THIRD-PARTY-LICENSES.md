@@ -66,6 +66,20 @@ licences are permissive and both require the notice to travel. The full notice i
 The input commit at the time of fetching was `882ebd6716abef9a46d8ef5fb12e82009d6cee2e`. The file
 is generated, so it cannot be pinned by commit; pin the input commit and the file hash instead.
 
+## ReadyVibe skills — Apache License 2.0
+
+`content-trust` and `launch-verification` are vendored whole from
+`moh-obaida/ReadyVibe-Skills` (commit `9dce960`). Upstream licences the repository under the
+**Apache License 2.0** and ships a `NOTICE`, both of which travel with each copy:
+
+    ReadyVibe-Skills
+    Copyright 2026 ReadyVibe contributors
+
+The full Apache 2.0 text is each skill's own `LICENSE` file; the upstream `NOTICE` is shipped
+unmodified beside it. Upstream adds one caveat that travels with the work: statutes,
+regulations and regulator guidance are not copied or relicensed upstream — skills point to
+official sources rather than restating them. Nothing in the vendored copies changes that.
+
 ## Fixture template
 
 `fixtures/generic-landing` clones `spacemadev/Free-blue-star-tailwind-landing-page-template` at

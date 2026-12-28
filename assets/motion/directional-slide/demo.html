@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trip log controls — popovers that slide from their trigger’s side</title>
+  <meta name="description" content="Menus and popovers that enter from the side the interaction came from: a left trigger slides its panel in from the left, a right trigger from the right.">
+  <link rel="stylesheet" href="recipe.css">
+  <script type="module" src="recipe.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 26rem; margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2rem; color: #4a5464; }
+    .stage { position: relative; padding: 3.25rem 0 1rem; }
+    .stage-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    button[data-slide-trigger] {
+      min-height: 44px;
+      padding: 0.625rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      color: #1c2330;
+      background: #ffffff;
+      border: 1px solid #d5d0c4;
+      border-radius: 8px;
+    }
+    button[data-slide-trigger]:focus-visible,
+    .slide-panel button:focus-visible {
+      outline: 2px solid #9a4a26;
+      outline-offset: 2px;
+    }
+    .slide-panel h2 { font-size: 1rem; margin: 0 0 0.5rem; }
+    .slide-panel ul { list-style: none; margin: 0; padding: 0; }
+    .slide-panel li { margin: 0 0 0.25rem; }
+    .slide-panel li:last-child { margin: 0; }
+    .slide-panel button {
+      width: 100%;
+      text-align: left;
+      min-height: 40px;
+      padding: 0.5rem 0.625rem;
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      border-radius: 4px;
+    }
+    .slide-panel button:hover { background: #f1efe9; }
+    footer { margin-top: 2.5rem; font-size: 0.875rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Trip log controls</h1>
+    <p class="intro">Both popovers open from the side their trigger sits on: press <strong>Filters</strong> (left edge) and the panel enters from the left; press <strong>Sort</strong> (right edge) and it enters from the right. Close with Escape or an outside click.</p>
+
+    <div class="stage">
+      <div class="stage-bar">
+        <button type="button" data-slide-trigger aria-expanded="false" aria-controls="panel-filters">Filters ▾</button>
+        <button type="button" data-slide-trigger aria-expanded="false" aria-controls="panel-sort">Sort ▾</button>
+      </div>
+
+      <div class="slide-panel" data-slide-from="left" id="panel-filters" aria-label="Filters">
+        <h2>Filters</h2>
+        <ul>
+          <li><button type="button">Completed hikes</button></li>
+          <li><button type="button">Unlogged trails</button></li>
+          <li><button type="button">Within 10 miles</button></li>
+        </ul>
+      </div>
+
+      <div class="slide-panel" data-slide-from="right" id="panel-sort" aria-label="Sort">
+        <h2>Sort</h2>
+        <ul>
+          <li><button type="button">Newest first</button></li>
+          <li><button type="button">Longest route</button></li>
+          <li><button type="button">Nearest trailhead</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>Demo content — Waymark is a trail logbook for weekend walkers. Panels close on Escape and on any click outside them.</footer>
+  </main>
+</body>
+</html>

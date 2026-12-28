@@ -1,0 +1,30 @@
+{
+  "id": "section/footer",
+  "title": "Footer",
+  "slots": [
+    { "name": "heading-id", "required": true, "example": "footer-title" },
+    { "name": "name", "required": true, "example": "Ledgerline" },
+    { "name": "nav-label", "required": true, "example": "Footer" },
+    { "name": "link-1-label", "required": true, "example": "Features" },
+    { "name": "link-1-href", "required": true, "example": "/features" },
+    { "name": "link-2-label", "required": true, "example": "Pricing" },
+    { "name": "link-2-href", "required": true, "example": "/pricing" },
+    { "name": "link-3-label", "required": true, "example": "Changelog" },
+    { "name": "link-3-href", "required": true, "example": "/changelog" },
+    { "name": "link-4-label", "required": true, "example": "Support" },
+    { "name": "link-4-href", "required": true, "example": "/support" },
+    { "name": "link-5-label", "required": true, "example": "Status" },
+    { "name": "link-5-href", "required": true, "example": "/status" },
+    { "name": "contact-line", "required": false, "example": "Questions welcome:" },
+    { "name": "contact-href", "required": false, "example": "mailto:hello@ledgerline.example" },
+    { "name": "contact-label", "required": false, "example": "hello@ledgerline.example" },
+    { "name": "legal", "required": true, "example": "© 2026 Ledgerline. Sample content for the footer blueprint, not a real business." }
+  ],
+  "tokens": [
+    "colors.ink", "colors.ink-muted", "colors.surface",
+    "typography.body-md",
+    "spacing.lg", "spacing.xl", "motion.state-change"
+  ],
+  "when": "Every page needs the same closing band: one labelled nav of real links, contact details a person can actually use, and a legal line — nothing else.",
+  "when_not": "No sitemap dump of thirty links, no newsletter form (that is section/cta), no social widgets, and never a second contentinfo landmark on one page."
+}

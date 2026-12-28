@@ -1,0 +1,19 @@
+{
+  "id": "buttons/ghost-to-solid",
+  "type": "buttons",
+  "title": "Ghost to solid (transparent ghost fills to accent, text flips)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the ghost-button hover whose text crosses an unreadable mid-tone during the fill: colour changes only between two pre-computed pairs (accent on white and white on accent, both 5.54:1), the focus ring is deliberately distinct from the hover fill, and reduced-motion users get the same states with zero durations.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/ghost-to-solid",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css"
+  ],
+  "cost": 5062
+}

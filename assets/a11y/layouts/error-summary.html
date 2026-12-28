@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  Pattern 2 — error summary
+  WCAG 2.2 AA: 3.3.1 Error Identification, 2.4.3 Focus Order, 2.4.7 Focus Visible.
+  Adapted with attribution from the GOV.UK Design System error summary (MIT,
+  Crown copyright); structure only, no GOV.UK code redistributed.
+
+  The rule: when a submit fails, the FIRST thing focus moves to is a summary
+  box that (a) announces itself — role="alert" — (b) names every failing field
+  in text, each linking to the field, and (c) takes focus via tabindex="-1".
+  A red border alone tells screen-reader and keyboard users nothing; focus
+  that stays on the submit button leaves them at the end of a dead form.
+
+  The live script below is the demo harness. In a server-rendered app the
+  summary is rendered on load with the same markup: role="alert" fires when
+  the element first appears or its content changes.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Error summary pattern</title>
+<style>
+  .error-summary { border: 4px solid #b42318; padding: 16px 24px; margin-bottom: 24px; }
+  .error-summary[hidden] { display: none; }
+  .error-summary h2 { margin: 0 0 8px; font-size: 20px; }
+  .error-summary a { color: #b42318; }
+  .field { margin-bottom: 20px; }
+  .error-message { display: block; color: #b42318; font-weight: 600; margin-top: 4px; }
+  .field.invalid input { border-color: #b42318; }
+  input { font: inherit; padding: 10px 12px; border: 2px solid #6b7280; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <!-- Rendered or injected on submit failure. tabindex="-1" makes the box
+       focusable so the script can move focus to it. -->
+  <div class="error-summary" role="alert" tabindex="-1" hidden>
+    <h2 id="error-summary-title">There is a problem</h2>
+    <ul id="error-summary-list"></ul>
+  </div>
+
+  <form id="booking" novalidate>
+    <div class="field">
+      <label for="full-name">Full name</label>
+      <span class="error-message" id="full-name-error"></span>
+      <input id="full-name" name="fullName" type="text" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="email">Email address</label>
+      <span class="error-message" id="email-error"></span>
+      <input id="email" name="email" type="email" autocomplete="email">
+    </div>
+    <button type="submit">Confirm booking</button>
+  </form>
+
+<script>
+  // Server-style validation, kept dumb on purpose: the point is the summary
+  // wiring, not the validation rules.
+  const summary = document.querySelector('.error-summary');
+  const list = document.getElementById('error-summary-list');
+
+  document.getElementById('booking').addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const errors = [];
+    const name = document.getElementById('full-name');
+    const email = document.getElementById('email');
+    if (!name.value.trim()) errors.push([name, 'full-name-error', 'Enter your full name']);
+    if (!email.value.trim()) errors.push([email, 'email-error', 'Enter an email address']);
+
+    // Reset every field first: one validation pass is one source of truth.
+    document.querySelectorAll('.field').forEach((f) => {
+      f.classList.remove('invalid');
+      f.querySelector('input').removeAttribute('aria-invalid');
+      f.querySelector('.error-message').textContent = '';
+    });
+
+    if (errors.length === 0) { summary.hidden = true; return; }
+
+    list.textContent = '';
+    for (const [field, messageId, message] of errors) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + field.id;             // link to the failing field
+      a.textContent = message;
+      li.append(a);
+      list.append(li);
+
+      field.closest('.field').classList.add('invalid');
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', messageId); // error text tied to the field
+      document.getElementById(messageId).textContent = message;
+    }
+
+    summary.hidden = false;
+    summary.focus();                       // focus moves to the summary, not the button
+  });
+</script>
+</body>
+</html>

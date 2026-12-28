@@ -4,75 +4,32 @@ Unresolved decisions, roughly in priority order. When one is answered, move it t
 `DECISIONS.md` with the reasoning. A question that disappears from here and never lands in the
 ledger is lost work.
 
-1. **How is "compare against best-in-class references" operationalised?** Still self-grading as
-   written. Needs: who evaluates, the reference set per capability, gap severity, and the
-   threshold that blocks. *(Progress note 2026-11-19: open since 2026-11-14 with no movement —
-   recorded here so the staleness is stated, not implied. The strong-model engine run passed
-   every measurable check without this being operationalised, which narrows the gap to the
-   judgement half — who evaluates and against what set — not the measurement.)*
+---
 
-2. **Install-time mode.** Is the lean / guided split approved, and which ships by default? See
-   proposed rows P1 and P2 in the ledger.
+## Answered (moved to DECISIONS.md)
 
-3. **Weak-model validation.** Partial evidence, 2026-11-18 (free OpenCode models, recorded in
-   `tests/results/`). **Repair held:** `flint-40b-free` loaded `fix-mobile-layout` and the
-   responsive standard, fixed overflow/tap targets/mobile body size and changed 1% of the screen
-   (right for a repair), but left pre-existing type-scale failures the instruments still flag.
-   **Redesign routed but didn't carry honesty or completion.** `glm-5.3-flash-free` named the
-   placeholder problem and declared a provisional Swiss/Editorial direction, then restyled to 37%
-   while keeping "John Doe" and 22 thresholds broken before a quota cut. `flint-40b-free` ran to
-   completion (43 min, EXIT 0) but produced a 32% tidy-up, kept "John Doe"/"Awesome Project", left 15
-   placeholder/SEO thresholds broken, claimed "verified" by scoping copy out, and also loaded the
-   globally installed `design-taste-frontend` instead of staying on the vendored default. The open
-   part is no longer "did it load the map?" but "can a weak model enforce content-honesty and a
-   finish-to-green claim, and stay on the vendored engine, without a stronger model watching?"
+| # | Question | Decision | DECISIONS row |
+|---|----------|----------|---------------|
+| 1 | How is "compare against best-in-class references" operationalised? | Pack's own measured output is the baseline; owner weighs references, low-hassle | 87 |
+| 2 | Install-time mode (lean vs guided) — approved, which default? | Owner chooses at install; both explained briefly | 88 |
+| 3 | Weak-model validation — can a weak model enforce content-honesty and finish-to-green? | Clear examples + rulesets; weak model judges, strong + weak update dynamically | 89 |
+| 4 | Style question in non-interactive run — guess or refuse? | Guess and declare (provisional), state assumptions up front and at end | 100 |
+| 5 | INP is unmeasured — add interaction script or keep saying unmeasured? | Add an interaction script to `scripts/perf.mjs` | 90 |
+| 6 | Replace `visual-polish`, `fix-mobile-layout`, `wire-a-form` with upstream? | Yes, replace when a permissive upstream appears | 91 |
+| 7 | Real-world fixtures — add one real page per route? | Yes, when a good one turns up | 92 |
+| 8 | Fixture node_modules divergence — drop CI install or run locally too? | Drop CI install; correct fixture README | 93 |
+| 9 | Design-reference MCP — optional-permanent or install by default? | Optional-permanent; none installed by default | 94 |
+| 9b | Pre-existing-failure scoping — instrument-level diff label? | Yes, label each failing threshold pre-existing / introduced | 95 |
+| 10 | Interrupted-run marker — write INCOMPLETE marker? | Yes, write a marker when a run ends without a measured done-claim | 96 |
+| 11 | Over-built SMTP note — scored row or observed note? | Score over-building as a scored row | 97 |
+| 11b | Progressive disclosure for context budget — implement now? | Yes; summary first, fetch body on demand | 98 |
+| 12 | Fabrication detectors beyond instrument's reach — which first? | Decided by agent considering multiple factors (spelled-out numbers, split text, CSS content, JSON-LD aggregateRating) | 101 |
+| 13 | Scope checker vocabulary — machine-readable ledger format? | Yes; decision markers reference a ledger path + row | 99 |
 
-4. **The style question in a non-interactive run.** The engine asks which direction to take; the
-   pack authorises a provisional choice. That is a guess. The completed strong-model run passed
-   every measurable check, but an earlier direction produced twelve type sizes the guardrail had
-   to reject. Whether the right answer is "guess and declare" or "refuse and ask" is still open.
+---
 
-5. **INP is unmeasured.** LCP, CLS and TTFB are measured by `scripts/perf.mjs`; INP needs real
-   interaction. Either add an interaction script or keep saying it is unmeasured.
+## Still open
 
-6. **Our three remaining skills.** `visual-polish`, `fix-mobile-layout` and `wire-a-form` are
-   authorless in the sense that no permissive upstream states those policies. If one appears —
-   especially for mobile repair — they should be replaced the way `seo` and `accessibility` were.
+None. All 15 open questions from the original list have been answered and moved to `DECISIONS.md` (rows 87–101).
 
-7. **Real-world fixtures.** The landing fixture is borrowed and real; the mobile and form fixtures
-   are written here. Worth adding one real page per route when a good one turns up.
-
-8. **Fixture node_modules divergence (from the final review, 2026-11-19).** The raw template's
-   `index.html` links a Swiper stylesheet from its own local `node_modules`; CI installs it
-   (`verify.yml`) but a local `.work/blue-star` has no `node_modules`, so CI's self-test measures a
-   page with Swiper CSS
-   while the recorded before-state and every local run measure without it. Fix: drop the CI
-   install, or run it locally too, and correct the fixture README sentence. Also confirm CI
-   `verify:full` is green on the current master, and fold in the repair-route band coverage
-   (10/35/60 wording) and the README 35–60 band wording from the same review.
-
-9. **Design-reference MCP.** INSPO and its alternatives are researched and mentioned in
-   `standards/inspiration.md`, but no route installs or recommends one by default. Optional may be
-   the right permanent answer.
-
-9. **Pre-existing-failure scoping.** From the flint mobile repair run
-   (`tests/results/weak-model-mobile-flint-2026-11-18.md`): "measure conflates pre-existing type
-   design with the reported defect", and the pack gives a repair agent no scope-of-fix boundary —
-   the repair was correct yet the page still exits 1 on type-scale failures it always had, and
-   nothing records which failures were pre-existing so the agent can cite them as out of scope.
-   Proposed mechanism: the protocol already records the before-state; an instrument-level diff of
-   before/after measure output would label each failing threshold "pre-existing" or "introduced",
-   letting a repair scope its done-claim with authority rather than prose.
-
-10. **Interrupted-run marker.** From the glm redesign run
-    (`tests/results/weak-model-redesign-glm-2026-11-18.md`): "Partial runs leave no incomplete/
-    do-not-trust marker" — the quota cut the run mid-edit and the page reads as a plausible
-    restyle with 22 broken thresholds. Proposed mechanism: a convention the agent writes whenever
-    a run ends without a measured done-claim (e.g. an `INCOMPLETE` marker in the working
-    directory), so a consumer can distinguish "finished and measured" from "abandoned mid-stream".
-
-11. **The over-built SMTP note.** From `fixtures/dead-form/RESULTS.md`: the winning run hand-rolled
-    a Node SMTP server, roughly 250 lines, for a fixture with no backend — a `karpathy-guidelines`
-    violation recorded as a note with no consequence. Open: whether the scoring rubric should treat
-    over-building as a scored row (and what weight it carries against a correct outcome) or keep it
-    as an observed note.
+If new open questions arise, add them here in priority order.

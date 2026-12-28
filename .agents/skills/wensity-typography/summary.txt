@@ -1,0 +1,1 @@
+Use when picking fonts, fixing type scale, line height, or text readability.

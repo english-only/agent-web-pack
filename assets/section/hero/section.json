@@ -1,0 +1,21 @@
+{
+  "id": "section/hero",
+  "title": "Hero",
+  "slots": [
+    { "name": "heading-id", "required": true, "example": "hero-title" },
+    { "name": "kicker", "required": false, "example": "Bookkeeping for two-person studios" },
+    { "name": "headline", "required": true, "example": "Close your books in an evening, not a weekend" },
+    { "name": "lead", "required": true, "example": "Ledgerline pulls your bank feeds, sorts every line and flags the odd ones, so month-end is a short review instead of a reconstruction." },
+    { "name": "primary-label", "required": true, "example": "Start the 30-day trial" },
+    { "name": "primary-href", "required": true, "example": "/trial" },
+    { "name": "secondary-label", "required": false, "example": "See pricing" },
+    { "name": "secondary-href", "required": false, "example": "#pricing" }
+  ],
+  "tokens": [
+    "colors.accent", "colors.accent-ink", "colors.ink-muted", "colors.surface",
+    "typography.headline-lg", "typography.body-md", "typography.label-caps",
+    "spacing.md", "spacing.lg", "spacing.xl", "rounded.sm", "motion.state-change"
+  ],
+  "when": "A page needs an opening band that names the audience, states the product in one sentence, and points at exactly one primary action before anything else loads.",
+  "when_not": "Never two heroes on one page, and never mid-page as a promo strip — that is what section/cta is for. No forms, no columns, no testimonials here."
+}

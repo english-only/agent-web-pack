@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing questions — accordion that grows to its content</title>
+  <meta name="description" content="An accordion where the panel transitions a 0fr to 1fr grid row, so it always grows to exactly the height of its content.">
+  <link rel="stylesheet" href="recipe.css">
+  <script type="module" src="recipe.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 26rem; margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2rem; color: #4a5464; }
+    .acc { border-bottom: 1px solid #dcd8cf; }
+    .acc-trigger .marker { font-size: 1.25rem; line-height: 1; color: #9a4a26; }
+    .acc-item.is-open .acc-trigger .marker { transform: rotate(45deg); }
+    footer { margin-top: 3rem; font-size: 0.875rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Billing questions</h1>
+    <p class="intro">Each panel grows to exactly the height of its own content — the + marker turns as the row opens.</p>
+
+    <div class="acc">
+      <div class="acc-item" data-acc-item>
+        <h3><button type="button" class="acc-trigger" data-acc-trigger aria-expanded="false" aria-controls="acc-refunds">Do you refund partial months? <span class="marker" aria-hidden="true">+</span></button></h3>
+        <div class="acc-panel" id="acc-refunds">
+          <div class="acc-inner">
+            <div class="acc-body">
+              <p>Yes. Cancel in the last week of a billing period and we credit the unused days against next month, pro-rated to the day.</p>
+              <p>Credits appear on the invoice within one working day of cancellation.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" data-acc-item>
+        <h3><button type="button" class="acc-trigger" data-acc-trigger aria-expanded="false" aria-controls="acc-vat">Do prices include VAT? <span class="marker" aria-hidden="true">+</span></button></h3>
+        <div class="acc-panel" id="acc-vat">
+          <div class="acc-inner">
+            <div class="acc-body">
+              <p>Prices are shown without VAT and it is added at checkout based on your billing country. UK and EU businesses with a valid VAT number are invoiced at 0% under reverse charge.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="acc-item" data-acc-item>
+        <h3><button type="button" class="acc-trigger" data-acc-trigger aria-expanded="false" aria-controls="acc-seats">Can we add a seat mid-month? <span class="marker" aria-hidden="true">+</span></button></h3>
+        <div class="acc-panel" id="acc-seats">
+          <div class="acc-inner">
+            <div class="acc-body">
+              <p>Any time. We charge the remaining days of the current period only, so a seat added on the 20th bills for a third of the month. Removing a seat takes effect at the next renewal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>Demo content — Waymark billing FAQ. Open two panels at once: each still grows to its own content height.</footer>
+  </main>
+</body>
+</html>

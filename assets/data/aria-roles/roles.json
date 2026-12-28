@@ -1,0 +1,27 @@
+{
+  "source": {
+    "spec": "WAI-ARIA 1.2, section 5.4 Role Definitions",
+    "url": "https://www.w3.org/TR/wai-aria-1.2/#role_definitions",
+    "version": "W3C Recommendation 6 June 2017, WAI-ARIA 1.2 working draft data as of the 2026-12-07 extract",
+    "upstreamPackage": {
+      "name": "aria-query",
+      "maintainer": "A11yance",
+      "url": "https://github.com/A11yance/aria-query",
+      "commit": "c151dafa6ab17143479e5aeaa0826a3d657cc5be",
+      "licence": "Apache-2.0"
+    },
+    "note": "Roles extracted verbatim from the spec's Characteristics tables (Is Abstract, Superclass Role) for each role section. No fields are inferred; a role absent here must be looked up in the spec, not guessed."
+  },
+  "roles": {
+    "button": { "abstract": false, "superClass": ["command"] },
+    "link": { "abstract": false, "superClass": ["command"] },
+    "checkbox": { "abstract": false, "superClass": ["input"] },
+    "radio": { "abstract": false, "superClass": ["input"] },
+    "switch": { "abstract": false, "superClass": ["checkbox"] },
+    "textbox": { "abstract": false, "superClass": ["input"] },
+    "searchbox": { "abstract": false, "superClass": ["textbox"] },
+    "slider": { "abstract": false, "superClass": ["input", "range"] },
+    "option": { "abstract": false, "superClass": ["input"] },
+    "tab": { "abstract": false, "superClass": ["sectionhead", "widget"] }
+  }
+}

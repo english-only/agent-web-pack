@@ -1,0 +1,433 @@
+/* --------------------------------------------------------------------
+   sections.css — shared stylesheet for the six section blueprints
+   (hero, features, pricing, proof, cta, footer) in assets/section/.
+
+   Every value hangs off a custom property. A theme (assets/theme/ or a
+   project's DESIGN.md tokens) overrides the --colors-*, --spacing-*,
+   --rounded-* and --motion-* names and every section follows; anything
+   may also override the --sg-* shorthand directly. Defaults follow the
+   pack's Worked Example tokens, which pass 4.5:1 on every text pair.
+
+   No fonts are loaded, no images are referenced, no JavaScript ships.
+   Motion is limited to 120 ms state-change transitions inside
+   prefers-reduced-motion: no-preference. Tap targets are >= 44 px.
+   -------------------------------------------------------------------- */
+
+:root {
+  --sg-ink: var(--colors-ink, #1a1c1e);
+  --sg-ink-muted: var(--colors-ink-muted, #5c6370);
+  --sg-surface: var(--colors-surface, #f7f5f2);
+  --sg-accent: var(--colors-accent, #b8422e);
+  --sg-accent-ink: var(--colors-accent-ink, #ffffff);
+  --sg-border: color-mix(in srgb, var(--sg-ink) 14%, transparent);
+  --sg-radius: var(--rounded-sm, 4px);
+  --sg-radius-lg: var(--rounded-md, 8px);
+  --sg-space-sm: var(--spacing-sm, 8px);
+  --sg-space-md: var(--spacing-md, 16px);
+  --sg-space-lg: var(--spacing-lg, 32px);
+  --sg-band: clamp(3rem, 1.5rem + 6vw, var(--spacing-xl, 4rem));
+  --sg-container: 70rem;
+  --sg-measure: 36rem; /* ~65–75 characters of body copy */
+  --sg-ease: var(--motion-state-change-timingFunction, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* --- shared chrome ------------------------------------------------- */
+
+.sg-band {
+  padding-block: var(--sg-band);
+  background: var(--sg-surface);
+}
+
+/* The one accent band: the call to action. Nothing else wears the accent
+   as a background, so the primary action stays obvious. */
+.sg-band--accent {
+  background: var(--sg-accent);
+  color: var(--sg-accent-ink);
+}
+
+.sg-container {
+  max-width: var(--sg-container);
+  margin-inline: auto;
+  padding-inline: var(--sg-space-md);
+}
+
+.sg-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- type (four sizes: 12 / 16 / 20 / 28+44) ------------------------ */
+
+.sg-display,
+.sg-title,
+.sg-kicker {
+  margin: 0 0 var(--sg-space-md);
+}
+
+.sg-display {
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.sg-title {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.sg-kicker {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sg-ink-muted);
+}
+
+.sg-band--accent .sg-kicker {
+  color: inherit;
+}
+
+.sg-lead {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--sg-ink-muted);
+  max-width: var(--sg-measure);
+  margin: 0 0 var(--sg-space-lg);
+}
+
+.sg-band--accent .sg-lead {
+  color: var(--sg-accent-ink);
+}
+
+/* --- actions -------------------------------------------------------- */
+
+.sg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sg-space-md);
+}
+
+.sg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-radius: var(--sg-radius);
+  background: var(--sg-accent);
+  color: var(--sg-accent-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* Ghost is the secondary action: same weight class, quieter fill. */
+.sg-btn--ghost {
+  background: transparent;
+  color: var(--sg-accent);
+  border: 1px solid currentColor;
+}
+
+.sg-btn:hover {
+  background: color-mix(in srgb, var(--sg-accent) 88%, #000);
+}
+
+.sg-btn--ghost:hover {
+  background: color-mix(in srgb, var(--sg-accent) 8%, transparent);
+}
+
+.sg-band--accent .sg-btn {
+  background: var(--sg-accent-ink);
+  color: var(--sg-accent);
+}
+
+.sg-band--accent .sg-btn--ghost {
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+/* --- features / cards ----------------------------------------------- */
+
+.sg-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Two readable columns at desktop, one at phone: every card stays wide
+   enough to hold 45–75 characters per line. */
+.sg-grid {
+  display: grid;
+  gap: var(--sg-space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+}
+
+.sg-card {
+  background: #ffffff;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius-lg);
+  padding: var(--sg-space-lg);
+}
+
+/* The card title takes the level the page outline needs; the style is the
+   same at any level, so a section heading demoted to h2 keeps its cards. */
+.sg-card :is(h1, h2, h3, h4) {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 var(--sg-space-sm);
+}
+
+.sg-card p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* --- pricing table --------------------------------------------------- */
+
+/* Scroll container, not a squeezed table: the page never overflows on a
+   phone; the table scrolls inside its own region. */
+.sg-tablewrap {
+  overflow-x: auto;
+}
+
+.sg-table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.sg-table caption {
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--sg-ink-muted);
+  padding-bottom: var(--sg-space-sm);
+}
+
+.sg-table th,
+.sg-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--sg-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sg-table thead th,
+.sg-table tbody th {
+  font-weight: 600;
+}
+
+.sg-price {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* --- proof / quotes --------------------------------------------------- */
+
+.sg-quote {
+  margin: 0;
+}
+
+.sg-quote blockquote {
+  margin: 0;
+}
+
+.sg-quote blockquote p {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: var(--sg-measure);
+  margin: 0 0 var(--sg-space-md);
+}
+
+/* Quotes read in one column: a 20px line needs its full measure, and the
+   citation belongs under the quote it cites, not beside a stranger's. */
+.sg-quotes {
+  grid-template-columns: 1fr;
+}
+
+.sg-cite {
+  font-style: normal;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--sg-ink-muted);
+  margin: 0;
+}
+
+.sg-cite cite {
+  font-style: normal;
+}
+
+/* --- forms ------------------------------------------------------------ */
+
+.sg-form {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sg-space-sm);
+  max-width: 24rem;
+}
+
+.sg-form label {
+  font-weight: 600;
+}
+
+.sg-input {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  color: var(--sg-ink);
+  background: #ffffff;
+  border: 1px solid var(--sg-border);
+  border-radius: var(--sg-radius);
+}
+
+.sg-form .sg-btn {
+  margin-top: var(--sg-space-sm);
+  align-self: flex-start;
+}
+
+.sg-fineprint {
+  margin: var(--sg-space-lg) 0 0;
+  max-width: var(--sg-measure);
+}
+
+/* Small print is a <small> inside a 16px paragraph: the reading size stays
+   the page's body size; only the citation line recedes. */
+.sg-fineprint small {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--sg-ink-muted);
+}
+
+.sg-band--accent .sg-fineprint small {
+  color: var(--sg-accent-ink);
+}
+
+/* --- footer ------------------------------------------------------------- */
+
+.sg-footer-grid {
+  display: grid;
+  gap: var(--sg-space-lg);
+  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+/* Stacked, padded links: every footer target is >= 44 px tall, which is
+   also what makes a long footer list scannable on a phone. */
+.sg-footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sg-footer-links a {
+  display: block;
+  padding: 0.625rem 0;
+  color: var(--sg-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sg-footer-links a:hover {
+  color: var(--sg-accent);
+}
+
+.sg-footer-contact {
+  font-style: normal;
+  line-height: 1.6;
+  color: var(--sg-ink-muted);
+}
+
+/* The contact email is a padded block target, same as the nav links. */
+.sg-footer-contact a {
+  display: block;
+  padding: 0.625rem 0;
+  color: var(--sg-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sg-footer-contact a:hover {
+  color: var(--sg-accent);
+}
+
+.sg-prose {
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: var(--sg-measure);
+  margin: 0 0 var(--sg-space-md);
+}
+
+.sg-legal {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--sg-ink-muted);
+  margin: var(--sg-space-lg) 0 0;
+}
+
+/* --- demo footer note (blueprint demos only, not a section) ------------ */
+
+.sg-note {
+  padding-block: 1.5rem;
+  padding-inline: var(--sg-space-md);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--sg-ink-muted);
+  background: #ffffff;
+}
+
+.sg-note p {
+  max-width: var(--sg-measure);
+  margin: 0;
+}
+
+/* --- focus and motion ---------------------------------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--sg-accent);
+  outline-offset: 2px;
+}
+
+.sg-band--accent :focus-visible {
+  outline-color: var(--sg-accent-ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sg-btn,
+  .sg-footer-links a,
+  .sg-input {
+    transition:
+      background-color 120ms var(--sg-ease),
+      border-color 120ms var(--sg-ease),
+      color 120ms var(--sg-ease);
+  }
+}
+
+/* Mobile floor: labels that are paragraphs on a phone read at 16px. On desktop a 12px
+   kicker or table caption is a label, which is why the floor is width-scoped and the
+   desktop values stand. */
+@media (max-width: 480px) {
+  .sg-kicker,
+  .sg-table caption,
+  .sg-cite {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}

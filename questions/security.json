@@ -1,0 +1,155 @@
+{
+  "domain": "security",
+  "questions": [
+    {
+      "id": "purpose-what-to-protect",
+      "topic": "purpose",
+      "question": "What does this site hold that most needs protecting?",
+      "options": [
+        "Card and payment details",
+        "Personal details about customers",
+        "Logins to an admin area",
+        "Nothing sensitive — it is public material"
+      ],
+      "default": "Personal details about customers",
+      "sets": "brief.purpose",
+      "batch": 1,
+      "domains": ["security"]
+    },
+    {
+      "id": "audience-allowed-in",
+      "topic": "audience",
+      "question": "Who should be able to get in, and to what?",
+      "options": [
+        "Only us, the owners, everywhere",
+        "Customers with their own accounts",
+        "Staff with different levels of access",
+        "Everyone — there is nothing to lock"
+      ],
+      "default": "Customers with their own accounts",
+      "sets": "brief.audience",
+      "batch": 1,
+      "domains": ["security"]
+    },
+    {
+      "id": "success-safe-enough",
+      "topic": "success",
+      "question": "What would make you confident the site is safe enough?",
+      "options": [
+        "A clean check with nothing left unexplained",
+        "A year with no incident to investigate",
+        "We can prove who changed what, and when",
+        "We stopped collecting what we don't need"
+      ],
+      "default": "A clean check with nothing left unexplained",
+      "sets": "brief.success_criterion",
+      "batch": 1,
+      "domains": ["security"]
+    },
+    {
+      "id": "constraints-rules-to-honour",
+      "topic": "constraints",
+      "question": "What rules or promises does the site have to honour?",
+      "options": [
+        "Country or state privacy rules",
+        "Card-industry rules for taking payments",
+        "A client's or insurer's own checklist",
+        "None that we know of yet"
+      ],
+      "default": "Country or state privacy rules",
+      "sets": "brief.constraints",
+      "batch": 2,
+      "domains": ["security", "ops"]
+    },
+    {
+      "id": "must-keep-protection",
+      "topic": "must_keep",
+      "question": "What existing protection must carry over untouched?",
+      "options": [
+        "The current logins and passwords",
+        "How backups are made today",
+        "Who can reach the admin area",
+        "Nothing — this part can be rebuilt"
+      ],
+      "default": "Nothing — this part can be rebuilt",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["security"]
+    },
+    {
+      "id": "deadline-gap-urgency",
+      "topic": "deadline",
+      "question": "How urgent is closing the known gaps?",
+      "options": [
+        "Before anything else ships",
+        "Alongside the redesign",
+        "Within the next quarter",
+        "Highest risks first, rest can wait"
+      ],
+      "default": "Highest risks first, rest can wait",
+      "sets": "brief.deadline",
+      "batch": 2,
+      "domains": ["security", "ops"]
+    },
+    {
+      "id": "industry-who-we-are",
+      "topic": "industry",
+      "question": "What kind of organisation is the site speaking for?",
+      "options": [
+        "A small local business",
+        "An online shop taking payments",
+        "A professional firm holding client records",
+        "A community site with many members"
+      ],
+      "default": "A small local business",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["security"]
+    },
+    {
+      "id": "tone-when-refusing",
+      "topic": "tone",
+      "question": "How should the site sound when it has to refuse someone?",
+      "options": [
+        "Neutral and brief, owing no explanation",
+        "Clear about what happened and what to try",
+        "Formal, so it stands as a record",
+        "Friendly, like a doorman turning someone away"
+      ],
+      "default": "Clear about what happened and what to try",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["security"]
+    },
+    {
+      "id": "scale-blast-radius",
+      "topic": "scale",
+      "question": "How many people could be affected if something leaked?",
+      "options": [
+        "A handful of contacts",
+        "Hundreds of customers",
+        "Thousands, across several countries",
+        "Hard to count — accounts spread by word of mouth"
+      ],
+      "default": "Hundreds of customers",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["security"]
+    },
+    {
+      "id": "integrations-trusted-hands",
+      "topic": "integrations",
+      "question": "Which outside services will the site hand data to?",
+      "options": [
+        "A payment provider only",
+        "Email and newsletter tools",
+        "Sign-in through Google or similar",
+        "None — everything stays on the site"
+      ],
+      "default": "A payment provider only",
+      "sets": "brief.integrations",
+      "batch": 2,
+      "domains": ["security"]
+    }
+  ]
+}

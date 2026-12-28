@@ -1,0 +1,19 @@
+{
+  "id": "animation/library-recipes",
+  "type": "motion",
+  "title": "Animation library recipes",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents choosing the wrong animation library \u2014 or animating at all when CSS suffices: a fade that gets a 2.4MB dependency, a library install with no reduced-motion branch, or hand-rolled scope/gesture code written against an invented API. The decision rule (CSS \u2192 Motion \u2192 Anime.js \u2192 GSAP on request) and both recipes are verified against the real v5/v15 APIs, so an agent cannot ship plausible-but-wrong calls like an unnamed mediaQueries key or a press handler without its release cleanup.",
+  "verify": "node scripts/test-animation.mjs assets/animation/library-recipes",
+  "files": [
+    "recipes/anime-scope-counter.js",
+    "recipes/motion-press-feedback.js",
+    "README.md",
+    "LICENSE-NOTICE.md",
+    "demo.html"
+  ],
+  "cost": 15724
+}

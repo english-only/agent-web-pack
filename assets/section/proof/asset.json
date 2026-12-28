@@ -1,0 +1,20 @@
+{
+  "id": "section/proof",
+  "type": "section",
+  "title": "Proof — testimonial slots, placeholders by design",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents fabricated testimonials: every quote slot ships as labelled placeholder text demanding a real, permissioned quote, quotes and citations are blockquote plus cite a screen reader reads correctly, and the honesty gate fails any invented name or repeated filler.",
+  "verify": "node scripts/test-sections.mjs",
+  "files": [
+    "blueprint.html",
+    "section.json",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md",
+    "../sections.css"
+  ],
+  "cost": 7160
+}

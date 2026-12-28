@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline signups chart demo — Apache ECharts targeted import</title>
+  <meta name="description" content="Demo of the chart/echarts line recipe: an accessible Apache ECharts line chart with a data-table fallback and reduced-motion support.">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1.25rem 4rem;
+      font: 16px/1.6 Inter, system-ui, sans-serif;
+      color: #0F172A;
+      background: #F8FAFC;
+    }
+    .page { max-width: 44rem; margin: 0 auto; }
+    h1 { font-size: 1.5rem; line-height: 1.3; margin: 0 0 0.25rem; }
+    .intro { margin: 0 0 1.5rem; color: #475569; }
+    figure { margin: 0 0 2rem; }
+    .chart { width: 100%; height: 380px; }
+    .chart[aria-busy="true"] { min-height: 380px; }
+    figcaption { font-size: 0.875rem; color: #475569; margin: 0.5rem 0 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.875rem; margin-top: 0.75rem; }
+    caption { text-align: left; font-size: 0.875rem; color: #475569; padding-bottom: 0.5rem; }
+    th, td { text-align: left; padding: 0.375rem 0.5rem; border-bottom: 1px solid #E2E8F0; }
+    th[scope="col"] { font-weight: 600; color: #0F172A; }
+    td.num, th[scope="row"] + td { text-align: right; font-variant-numeric: tabular-nums; }
+    tfoot td { font-weight: 600; }
+    footer { margin-top: 2rem; font-size: 0.875rem; color: #475569; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Ledgerline signups, 2026</h1>
+    <p class="intro">Demo of the <code>chart/echarts</code> line recipe: Apache ECharts loaded with targeted imports only, an accessible description via <code>aria</code>, and a real data table as the fallback.</p>
+
+    <figure>
+      <figcaption>New signups per month, January–December 2026, rendered with Apache ECharts. The table below carries the same data.</figcaption>
+      <div id="signup-chart" class="chart" role="img" aria-label="Line chart of new signups per month, 2026" aria-busy="true"></div>
+      <table>
+        <caption>Monthly signups, 2026</caption>
+        <thead>
+          <tr><th scope="col">Month</th><th scope="col">New signups</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Jan</th><td class="num">412</td></tr>
+          <tr><th scope="row">Feb</th><td class="num">438</td></tr>
+          <tr><th scope="row">Mar</th><td class="num">401</td></tr>
+          <tr><th scope="row">Apr</th><td class="num">470</td></tr>
+          <tr><th scope="row">May</th><td class="num">515</td></tr>
+          <tr><th scope="row">Jun</th><td class="num">556</td></tr>
+          <tr><th scope="row">Jul</th><td class="num">540</td></tr>
+          <tr><th scope="row">Aug</th><td class="num">612</td></tr>
+          <tr><th scope="row">Sep</th><td class="num">668</td></tr>
+          <tr><th scope="row">Oct</th><td class="num">715</td></tr>
+          <tr><th scope="row">Nov</th><td class="num">762</td></tr>
+          <tr><th scope="row">Dec</th><td class="num">834</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">Total</th><td class="num">6,923</td></tr>
+        </tfoot>
+      </table>
+    </figure>
+
+    <footer>
+      Demo content — the product name and figures are placeholders. The chart loads
+      Apache ECharts 6.1.0 from this repo's <code>node_modules</code> via an importmap
+      (<code>npm i echarts@6.1.0</code> in the repo root, served over http — ES modules
+      do not resolve from <code>file://</code>). The demo is the only consumer of the
+      CDN-free local path; the recipes themselves call the npm package.
+    </footer>
+  </main>
+
+  <!-- Demo-only shim: zrender's node-oriented ESM build reads process.env.NODE_ENV
+       unguarded, and bundlers define it at build time. In a bundler — the real use
+       of these recipes — no shim is needed. -->
+  <script>
+    if (typeof window.process === 'undefined') {
+      window.process = { env: { NODE_ENV: 'production' } };
+    }
+  </script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "echarts/core": "../../../node_modules/echarts/core.js",
+      "echarts/charts": "../../../node_modules/echarts/charts.js",
+      "echarts/components": "../../../node_modules/echarts/components.js",
+      "echarts/renderers": "../../../node_modules/echarts/renderers.js",
+      "zrender/": "../../../node_modules/zrender/",
+      "tslib": "../../../node_modules/tslib/tslib.es6.js"
+    }
+  }
+  </script>
+
+  <script type="module">
+    // Targeted import pattern — the same registration the recipes/README.md documents.
+    import { init, use } from 'echarts/core';
+    import { LineChart } from 'echarts/charts';
+    import {
+      TitleComponent,
+      TooltipComponent,
+      GridComponent,
+      AriaComponent
+    } from 'echarts/components';
+    import { CanvasRenderer } from 'echarts/renderers';
+
+    use([LineChart, TitleComponent, TooltipComponent, GridComponent, AriaComponent, CanvasRenderer]);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const option = {
+      title: {
+        text: 'Ledgerline: new signups by month, 2026',
+        left: 0,
+        top: 0,
+        textStyle: { color: '#0F172A', fontSize: 16, fontWeight: 600, fontFamily: 'Inter, system-ui, sans-serif' }
+      },
+      aria: { enabled: true },
+      textStyle: { color: '#475569', fontFamily: 'Inter, system-ui, sans-serif' },
+      animation: !reducedMotion,
+      tooltip: {
+        trigger: 'axis',
+        valueFormatter: (value) => Number(value).toLocaleString('en-US'),
+        backgroundColor: '#FFFFFF',
+        borderColor: '#E2E8F0',
+        textStyle: { color: '#0F172A' }
+      },
+      grid: { left: 8, right: 16, top: 56, bottom: 8, containLabel: true },
+      xAxis: {
+        type: 'category',
+        name: 'Month',
+        data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        axisLine: { lineStyle: { color: '#E2E8F0' } },
+        axisTick: { show: false },
+        axisLabel: { color: '#475569' }
+      },
+      yAxis: {
+        type: 'value',
+        name: 'New signups',
+        nameTextStyle: { color: '#475569', align: 'left' },
+        axisLabel: { color: '#475569' },
+        splitLine: { lineStyle: { color: '#E2E8F0' } }
+      },
+      series: [{
+        name: 'New signups',
+        type: 'line',
+        smooth: true,
+        symbol: 'circle',
+        symbolSize: 6,
+        lineStyle: { color: '#2563EB', width: 3 },
+        itemStyle: { color: '#2563EB' },
+        areaStyle: { color: 'rgba(37, 99, 235, 0.08)' },
+        data: [412, 438, 401, 470, 515, 556, 540, 612, 668, 715, 762, 834]
+      }]
+    };
+
+    const container = document.getElementById('signup-chart');
+    try {
+      const chart = init(container, null, { renderer: 'canvas' });
+      chart.setOption(option);
+      container.removeAttribute('aria-busy');
+      // The table fallback stays in the DOM: it is the source of truth, not a
+      // progressive-enhancement extra. Nothing to remove on success.
+    } catch (error) {
+      // Honest failure: surface the error, keep the table.
+      container.removeAttribute('aria-busy');
+      const note = document.createElement('p');
+      note.textContent = 'The chart could not be rendered' +
+        (error && error.message ? ': ' + error.message : '.') +
+        ' The table below carries the same data.';
+      container.replaceWith(note);
+    }
+  </script>
+</body>
+</html>

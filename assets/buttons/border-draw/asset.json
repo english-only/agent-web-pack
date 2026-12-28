@@ -1,0 +1,19 @@
+{
+  "id": "buttons/border-draw",
+  "type": "buttons",
+  "title": "Border draw (border draws itself from two opposite corners)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the single-pseudo border reveal that only covers two edges and the ad-hoc hover frame that fights the button's own border \u2014 the draw is two absolutely positioned pseudos with box-sizing border-box growing width/height from opposite corners, the resting state is a plain text button, and every duration sits inside the reduced-motion block.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/border-draw",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css"
+  ],
+  "cost": 5836
+}

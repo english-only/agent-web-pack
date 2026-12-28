@@ -1,0 +1,46 @@
+/* motion/reveal-up — staggered entrance for content already in the viewport
+   on load (hero copy, changelog lists). Not a scroll-trigger: no JavaScript,
+   no IntersectionObserver. Every declaration that moves anything sits inside
+   the reduced-motion block, so under prefers-reduced-motion: reduce this
+   stylesheet animates nothing at all — computed durations are all 0s. */
+
+:root {
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 280ms;
+  --motion-duration-slow: 480ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* easeOutQuart: fast start, long settle */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opt-in per element: <h1 data-reveal>. */
+  [data-reveal] {
+    animation: motion-reveal-up var(--motion-duration-slow) var(--motion-ease-out) both;
+  }
+
+  /* Group form: children of <ol data-reveal-group> stagger automatically. */
+  [data-reveal-group] > * {
+    animation: motion-reveal-up var(--motion-duration-slow) var(--motion-ease-out) both;
+  }
+
+  /* One stagger step per sibling, up to 8; later children share the last step.
+     60ms steps keep the whole group inside ~1s so nothing waits on ceremony. */
+  [data-reveal-group] > *:nth-child(2) { animation-delay: 60ms; }
+  [data-reveal-group] > *:nth-child(3) { animation-delay: 120ms; }
+  [data-reveal-group] > *:nth-child(4) { animation-delay: 180ms; }
+  [data-reveal-group] > *:nth-child(5) { animation-delay: 240ms; }
+  [data-reveal-group] > *:nth-child(6) { animation-delay: 300ms; }
+  [data-reveal-group] > *:nth-child(7) { animation-delay: 360ms; }
+  [data-reveal-group] > *:nth-child(8) { animation-delay: 420ms; }
+  [data-reveal-group] > *:nth-child(n + 9) { animation-delay: 480ms; }
+
+  @keyframes motion-reveal-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>State kit demo — four states for list, table, form and card</title>
+  <meta name="description" content="A live demo of the state kit: switch a list, table, form and card between loading, empty, error and success states.">
+  <link rel="stylesheet" href="states.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 3rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    main { max-width: 40rem; margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    .intro { padding: 0 0 2.5rem; }
+    .intro p { margin: 0; color: #4a5464; }
+    .demo-block { padding: 0 0 2.5rem; }
+    h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+    .st-switch { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+    .st-switch-btn {
+      min-height: 2.75rem;
+      padding: 0.5rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      color: #1c2330;
+      background: #ffffff;
+      border: 1px solid #8a847a;
+      border-radius: 0.375rem;
+      cursor: pointer;
+    }
+    .st-switch-btn[aria-pressed='true'] {
+      color: #ffffff;
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+    .st-switch-btn:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 2px; }
+    .st-state table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .st-state th, .st-state td { padding: 0.5rem 0.75rem; border-bottom: 1px solid #dcd8cf; text-align: left; }
+    .st-state th { font-weight: 600; }
+    .st-tablewrap { overflow-x: auto; }
+    footer { padding: 1.5rem 0 0; border-top: 1px solid #dcd8cf; color: #4a5464; }
+    footer p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>State kit</h1>
+      <p>Use the buttons to move each surface between its four states.</p>
+    </header>
+
+    <section class="demo-block" data-container="list" aria-busy="true">
+      <h2>Invoices</h2>
+      <div class="st-switch" role="group" aria-label="Invoice list state">
+        <button type="button" class="st-switch-btn" data-go="loading" aria-pressed="true">Loading</button>
+        <button type="button" class="st-switch-btn" data-go="empty" aria-pressed="false">Empty</button>
+        <button type="button" class="st-switch-btn" data-go="error" aria-pressed="false">Error</button>
+        <button type="button" class="st-switch-btn" data-go="success" aria-pressed="false">Success</button>
+      </div>
+
+      <div class="st-state" data-state="loading">
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading invoices…</span>
+          <span class="st-skeleton st-skeleton--title"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w80"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w60"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w40"></span>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="empty" hidden>
+        <div class="st-empty" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+            <path d="M3 13h5l2 3h4l2-3h5"/>
+          </svg>
+          <p class="st-title">No invoices yet</p>
+          <p class="st-hint">Create your first invoice to start tracking what you're owed.</p>
+          <div class="st-actions">
+            <button type="button" class="st-btn st-btn--primary" data-act="success">New invoice</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="error" hidden>
+        <div class="st-error" role="alert">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7.5v5.5"/>
+            <path d="M12 16.5h.01"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Couldn't load invoices</p>
+            <p class="st-hint">We couldn't load your invoices. Check your connection, then retry.</p>
+            <div class="st-actions">
+              <button type="button" class="st-btn st-btn--danger" data-act="success">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="success" hidden>
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Invoices loaded</p>
+            <p class="st-hint">New ones appear at the top as they're issued.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-block" data-container="table">
+      <h2>Timesheets</h2>
+      <div class="st-switch" role="group" aria-label="Timesheets state">
+        <button type="button" class="st-switch-btn" data-go="loading" aria-pressed="false">Loading</button>
+        <button type="button" class="st-switch-btn" data-go="empty" aria-pressed="false">Empty</button>
+        <button type="button" class="st-switch-btn" data-go="error" aria-pressed="false">Error</button>
+        <button type="button" class="st-switch-btn" data-go="success" aria-pressed="true">Success</button>
+      </div>
+
+      <div class="st-state" data-state="loading" hidden>
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading timesheets…</span>
+          <div class="st-tablewrap">
+            <table>
+              <thead>
+                <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w80"></span></td>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w60"></span></td>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w60"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w60"></span></td>
+                  <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="empty" hidden>
+        <div class="st-tablewrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="3">
+                  <div class="st-empty" role="status">
+                    <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+                      <path d="M3 13h5l2 3h4l2-3h5"/>
+                    </svg>
+                    <p class="st-title">No timesheets in December</p>
+                    <p class="st-hint">Log your first entry and it will show up here.</p>
+                    <div class="st-actions">
+                      <button type="button" class="st-btn st-btn--primary" data-act="success">Log time</button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="error" hidden>
+        <div class="st-tablewrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td colspan="3">
+                  <div class="st-error" role="alert">
+                    <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M12 7.5v5.5"/>
+                      <path d="M12 16.5h.01"/>
+                    </svg>
+                    <div class="st-body">
+                      <p class="st-title">Couldn't load timesheets</p>
+                      <p class="st-hint">We couldn't load your timesheets. Check your connection, then retry.</p>
+                      <div class="st-actions">
+                        <button type="button" class="st-btn st-btn--danger" data-act="success">Try again</button>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="success">
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Timesheets loaded</p>
+            <p class="st-hint">2 entries for December are showing.</p>
+          </div>
+        </div>
+        <div class="st-tablewrap">
+          <table>
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Mon 15 Dec</td><td>Brand page</td><td>3.5 h</td></tr>
+              <tr><td>Tue 16 Dec</td><td>Client call notes</td><td>1 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-block" data-container="form">
+      <h2>New client</h2>
+      <div class="st-switch" role="group" aria-label="New client form state">
+        <button type="button" class="st-switch-btn" data-go="loading" aria-pressed="false">Loading</button>
+        <button type="button" class="st-switch-btn" data-go="empty" aria-pressed="false">Empty</button>
+        <button type="button" class="st-switch-btn" data-go="error" aria-pressed="true">Error</button>
+        <button type="button" class="st-switch-btn" data-go="success" aria-pressed="false">Success</button>
+      </div>
+
+      <div class="st-state" data-state="loading" hidden>
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading your saved draft…</span>
+          <span class="st-skeleton st-skeleton--title"></span>
+          <span class="st-skeleton st-skeleton--block"></span>
+          <span class="st-skeleton st-skeleton--block"></span>
+          <span class="st-skeleton st-skeleton--btn"></span>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="empty" hidden>
+        <div class="st-empty" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+            <path d="M3 13h5l2 3h4l2-3h5"/>
+          </svg>
+          <p class="st-title">No saved draft yet</p>
+          <p class="st-hint">Everything you type is kept as you go.</p>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="error">
+        <div class="st-error" role="alert">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7.5v5.5"/>
+            <path d="M12 16.5h.01"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">The draft didn't save</p>
+            <p class="st-hint">Your entries are still on the page — try again.</p>
+            <div class="st-actions">
+              <button type="button" class="st-btn st-btn--danger" data-act="success">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="success" hidden>
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Client saved</p>
+            <p class="st-hint">Add another client or head back to the list.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-block" data-container="card">
+      <h2>Payment method</h2>
+      <div class="st-switch" role="group" aria-label="Payment method state">
+        <button type="button" class="st-switch-btn" data-go="loading" aria-pressed="false">Loading</button>
+        <button type="button" class="st-switch-btn" data-go="empty" aria-pressed="true">Empty</button>
+        <button type="button" class="st-switch-btn" data-go="error" aria-pressed="false">Error</button>
+        <button type="button" class="st-switch-btn" data-go="success" aria-pressed="false">Success</button>
+      </div>
+
+      <div class="st-state" data-state="loading" hidden>
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading payment methods…</span>
+          <span class="st-skeleton st-skeleton--title"></span>
+          <span class="st-skeleton st-skeleton--block"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w60"></span>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="empty">
+        <div class="st-empty" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+            <path d="M3 13h5l2 3h4l2-3h5"/>
+          </svg>
+          <p class="st-title">No payment method on file</p>
+          <p class="st-hint">Add a card to start billing.</p>
+          <div class="st-actions">
+            <button type="button" class="st-btn st-btn--primary" data-act="success">Add card</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="error" hidden>
+        <div class="st-error" role="alert">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7.5v5.5"/>
+            <path d="M12 16.5h.01"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">That card couldn't be verified</p>
+            <p class="st-hint">Check the number and expiry, then try again.</p>
+            <div class="st-actions">
+              <button type="button" class="st-btn st-btn--danger" data-act="success">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="st-state" data-state="success" hidden>
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Card saved</p>
+            <p class="st-hint">The next invoice bills to it automatically.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-block">
+      <h2>Disabled</h2>
+      <p>A disabled control keeps readable ink — no fading to grey.</p>
+      <div class="st-field">
+        <label class="st-label" for="st-api-key">API key</label>
+        <input class="st-input" id="st-api-key" type="text" disabled placeholder="Unlocks when billing resumes">
+      </div>
+      <div class="st-actions">
+        <button type="button" class="st-btn" disabled>Save changes</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Demo page — the copy is sample UI text, not real product data.</p>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('[data-container]').forEach(function (root) {
+      var panels = Array.prototype.slice.call(root.querySelectorAll('.st-state'));
+      var triggers = Array.prototype.slice.call(root.querySelectorAll('.st-switch-btn'));
+      var set = function (name) {
+        panels.forEach(function (panel) { panel.hidden = panel.dataset.state !== name; });
+        triggers.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.go === name));
+        });
+        root.setAttribute('aria-busy', String(name === 'loading'));
+      };
+      triggers.forEach(function (btn) {
+        btn.addEventListener('click', function () { set(btn.dataset.go); });
+      });
+      // Action and retry buttons simulate the request: a stretch of loading,
+      // then the state the request resolves to.
+      Array.prototype.slice.call(root.querySelectorAll('[data-act]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          set('loading');
+          window.setTimeout(function () { set(btn.dataset.act); }, 900);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-web-pack/schemas/question.json",
+  "title": "Discovery question (SPEC §5)",
+  "description": "One question from a per-domain discovery bank (questions/<domain>.json). scripts/discover-lint.mjs compiles this schema with Ajv draft 2020-12 and validates every question before applying the quality rules the schema cannot express (default ∈ options, no yes/no wording, per-batch topic uniqueness, sets lands in the DESIGN.md template, ≤10 questions per domain).",
+  "type": "object",
+  "required": ["id", "topic", "question", "options", "default", "sets", "batch", "domains"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "Stable slug, unique within its bank, e.g. purpose-primary-action",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "topic": {
+      "description": "The fixed topic coverage (SPEC §5). Coverage is fixed; wording is improvised from these topics.",
+      "type": "string",
+      "enum": [
+        "purpose", "audience", "industry", "tone", "scale", "constraints",
+        "content", "success", "pages", "integrations", "must_keep", "deadline"
+      ]
+    },
+    "question": {
+      "description": "The question as asked, ending in '?'. Never a yes/no interrogative (lint-enforced).",
+      "type": "string",
+      "pattern": "\\?$"
+    },
+    "options": {
+      "description": "Exactly four distinct, plausible answers. Never a yes/no pair, never placeholder filler. The agent presents these plus 'you decide'.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "default": {
+      "description": "The answer applied when the person says 'you decide', skips the batch, or the run is non-interactive. Must be one of the options (lint-enforced); the assumption it marks is stated, never silent.",
+      "type": "string"
+    },
+    "sets": {
+      "description": "The DESIGN.md field this answer writes, e.g. brief.purpose. A question whose answer sets nothing is a defect (the utilisation gate), so the field must exist in assets/manifest/design-md/template.md (lint-enforced).",
+      "type": "string",
+      "pattern": "^brief\\.[a-z][a-z_]*$"
+    },
+    "batch": {
+      "description": "1 = brief questions (purpose, audience, industry, tone, success), 2 = execution questions (scale, constraints, content, pages, integrations, must_keep, deadline)",
+      "type": "integer",
+      "enum": [1, 2]
+    },
+    "domains": {
+      "description": "Domain ids the question applies to. Every question in questions/<domain>.json must include that domain.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["frontend", "backend", "security", "ops", "content", "process", "ai-ui"]
+      }
+    }
+  }
+}

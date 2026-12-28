@@ -1,0 +1,25 @@
+{
+  "id": "section/cta",
+  "title": "Call to action",
+  "slots": [
+    { "name": "heading-id", "required": true, "example": "cta-title" },
+    { "name": "heading", "required": true, "example": "See Ledgerline on your own numbers" },
+    { "name": "lead", "required": false, "example": "A 20-minute walkthrough with your own sample ledger loaded. Leave your email and we send back two slots; no card and no charge." },
+    { "name": "action", "required": true, "example": "/api/demo-request" },
+    { "name": "field-id", "required": true, "example": "cta-email" },
+    { "name": "field-label", "required": true, "example": "Email address" },
+    { "name": "field-name", "required": true, "example": "email" },
+    { "name": "field-type", "required": true, "example": "email" },
+    { "name": "autocomplete", "required": true, "example": "email" },
+    { "name": "submit-label", "required": true, "example": "Book a 20-minute demo" },
+    { "name": "reassurance", "required": false, "example": "We reply from a person, not a sequence, and never share the address. Unsubscribe with one click." }
+  ],
+  "tokens": [
+    "colors.accent", "colors.accent-ink",
+    "typography.body-md",
+    "spacing.sm", "spacing.md", "spacing.lg", "spacing.xl", "rounded.sm",
+    "motion.state-change"
+  ],
+  "when": "A page has said its piece and needs one last, obvious step: a single field and a verb-phrased submit inside the one accent band on the page.",
+  "when_not": "Not for more than one field or a consent checkbox (that is a real form page), never twice on one page, and never without a wired endpoint — a form that posts nowhere is a dead control."
+}

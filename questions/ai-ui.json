@@ -1,0 +1,155 @@
+{
+  "domain": "ai-ui",
+  "questions": [
+    {
+      "id": "purpose-ai-job",
+      "topic": "purpose",
+      "question": "What should the AI part do for the person using it?",
+      "options": [
+        "Answer questions about the business",
+        "Draft things a person would otherwise write",
+        "Find things among a lot of material",
+        "Carry a repetitive job from start to finish"
+      ],
+      "default": "Answer questions about the business",
+      "sets": "brief.purpose",
+      "batch": 1,
+      "domains": ["ai-ui"]
+    },
+    {
+      "id": "audience-who-talks-to-it",
+      "topic": "audience",
+      "question": "Who talks to it, and how often?",
+      "options": [
+        "First-time visitors, usually once",
+        "Staff using it all day",
+        "Customers returning every week",
+        "A mixed crowd, unpredictable"
+      ],
+      "default": "First-time visitors, usually once",
+      "sets": "brief.audience",
+      "batch": 1,
+      "domains": ["ai-ui"]
+    },
+    {
+      "id": "industry-voice-register",
+      "topic": "industry",
+      "question": "What register should its voice have?",
+      "options": [
+        "A capable assistant — brief and useful",
+        "A knowledgeable specialist — measured and sourced",
+        "A friendly guide — plain and encouraging",
+        "A quiet tool — speaks only when it has something"
+      ],
+      "default": "A capable assistant — brief and useful",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["ai-ui", "content"]
+    },
+    {
+      "id": "success-earns-its-place",
+      "topic": "success",
+      "question": "What would prove the AI part earns its place?",
+      "options": [
+        "People finish their task without giving up",
+        "Answers are right more often than not",
+        "It absorbs the boring volume nobody wants",
+        "Support load drops measurably"
+      ],
+      "default": "Answers are right more often than not",
+      "sets": "brief.success_criterion",
+      "batch": 1,
+      "domains": ["ai-ui"]
+    },
+    {
+      "id": "constraints-never-do",
+      "topic": "constraints",
+      "question": "What must the AI part never do?",
+      "options": [
+        "Invent facts, prices or policies",
+        "Speak for the company without review",
+        "Reach data beyond its own job",
+        "Keep people talking when it is stuck"
+      ],
+      "default": "Invent facts, prices or policies",
+      "sets": "brief.constraints",
+      "batch": 2,
+      "domains": ["ai-ui"]
+    },
+    {
+      "id": "integrations-connected",
+      "topic": "integrations",
+      "question": "What does it need connected to be useful?",
+      "options": [
+        "Nothing — it works from the site's own pages",
+        "The product or service catalogue",
+        "The team's documents and notes",
+        "A live feed such as orders or bookings"
+      ],
+      "default": "Nothing — it works from the site's own pages",
+      "sets": "brief.integrations",
+      "batch": 2,
+      "domains": ["ai-ui", "backend"]
+    },
+    {
+      "id": "scale-first-usage",
+      "topic": "scale",
+      "question": "How much use should it be built for at first?",
+      "options": [
+        "Curiosity traffic — a few conversations a day",
+        "Regular use by a known group",
+        "Every visitor, all day",
+        "Quiet now, scaled once it proves itself"
+      ],
+      "default": "Curiosity traffic — a few conversations a day",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["ai-ui", "backend", "ops"]
+    },
+    {
+      "id": "must-keep-experience",
+      "topic": "must_keep",
+      "question": "What about the current experience must stay exactly as it is?",
+      "options": [
+        "The human contact path, one click away",
+        "The brand's way of speaking",
+        "Page speed as it stands today",
+        "Nothing — this is free to change things"
+      ],
+      "default": "The human contact path, one click away",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["ai-ui", "frontend"]
+    },
+    {
+      "id": "tone-assistant-voice",
+      "topic": "tone",
+      "question": "How should the AI's voice come across?",
+      "options": [
+        "Warm and conversational",
+        "Crisp and businesslike",
+        "Encouraging, like a good coach",
+        "Barely there — it does the work quietly"
+      ],
+      "default": "Warm and conversational",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["ai-ui"]
+    },
+    {
+      "id": "content-what-it-draws-on",
+      "topic": "content",
+      "question": "What should the AI draw its answers from?",
+      "options": [
+        "The site's own pages and documents",
+        "Live data from our systems",
+        "General knowledge, kept general",
+        "Whatever the visitor types in"
+      ],
+      "default": "The site's own pages and documents",
+      "sets": "brief.content",
+      "batch": 2,
+      "domains": ["ai-ui"]
+    }
+  ]
+}

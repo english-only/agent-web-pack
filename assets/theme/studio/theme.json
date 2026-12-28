@@ -1,0 +1,91 @@
+{
+  "id": "theme/studio",
+  "industry": "Design and production studio — commissioned work sold on the reel.",
+  "personality": [
+    "direct",
+    "typographic",
+    "editorial",
+    "unafraid"
+  ],
+  "colors": {
+    "surface": "#FAFAF8",
+    "surfaceRaised": "#FFFFFF",
+    "ink": "#131313",
+    "inkMuted": "#55555C",
+    "border": "#E4E4E2",
+    "accent": "#D0340E",
+    "accentInk": "#FFFFFF"
+  },
+  "typography": {
+    "display": {
+      "fontFamily": [
+        "Space Grotesk",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "42px",
+      "fontWeight": 700,
+      "lineHeight": 1.05,
+      "letterSpacing": "-1px"
+    },
+    "title": {
+      "fontFamily": [
+        "Space Grotesk",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "20px",
+      "fontWeight": 500,
+      "lineHeight": 1.25,
+      "letterSpacing": "-0.25px"
+    },
+    "body": {
+      "fontFamily": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "16px",
+      "fontWeight": 400,
+      "lineHeight": 1.6,
+      "letterSpacing": "0px"
+    },
+    "meta": {
+      "fontFamily": [
+        "Space Grotesk",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "12px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "1.5px"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "40px",
+    "xl": "80px"
+  },
+  "rounded": {
+    "sm": "0px",
+    "md": "2px",
+    "lg": "4px",
+    "full": "9999px"
+  },
+  "motion": {
+    "fast": {
+      "duration": "100ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "reveal": {
+      "duration": "220ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  },
+  "rationale": "Signal: Design and production studio — commissioned work sold on the reel. calls for tokens that read as direct, typographic, editorial, unafraid — the surfaces stay within one material (off-white), typography pairs a display face with a work face, and exactly one accent does the interactive work. Corners and motion are tuned to the industry's pace, not the platform's default. WCAG AA contrast, computed with the pack's lint formula: ink #131313 on surface #FAFAF8 = 17.78:1; inkMuted #55555C on surface = 7.08:1; ink on surfaceRaised #FFFFFF = 18.58:1; accentInk #FFFFFF on accent #D0340E = 5.02:1 — every pair ≥ 4.5:1."
+}

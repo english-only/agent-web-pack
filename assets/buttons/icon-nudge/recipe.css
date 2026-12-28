@@ -1,0 +1,50 @@
+/* buttons/icon-nudge — hover nudges only the inline SVG icon 4px along the
+   reading direction; the label never moves, so the affordance reads as the
+   icon leaning into the action. The transform sits on the icon alone; the
+   glyph is decorative (aria-hidden) and the label carries the meaning. Under
+   prefers-reduced-motion: reduce this stylesheet animates nothing at all —
+   computed durations are all 0s. */
+
+:root {
+  --motion-duration-fast: 140ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* easeOutQuart */
+}
+
+.btn-nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.75rem 1.25rem;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a; /* on #ffffff: 17.40:1 */
+  background: #ffffff;
+  border: 1px solid #d8d8d4;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-nudge__icon {
+  display: block;
+  color: #0b5fe6; /* icon vs #ffffff: 5.54:1 (non-text ≥3:1) */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-nudge__icon {
+    transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .btn-nudge:hover .btn-nudge__icon {
+    transform: translateX(4px);
+  }
+}
+
+.btn-nudge:focus-visible {
+  outline: 2px solid #0b5fe6; /* vs #ffffff: 5.54:1 */
+  outline-offset: 2px;
+}

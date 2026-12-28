@@ -1,0 +1,3 @@
+# motion/shake-on-error
+
+Points at a field that failed validation: one horizontal shake (400ms, ±6px, damped), triggered by an `is-shaking` class the script adds — with the failure carried by things that never depend on motion. The message is a `role="alert"` paragraph, the border turns, the field takes focus, and `aria-invalid="true"` is set so assistive tech hears the failure with or without the shake. Cost: 1.6 KB CSS, 0.9 KB JS. Reduced motion: the animation block lives inside `prefers-reduced-motion: no-preference`, so reduced users get the full error state — message, border, focus — with zero computed animation time. Wire `setError(false)` to input changes so the state clears as soon as the user fixes the field.

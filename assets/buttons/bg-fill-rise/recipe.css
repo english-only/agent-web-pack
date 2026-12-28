@@ -1,0 +1,62 @@
+/* buttons/bg-fill-rise — hover pours the accent up from the bottom edge while
+   the label colour flips to white through a duplicated label layer: one
+   absolutely positioned pseudo (accent panel + white copy of the label fed by
+   data-text) rises over the resting label, so the resting text never has to
+   cross the fill's mid-tone. The resting label must match data-text. Under
+   prefers-reduced-motion: reduce this stylesheet animates nothing at all —
+   computed durations are all 0s. */
+
+:root {
+  --motion-duration-base: 280ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* easeOutQuart */
+}
+
+.btn-rise {
+  position: relative;
+  overflow: hidden; /* clips the rising panel to the rounded box */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b5fe6; /* on #ffffff: 5.54:1 */
+  background: #ffffff;
+  border: 2px solid #0b5fe6;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-rise::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: inherit;
+  box-sizing: border-box;
+  color: #ffffff; /* white on #0b5fe6: 5.54:1 */
+  background: #0b5fe6;
+  transform: translateY(101%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-rise::after {
+    transition: transform var(--motion-duration-base) var(--motion-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .btn-rise:hover::after {
+    transform: translateY(0);
+  }
+}
+
+.btn-rise:focus-visible {
+  outline: 2px solid #0b5fe6; /* vs #ffffff: 5.54:1 */
+  outline-offset: 2px;
+}

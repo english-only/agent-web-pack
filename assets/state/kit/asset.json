@@ -1,0 +1,14 @@
+{
+  "id": "state/kit",
+  "type": "state",
+  "title": "State kit",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "cost": 40520,
+  "notice": "LICENSE-NOTICE.md",
+  "files": ["states.css", "kit.html", "demo.html", "README.md", "LICENSE-NOTICE.md"],
+  "verify": "node scripts/test-state.mjs",
+  "value": "Prevents the page that only implements the happy path: no loading region, an empty surface that says nothing, an error that is swallowed silently, a success that is never announced. The kit fixes the markup — announced states, retry affordances, next-step empty copy — and test-state.mjs fails when a state or its announcement is missing.",
+  "requires": []
+}

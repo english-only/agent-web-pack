@@ -1,0 +1,3 @@
+# motion/press-scale
+
+Buttons and pressable cards compress to `scale(0.97)` while held (`:active`) and spring back on release: 70ms down, 160ms up on `cubic-bezier(.34,1.56,.64,1)`, so the return overshoots once and settles. Pure CSS — no listeners. Cost: 1.1 KB CSS, 0 JS. Reduced motion: every duration sits inside `prefers-reduced-motion: no-preference`, so reduced users get controls with zero computed transition time — pressing still activates the control, nothing moves. Opt in per element with `data-press`. Keep touch targets at 44px or larger; a scale press is feedback, not a substitute for a real focus ring.

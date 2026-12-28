@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-web-pack/schemas/task-type.schema.json",
+  "title": "Task-type declaration (SPEC §7)",
+  "description": "One task type's quality bar: the categories that are mandatory, the ones that are optional, and the defects most often missed. The gate (scripts/check-task-types.mjs) compiles this schema with Ajv draft 2020-12 and validates every entry in standards/task-types.json.",
+  "type": "object",
+  "required": ["id", "mandatory", "optional", "most_missed", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "description": "One of the eight task types. The prose standard (standards/task-types.md) must mention every id, so prose and data cannot drift apart.",
+      "type": "string",
+      "enum": [
+        "marketing", "portfolio", "docs", "ecommerce",
+        "webapp", "blog", "local-business", "event"
+      ]
+    },
+    "mandatory": {
+      "description": "Category ids that must be applied to every build of this type, in fix-order.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/category" }
+    },
+    "optional": {
+      "description": "Category ids applied only when the brief calls for them (an empty array means nothing is optional: all ten categories are mandatory, as for e-commerce).",
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/category" }
+    },
+    "most_missed": {
+      "description": "The 2–3 defects observed most often on this type of build — the order the agent checks and fixes them in.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "notes": {
+      "description": "Reasoning the prose expands on: what an 'optional' category means here, and any category deliberately left out.",
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "$defs": {
+    "category": {
+      "description": "One of the ten quality categories. The fixed list keeps a renamed category a loud failure in the gate.",
+      "type": "string",
+      "enum": ["art", "layout", "type", "motion", "a11y", "perf", "seo", "security", "trust", "code"]
+    }
+  }
+}

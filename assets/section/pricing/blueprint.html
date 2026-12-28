@@ -1,0 +1,51 @@
+<!-- section/pricing — plans as a real comparison table.
+     The section heading ships as h1 because the blueprint is demonstrated
+     standalone; in a page demote it one level (h2). Plans are columns;
+     attributes are rows. The wrapper scrolls on phones instead of the
+     page overflowing. -->
+<section class="sg-band" aria-labelledby="{{heading-id}}">
+  <div class="sg-container">
+    <h1 id="{{heading-id}}" class="sg-title">{{heading}}</h1>
+    <p class="sg-lead">{{lead}}</p>
+    <section class="sg-tablewrap" aria-label="{{table-label}}" tabindex="0">
+      <table class="sg-table">
+        <caption>{{caption}}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sg-visually-hidden">Attribute</span></th>
+            <th scope="col">{{plan-1-name}}</th>
+            <th scope="col">{{plan-2-name}}</th>
+            <th scope="col">{{plan-3-name}}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Monthly price</th>
+            <td><span class="sg-price">{{plan-1-price}}</span></td>
+            <td><span class="sg-price">{{plan-2-price}}</span></td>
+            <td><span class="sg-price">{{plan-3-price}}</span></td>
+          </tr>
+          <tr>
+            <th scope="row">{{row-2-name}}</th>
+            <td>{{row-2-plan-1}}</td>
+            <td>{{row-2-plan-2}}</td>
+            <td>{{row-2-plan-3}}</td>
+          </tr>
+          <tr>
+            <th scope="row">{{row-3-name}}</th>
+            <td>{{row-3-plan-1}}</td>
+            <td>{{row-3-plan-2}}</td>
+            <td>{{row-3-plan-3}}</td>
+          </tr>
+          <tr>
+            <th scope="row">{{row-4-name}}</th>
+            <td>{{row-4-plan-1}}</td>
+            <td>{{row-4-plan-2}}</td>
+            <td>{{row-4-plan-3}}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <p class="sg-fineprint"><small>{{fineprint}}</small></p>
+  </div>
+</section>

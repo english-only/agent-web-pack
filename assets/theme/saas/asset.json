@@ -1,0 +1,20 @@
+{
+  "id": "theme/saas",
+  "type": "theme",
+  "title": "SaaS / product",
+  "licence": "MIT",
+  "notice": "LICENSE-NOTICE.md",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "verify": "node scripts/test-themes.mjs",
+  "value": "Prevents the default purple gradient for product marketing sites: an agent given a SaaS brief starts from blueprint tokens (cool near-whites, one crisp blue, mono metadata) with lint-verified WCAG AA contrast, instead of generic palette defaults.",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "demo.html",
+    "theme.css",
+    "theme.json",
+    "theme.md"
+  ],
+  "cost": 16085
+}

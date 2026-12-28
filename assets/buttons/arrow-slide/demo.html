@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline — invoices that chase themselves</title>
+  <meta name="description" content="Ledgerline sends, reminds and reconciles invoices for two-person studios, so the money conversation happens without you.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 3rem 1.25rem;
+      box-sizing: border-box;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .card {
+      max-width: 24rem;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 1.75rem;
+      border: 1px solid #dcd8cf;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgb(28 35 48 / 0.06);
+    }
+    h1 { font-size: 1.75rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    .sub { margin: 0 0 1.5rem; color: #4a5464; }
+    .fineprint { margin: 1.25rem 0 0; font-size: 0.875rem; color: #4d4d4d; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Invoices that chase themselves</h1>
+    <p class="sub">Ledgerline sends, reminds and reconciles, so the money conversation happens without you in it.</p>
+
+    <button class="btn-arrow" type="button">
+      <span class="btn-arrow__label">Get the late-payment guide</span>
+      <span class="btn-arrow__icon" aria-hidden="true">&rarr;</span>
+    </button>
+
+    <p class="fineprint">Hover the button: the label slides left and the arrow takes the freed gutter — the box never changes size. Keyboard focus shows a plain ring; the swap is pointer-only decoration and the button works without it. Demo content — the product name and copy are placeholders.</p>
+  </main>
+</body>
+</html>

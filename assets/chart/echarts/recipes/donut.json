@@ -1,0 +1,68 @@
+{
+  "title": {
+    "text": "Ledgerline: 2026 signups by plan",
+    "left": 0,
+    "top": 0,
+    "textStyle": {
+      "color": "#0F172A",
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fontFamily": "Inter, system-ui, sans-serif"
+    }
+  },
+  "aria": {
+    "enabled": true,
+    "decal": {
+      "show": true
+    }
+  },
+  "textStyle": {
+    "color": "#475569",
+    "fontFamily": "Inter, system-ui, sans-serif"
+  },
+  "tooltip": {
+    "trigger": "item",
+    "formatter": "{b}: {c} signups ({d}%)",
+    "backgroundColor": "#FFFFFF",
+    "borderColor": "#E2E8F0",
+    "textStyle": {
+      "color": "#0F172A"
+    }
+  },
+  "legend": {
+    "bottom": 0,
+    "textStyle": {
+      "color": "#475569"
+    }
+  },
+  "series": [
+    {
+      "name": "Signups by plan",
+      "type": "pie",
+      "radius": ["52%", "78%"],
+      "center": ["50%", "48%"],
+      "avoidLabelOverlap": true,
+      "color": ["#2563EB", "#0F766E", "#B45309", "#475569"],
+      "itemStyle": {
+        "borderColor": "#FFFFFF",
+        "borderWidth": 2
+      },
+      "label": {
+        "show": false
+      },
+      "emphasis": {
+        "label": {
+          "show": true,
+          "fontWeight": 600,
+          "color": "#0F172A"
+        }
+      },
+      "data": [
+        { "name": "Free", "value": 4178 },
+        { "name": "Pro", "value": 1771 },
+        { "name": "Team", "value": 742 },
+        { "name": "Enterprise", "value": 232 }
+      ]
+    }
+  ]
+}

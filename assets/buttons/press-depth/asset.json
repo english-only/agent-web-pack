@@ -1,0 +1,19 @@
+{
+  "id": "buttons/press-depth",
+  "type": "buttons",
+  "title": "Press depth (3D key press with spring return)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents :active styles that only exist on hover-capable pointers and returns invented ad-hoc easing: the press state is pointer-independent (touch and keyboard activation sink it too), press and return are two separate transitions \u2014 fast plain down, springy back-out return \u2014 and everything sits inside the reduced-motion block.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/press-depth",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css"
+  ],
+  "cost": 5459
+}

@@ -1,0 +1,39 @@
+fixtures/design-md/expected.txt
+================================
+
+The gate is `node scripts/design-lint.mjs <fixture>`; exits are 0 clean,
+1 findings, 2 usage. fixtures/design-md/valid/DESIGN.md is the shipped
+skeleton (assets/manifest/design-md/template.md) verbatim — the fixture
+proves the template we ship passes the gate we ship.
+
+1. valid — exit 0, no ✖ lines.
+   node scripts/design-lint.mjs fixtures/design-md/valid/DESIGN.md
+   → stdout: "✓ ... 20 token(s) declared, 20 reference(s) ... clean."
+
+2. missing-field — exit 1, exactly one error, naming the field:
+   node scripts/design-lint.mjs fixtures/design-md/missing-field/DESIGN.md
+   → "✖ [brief-field] brief.success_criterion is missing or empty (a required
+      SPEC §5 discovery answer)"
+
+3. contrast-fail — exit 1, exactly one error, naming the pair and ratio
+   (accent #B8422E text on accent-soft #EFB79F background):
+   node scripts/design-lint.mjs fixtures/design-md/contrast-fail/DESIGN.md
+   → "✖ [contrast] components.button-chip: textColor {colors.accent} on
+      backgroundColor {colors.accent-soft} is 3.10:1 — below the WCAG AA
+      4.5:1 floor"
+
+4. utilisation-fail — exit 1, exactly one error: every brief answer is
+   present but `brief.tone` never lands in Typography or Motion
+   (`{brief.tone}` was removed; a present-but-unlanded answer is the SPEC §5
+   defect, distinct from a missing answer):
+   node scripts/design-lint.mjs fixtures/design-md/utilisation-fail/DESIGN.md
+   → "✖ [utilisation] brief.tone has no landing field — expected a typography
+      or motion choice in Typography or Motion & Micro-interaction via a
+      `{brief.tone}` reference"
+
+5. the shipped template itself must stay lint-clean:
+   node scripts/design-lint.mjs assets/manifest/design-md/template.md → exit 0
+
+scripts/test-design.mjs asserts 1–5 and exits non-zero if any assertion
+fails. The negative fixtures each carry exactly ONE error so a second,
+unintended regression cannot hide behind the first.

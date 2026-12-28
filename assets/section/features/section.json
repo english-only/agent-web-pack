@@ -1,0 +1,22 @@
+{
+  "id": "section/features",
+  "title": "Features",
+  "slots": [
+    { "name": "heading-id", "required": true, "example": "features-title" },
+    { "name": "heading", "required": true, "example": "Everything month-end needs, in one place" },
+    { "name": "lead", "required": false, "example": "Ledgerline does the three things two-person studios ask for most: shared ledgers, imports you can trust, and reports that answer the question." },
+    { "name": "item-1-title", "required": true, "example": "Shared workspaces" },
+    { "name": "item-1-body", "required": true, "example": "Invite your accountant or your partner with per-ledger roles, and comments stay threaded with the entry they are about." },
+    { "name": "item-2-title", "required": true, "example": "CSV import you can preview" },
+    { "name": "item-2-body", "required": true, "example": "Map statement columns before anything is written, and the importer remembers a bank's column layout after the first upload." },
+    { "name": "item-3-title", "required": true, "example": "Budget rollover" },
+    { "name": "item-3-body", "required": true, "example": "Choose per category whether an underspend carries into next month or resets, and rollover history stays visible on the budget screen." }
+  ],
+  "tokens": [
+    "colors.ink", "colors.ink-muted", "colors.surface",
+    "typography.body-md", "typography.label-caps",
+    "spacing.md", "spacing.lg", "spacing.xl", "rounded.md"
+  ],
+  "when": "A page must explain three to six concrete capabilities without screenshots, each as a short titled paragraph a scanner can skim in order.",
+  "when_not": "Not for more than six items (split into two bands), not for free-form prose essays, and not as a substitute for a pricing or proof section."
+}

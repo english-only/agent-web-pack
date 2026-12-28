@@ -1,0 +1,1 @@
+Adopt the Agent Web Pack: read AGENTS.md map, load only what the route names, run the verification gates, and follow the break-it, security, and backend triage checklists before declaring done.

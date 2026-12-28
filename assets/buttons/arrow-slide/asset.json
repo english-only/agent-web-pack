@@ -1,0 +1,19 @@
+{
+  "id": "buttons/arrow-slide",
+  "type": "buttons",
+  "title": "Arrow slide (label slides, arrow slides in from the right)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the two classic failures of two-layer hover swaps: layout shift from a label and icon sharing flow (both layers move on transform inside a clipped shell with a reserved gutter), and unguarded hover motion that animates for touch and reduced-motion users \u2014 every moving declaration sits inside the no-preference block, so computed durations are 0s under reduce and the swap stays instant.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/arrow-slide",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css"
+  ],
+  "cost": 5315
+}

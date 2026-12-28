@@ -1,0 +1,20 @@
+{
+  "id": "motion/scroll-polaroid",
+  "type": "motion",
+  "title": "Polaroid deck (stacked cards fan out on entry, settle in place)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Inverts the usual reveal so content is never hostage to the animation: the fanned-out deck IS the static CSS state, and the script only arms the stacked start plus the IntersectionObserver trigger — reduced motion, an old browser or a failed script leaves the cards fanned and every caption readable, with zero durations. The transition is declared on the settled state so the opt-in collapse never flashes, and per-card fan values, 620ms easeOutQuart and 90ms stagger steps are fixed.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/scroll-effects/polaroid",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 10520
+}

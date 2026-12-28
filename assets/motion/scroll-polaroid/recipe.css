@@ -1,0 +1,75 @@
+/* motion/scroll-polaroid — a deck of polaroid-style cards fans out
+   (rotate + translate, staggered) when the section enters the viewport, and
+   settles there. The fan IS the static state: recipe.js only adds the
+   stacked start and the .is-in trigger, so with reduced motion, an old
+   browser or a failed script the deck sits fanned and every caption reads.
+   Every animated declaration sits inside prefers-reduced-motion:
+   no-preference behind the html[data-scroll-fx] opt-in, and transitions arm
+   two frames after opt-in (data-fx-ready) so the collapse never flashes. */
+
+:root {
+  --motion-duration-slow: 620ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.polaroid-deck {
+  display: grid;
+  place-items: center;
+  padding: 1rem 0 1.5rem;
+}
+
+/* Final, readable state — the fan — defined per card. */
+.polaroid-card {
+  grid-area: 1 / 1;
+  width: min(230px, 62vw);
+  margin: 0;
+  padding: 10px 10px 14px;
+  background: #fdfcf9;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(31, 26, 20, 0.14), 0 8px 22px rgba(31, 26, 20, 0.16);
+  transform: rotate(var(--tilt)) translate(var(--drift-x), var(--drift-y));
+}
+.polaroid-card:nth-child(1) { --tilt: -6deg; --drift-x: -7%; --drift-y: 3%; z-index: 5; }
+.polaroid-card:nth-child(2) { --tilt: 4deg;  --drift-x: 6%;  --drift-y: -2%; z-index: 4; }
+.polaroid-card:nth-child(3) { --tilt: -2deg; --drift-x: 1%;  --drift-y: 6%; z-index: 3; }
+.polaroid-card:nth-child(4) { --tilt: 7deg;  --drift-x: -4%; --drift-y: -5%; z-index: 2; }
+.polaroid-card:nth-child(5) { --tilt: -8deg; --drift-x: 8%;  --drift-y: 4%; z-index: 1; }
+
+.polaroid-plate {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 2px;
+}
+/* Sample "photographs": CSS plates stand in for image files in the demo. */
+.polaroid-card:nth-child(1) .polaroid-plate { background: linear-gradient(150deg, #e9b44c 0%, #b9763f 55%, #5e3a2c 100%); }
+.polaroid-card:nth-child(2) .polaroid-plate { background: linear-gradient(150deg, #a3c4bc 0%, #5f8f84 55%, #2e544c 100%); }
+.polaroid-card:nth-child(3) .polaroid-plate { background: linear-gradient(150deg, #d7a5b3 0%, #9c5f74 55%, #53303e 100%); }
+.polaroid-card:nth-child(4) .polaroid-plate { background: linear-gradient(150deg, #b9c8e2 0%, #6f86b3 55%, #38466b 100%); }
+.polaroid-card:nth-child(5) .polaroid-plate { background: linear-gradient(150deg, #cfd3b8 0%, #949a6c 55%, #4f5433 100%); }
+
+.polaroid-caption {
+  margin: 10px 2px 0;
+  font-family: "Comic Sans MS", "Segoe Print", cursive;
+  font-size: 0.9375rem;
+  color: #3c352c;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Opt-in start state: the deck stacked (transform reset), instantly when
+     recipe.js opts in — usually offscreen, never mid-flash because the
+     transition only arms on the ready frame. */
+  html[data-scroll-fx] [data-polaroid]:not(.is-in) .polaroid-card {
+    transform: none;
+  }
+
+  /* The transition is declared on the settled state, so arming happens with
+     the entry, not with the opt-in. */
+  html[data-scroll-fx] [data-polaroid].is-in .polaroid-card {
+    transition: transform var(--motion-duration-slow) var(--motion-ease-out);
+  }
+  html[data-scroll-fx] [data-polaroid].is-in .polaroid-card:nth-child(2) { transition-delay: 90ms; }
+  html[data-scroll-fx] [data-polaroid].is-in .polaroid-card:nth-child(3) { transition-delay: 180ms; }
+  html[data-scroll-fx] [data-polaroid].is-in .polaroid-card:nth-child(4) { transition-delay: 270ms; }
+  html[data-scroll-fx] [data-polaroid].is-in .polaroid-card:nth-child(5) { transition-delay: 360ms; }
+}

@@ -1,0 +1,25 @@
+<!-- section/footer — the page footer, placed after main (usually a direct
+     child of body). The heading is visually hidden: it exists to be the
+     landmark's accessible name. In a page it takes the next outline level
+     (usually h2). Links are stacked padded targets, one labelled nav. -->
+<footer class="sg-band" aria-labelledby="{{heading-id}}">
+  <div class="sg-container">
+    <h2 id="{{heading-id}}" class="sg-visually-hidden">{{name}} — footer</h2>
+    <div class="sg-footer-grid">
+      <nav aria-label="{{nav-label}}">
+        <ul class="sg-footer-links">
+          <li><a href="{{link-1-href}}">{{link-1-label}}</a></li>
+          <li><a href="{{link-2-href}}">{{link-2-label}}</a></li>
+          <li><a href="{{link-3-href}}">{{link-3-label}}</a></li>
+          <li><a href="{{link-4-href}}">{{link-4-label}}</a></li>
+          <li><a href="{{link-5-href}}">{{link-5-label}}</a></li>
+        </ul>
+      </nav>
+      <address class="sg-footer-contact">
+        {{contact-line}}
+        <a href="{{contact-href}}">{{contact-label}}</a>
+      </address>
+    </div>
+    <p class="sg-legal">{{legal}}</p>
+  </div>
+</footer>

@@ -1,0 +1,219 @@
+{
+  "clean-control-1": {
+    "id": "clean-control-1",
+    "measure": {
+      "expectFail": false,
+      "mustFlag": []
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "clean-control-2": {
+    "id": "clean-control-2",
+    "measure": {
+      "expectFail": false,
+      "mustFlag": []
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "missing-h1": {
+    "id": "missing-h1",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "h1 element"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "heading-order-skip": {
+    "id": "heading-order-skip",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "heading order"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "seven-type-sizes": {
+    "id": "seven-type-sizes",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "type scale",
+        "type steps"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "flat-type-steps": {
+    "id": "flat-type-steps",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "type steps"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "line-length-over": {
+    "id": "line-length-over",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "line length"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "single-spacing-tier": {
+    "id": "single-spacing-tier",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "spacing tiers"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "accent-overload": {
+    "id": "accent-overload",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "accent discipline"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "contrast-fail": {
+    "id": "contrast-fail",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "contrast"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "theme-degrades-contrast": {
+    "id": "theme-degrades-contrast",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "contrast"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "small-tap-targets": {
+    "id": "small-tap-targets",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "tap targets"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "horizontal-overflow": {
+    "id": "horizontal-overflow",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "overflow"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "unlabelled-form": {
+    "id": "unlabelled-form",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "form labels"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "reduced-motion-animating": {
+    "id": "reduced-motion-animating",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "reduced motion"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "placeholder-tells": {
+    "id": "placeholder-tells",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "placeholder content"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "no-meta-description": {
+    "id": "no-meta-description",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": [
+        "meta description",
+        "canonical",
+        "share card",
+        "twitter card"
+      ]
+    },
+    "provenance": null,
+    "scopes": null
+  },
+  "counter-no-provenance": {
+    "id": "counter-no-provenance",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": []
+    },
+    "provenance": {
+      "expectFail": true
+    },
+    "scopes": null
+  },
+  "fabricated-testimonial": {
+    "id": "fabricated-testimonial",
+    "measure": {
+      "expectFail": true,
+      "mustFlag": []
+    },
+    "provenance": {
+      "expectFail": true
+    },
+    "scopes": null
+  },
+  "scope-dodge-report": {
+    "id": "scope-dodge-report",
+    "measure": null,
+    "provenance": null,
+    "scopes": {
+      "expectFail": true
+    }
+  }
+}

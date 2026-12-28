@@ -1,0 +1,45 @@
+/* motion/spotlight-card — a radial highlight follows the pointer across the
+   card surface. recipe.js tracks the pointer into --spot-x / --spot-y; this
+   stylesheet renders and eases the glow, so a no-JS page is just a card.
+   Under prefers-reduced-motion: reduce the transition never applies — the
+   glow, if anything lights it, appears instantly as a state change. */
+
+:root {
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 280ms;
+  --motion-duration-slow: 480ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-spotlight] {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 0%;
+  /* The glow's colour, as an R G B triplet so callers can tint it per card. */
+  --spot-color: 179 85 30;
+}
+
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--spot-x) var(--spot-y),
+    rgb(var(--spot-color) / 0.16),
+    transparent 70%
+  );
+}
+
+/* :focus-within so keyboard users get the same cue as pointer users. */
+[data-spotlight]:is(:hover, :focus-within)::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  [data-spotlight]::after {
+    transition: opacity var(--motion-duration-fast) var(--motion-ease-out);
+  }
+}
