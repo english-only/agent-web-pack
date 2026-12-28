@@ -1,0 +1,16 @@
+<!-- section/hero — the opening band.
+     Ship the heading at the level the page outline needs (h1 here because
+     the blueprint is demonstrated standalone). The class carries the size;
+     the level carries the outline. Fill every slot; ids must be unique
+     per page. -->
+<section class="sg-band" aria-labelledby="{{heading-id}}">
+  <div class="sg-container">
+    <p class="sg-kicker">{{kicker}}</p>
+    <h1 id="{{heading-id}}" class="sg-display">{{headline}}</h1>
+    <p class="sg-lead">{{lead}}</p>
+    <div class="sg-actions">
+      <a class="sg-btn" href="{{primary-href}}">{{primary-label}}</a>
+      <a class="sg-btn sg-btn--ghost" href="{{secondary-href}}">{{secondary-label}}</a>
+    </div>
+  </div>
+</section>

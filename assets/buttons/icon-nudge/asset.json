@@ -1,0 +1,19 @@
+{
+  "id": "buttons/icon-nudge",
+  "type": "buttons",
+  "title": "Icon nudge (icon leans 4px, label stays put)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the hover micro-animation that moves the whole button or its label: the transform is on the decorative icon alone, so screen readers hear one clean label, and the glyph is aria-hidden with the accent stroke checked against the surface at 5.54:1.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/icon-nudge",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css"
+  ],
+  "cost": 4951
+}

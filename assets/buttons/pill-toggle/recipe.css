@@ -1,0 +1,86 @@
+/* buttons/pill-toggle — an accessible two-state pill: a button with
+   aria-pressed, two stacked labels swapped by state (only one is visible and
+   only the visible one is in the accessibility tree), and a knob that slides
+   inside a mini-track. The labels share one grid cell, so the pill's box never
+   changes size. State colours are checked pairs: ink on white (17.40:1) at
+   rest, white on accent (5.54:1) pressed. Under prefers-reduced-motion: reduce
+   this stylesheet animates nothing at all — computed durations are all 0s, and
+   the swap stays instant. */
+
+:root {
+  --motion-duration-fast: 140ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* easeOutQuart */
+}
+
+.pill-toggle {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem 0.75rem 1rem;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1a1a1a; /* on #ffffff: 17.40:1 */
+  background: #ffffff;
+  border: 1px solid #d8d8d4;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.pill-toggle__switch {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: #1a1a1a; /* decorative track — state is carried by the label + aria-pressed */
+}
+
+.pill-toggle__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.pill-toggle__label {
+  grid-area: 1 / 2;
+  white-space: nowrap;
+}
+
+/* Exactly one label is in the tree; the hidden one is visibility:hidden. */
+.pill-toggle[aria-pressed="false"] .pill-toggle__label--on { visibility: hidden; }
+.pill-toggle[aria-pressed="true"] .pill-toggle__label--off { visibility: hidden; }
+
+.pill-toggle[aria-pressed="true"] {
+  color: #ffffff; /* on #0b5fe6: 5.54:1 */
+  background: #0b5fe6;
+  border-color: #0b5fe6;
+}
+
+/* The pressed position is state, not decoration: it applies instantly under
+   reduced motion too. Only the transition is motion-gated. */
+.pill-toggle[aria-pressed="true"] .pill-toggle__knob {
+  transform: translateX(1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pill-toggle__knob {
+    transition: transform var(--motion-duration-fast) var(--motion-ease-out);
+  }
+
+  .pill-toggle__label {
+    transition: opacity var(--motion-duration-fast) ease-out;
+  }
+}
+
+.pill-toggle:focus-visible {
+  outline: 2px solid #0b5fe6; /* vs #ffffff: 5.54:1 */
+  outline-offset: 2px;
+}

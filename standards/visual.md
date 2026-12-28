@@ -109,3 +109,36 @@ faster.
 The single most reliable sign that a page was generated rather than designed: decoration
 applied to a broken hierarchy. A gradient hero over four equal-weight cards with no entry
 point. Fix the hierarchy first and most "make it pop" requests disappear.
+
+## UI defaults checklist
+
+Apply by default. Each item is a policy unless marked standard.
+
+- **Line everything up** — align elements consistently.
+- **Title and preview paired** — keep titles and previews consistent.
+- **Smooth, or none** — smooth animation or no animation, nothing in between.
+- **Consistent greys** — one grey scale across the page.
+- **Button text wrapping** — never let button text wrap awkwardly.
+- **Soft gradients** — prefer soft gradients over harsh ones.
+- **Slashed zeros** — use slashed zeros where numbers need clarity.
+- **Readable contrast** — keep text contrast readable (see Contrast above).
+- **Brand colours** — use brand colours, not generic defaults.
+- **Keep outlines** — preserve visible focus outlines (see Focus above).
+- **No side scroll** — prevent horizontal scrolling.
+- **Proper error messaging** — clear, specific error messages.
+- **Prevent layout jumps** — reserve space so layout does not shift while loading.
+- **Coloured shadows** — tint shadows, do not use plain black.
+- **Hanging quotation marks** — hang quotes outside the text block.
+
+## Colour: generating a 4-colour palette from one brand colour
+
+Golden-ratio procedure. Given one brand colour, derive the other three:
+
+- **Main** — the start colour (e.g. Relay lime #A0F751, hue 77°).
+- **Accent** — hue minus 137.5°, brightness 95% (e.g. #F150B1).
+- **Light** — saturation reduced to ~26% (67% × 0.382), brightness 81% (e.g. #BFD999).
+- **Dark** — keep hue and saturation, brightness × 0.382 (e.g. #40531F).
+
+Record the result in `tokens/core.tokens.json` (or the project's own tokens), never as
+ad-hoc hex in component code. See `standards/visual.md` (Colour roles) and the
+`tokens/` directory.

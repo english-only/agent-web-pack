@@ -3,6 +3,93 @@
 All notable changes to this pack. Versions are semantic: routes and skill names are the
 public interface.
 
+## 2.0.0 — released on `v2-build`
+
+The pack becomes an asset system: skills are one asset type of thirty, and the map is tiered so a
+
+### Added (metamorphosis wave, 2026-12-17)
+
+- **Triage** — `scripts/triage.mjs` + `standards/triage.md`: a damage score from `measure` and
+  `perf` that bands a page as rebuild (≥90% target), restyle (≥60%) or repair (<10%). It runs
+  `design-score` itself, because damage alone cannot see a plain-but-intact page.
+- **Design score** — `scripts/design-score.mjs` + `standards/design-score.md`: 100 points across
+  eight dimensions, each labelled `measured` or `craft` in the output. Calibration: ≥85 reads as
+  professionally art-directed, 60–84 competent but plain, <60 template-grade.
+- **Ten questions before any change** — every domain bank now holds exactly ten, split 5+5, the
+  floor enforced by `discover-lint`; repair asks ten too, about scope and constraints.
+- **Eight task-type declarations** — `standards/task-types.md` + `.json`, mandatory/optional/
+  most-missed per type, with citable thresholds separated from craft conventions.
+- **22 real assets** — 4 motion primitives (browser-verified reduced-motion), 6 section
+  blueprints (slotted HTML, measured demos), 5 industry themes (design-lint clean, computed AA
+  contrast), font pairings (16 families verified OFL), the DESIGN.md format, ARIA role data,
+  ECharts recipes (v6 API verified via Context7), Anime.js v5 + Motion v15 recipes (both APIs
+  verified via Context7), the state kit (16 state templates), a11y layout patterns.
+- **The anti-fabrication layer widened** — the provenance checker now catches attribute-borne
+  statistics, microdata ratings, script variables, and fabricated testimonials (blockquotes and
+  name-plus-role lines), accepting them only when the page declares itself sample content;
+  "verified" means the claimed source file exists.
+- **`standards/libraries.md`** — the library decision table with verified licences and real
+  weights (ECharts 60MB, Anime.js 2.4MB, Motion 1.1MB); React Bits recorded as recommend-only
+  under its MIT + Commons Clause licence.
+- **A per-route context budget gate** (`check-budget`), the map line cap, and a lockfile
+  generator sharing one hash implementation with the gate.
+- **Installer guards** — `--yes` refuses system paths, `$HOME`, and any directory holding the
+  user's files.
+
+### Known limits (v2 branch)
+
+- The per-route budget cap is 45% of a 32k window, not the spec's 15–20%: measured routes cost
+  9–32% because vendored skills are 10–15 KB each. Progressive disclosure — summary-first loading —
+  is implemented and gate-enforced via `check:summary`.
+- The provenance check accepts an `http(s)` URL without fetching it.
+- Weak-model behaviour is instrumented but not yet scored: the golden corpus and A/B harness are
+  the next pieces.
+30B model can hold it. Nothing here is merged to master yet.
+
+### Added
+
+- **Four tiers** — `AGENTS.md` (59 lines) → `DOMAINS/*.md` (7 cards, ≤80 lines, one per task) →
+  `assets/` → skills. Every route names its domain card, and `check-index` enforces the chain.
+- **The asset contract** — `schemas/asset.schema.json` (30 types), `assets.lock.json` with a
+  payload hash per asset, `LICENSE-NOTICE.md` required for anything non-MIT/CC0, and
+  `scripts/check-assets.mjs` recomputing hash and cost rather than trusting them.
+- **Two real assets** — ARIA role data (Apache-2.0, pinned to `aria-query`) and the DESIGN.md
+  manifest format (Apache-2.0, from Google Labs' design.md repository), with `scripts/design-lint.mjs`
+  enforcing required fields, DTCG tokens, one accent, WCAG 4.5:1 contrast, no orphan tokens and a
+  utilisation gate for the brief.
+- **The anti-fabrication module** — the `content-honesty` skill (five rules) plus two real checks:
+  `check-provenance.mjs` (a statistic needs a `data-provenance` that resolves to a real file or URL;
+  counters, attributes, microdata and script variables all count) and `check-scope-dodges.mjs`
+  ("out of scope" needs a recorded decision with evidence). Negative fixtures for both.
+- **Install profiles** — `core`, `design`, `engineering`, `full`, with `--dry-run`, merge-never-
+  overwrite, and guards that refuse system paths, `$HOME`, and any directory holding the user's
+  files.
+- **Eight task-type declarations** — `standards/task-types.md` + `.json`, with mandatory, optional
+  and most-missed categories per type, and a separate list of citable thresholds versus craft
+  conventions.
+- **A per-route context budget** — `scripts/check-budget.mjs` measures what a route actually loads
+  (map + card + named files) against a 32k or 128k window and fails when it grows.
+
+### Known limits
+
+- The context budget's cap is 35% at a 32k window, not the 15–20% the spec aspired to: measured
+  routes cost 9–32.5% because vendored skills are 10–15 KB each. Progressive disclosure (load a
+  summary, fetch the body on demand) is implemented — summary-first loading active, gate-enforced
+  via `check:summary`.
+- The provenance check accepts an `http(s)` URL without fetching it, so a URL points at a claim
+  rather than proving one.
+- Only two of the thirty asset types ship; the rest are catalogue entries.
+
+### Completed (v2 close)
+
+- **DECISIONS rows 87–101** — the 15 answered open questions, settled in the decision ledger.
+- **INP measured via the Event Timing API** — `scripts/perf.mjs` measures INP from real pointer
+  interactions; budget `inpMs: 200` in `rulesets/thresholds.json`.
+- **`scripts/diff-findings.mjs`** — pre-existing vs introduced failure diff.
+- **INCOMPLETE marker convention** — `standards/verification.md`.
+- **`scripts/check-summaries.mjs` + 17 `summary.txt` files** — under `.agents/skills/*/`, enforced
+  by `check:summary` in the `verify` gate.
+
 ## 1.2.0 — 2026-11-17
 
 Almost everything that can be borrowed now is borrowed. Three skills remain ours, because no

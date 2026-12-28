@@ -1,0 +1,93 @@
+{
+  "title": {
+    "text": "Ledgerline: new signups by month, 2026",
+    "left": 0,
+    "top": 0,
+    "textStyle": {
+      "color": "#0F172A",
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fontFamily": "Inter, system-ui, sans-serif"
+    }
+  },
+  "aria": {
+    "enabled": true
+  },
+  "textStyle": {
+    "color": "#475569",
+    "fontFamily": "Inter, system-ui, sans-serif"
+  },
+  "tooltip": {
+    "trigger": "axis",
+    "axisPointer": {
+      "type": "line",
+      "lineStyle": {
+        "color": "#94A3B8"
+      }
+    },
+    "backgroundColor": "#FFFFFF",
+    "borderColor": "#E2E8F0",
+    "textStyle": {
+      "color": "#0F172A"
+    }
+  },
+  "grid": {
+    "left": 8,
+    "right": 16,
+    "top": 56,
+    "bottom": 8,
+    "containLabel": true
+  },
+  "xAxis": {
+    "type": "category",
+    "name": "Month",
+    "data": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "axisLine": {
+      "lineStyle": {
+        "color": "#E2E8F0"
+      }
+    },
+    "axisTick": {
+      "show": false
+    },
+    "axisLabel": {
+      "color": "#475569"
+    }
+  },
+  "yAxis": {
+    "type": "value",
+    "name": "New signups",
+    "nameTextStyle": {
+      "color": "#475569",
+      "align": "left"
+    },
+    "axisLabel": {
+      "color": "#475569"
+    },
+    "splitLine": {
+      "lineStyle": {
+        "color": "#E2E8F0"
+      }
+    }
+  },
+  "series": [
+    {
+      "name": "New signups",
+      "type": "line",
+      "smooth": true,
+      "symbol": "circle",
+      "symbolSize": 6,
+      "lineStyle": {
+        "color": "#2563EB",
+        "width": 3
+      },
+      "itemStyle": {
+        "color": "#2563EB"
+      },
+      "areaStyle": {
+        "color": "rgba(37, 99, 235, 0.08)"
+      },
+      "data": [412, 438, 401, 470, 515, 556, 540, 612, 668, 715, 762, 834]
+    }
+  ]
+}

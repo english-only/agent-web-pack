@@ -1,0 +1,18 @@
+{
+  "id": "motion/reveal-up",
+  "type": "motion",
+  "title": "Reveal-up entrance (staggered load reveal)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-09",
+  "requires": [],
+  "value": "Prevents two failures: entrances that ignore prefers-reduced-motion and sicken motion-sensitive users (every moving declaration sits inside the no-preference media query), and uniform dead-on-arrival entrances where everything lands at once or drifts with ad-hoc durations \u2014 the stagger, the ease-out curve and the token range are fixed here, so an agent cannot invent a 2s linear fade.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/reveal-up",
+  "files": [
+    "recipe.css",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 6010
+}

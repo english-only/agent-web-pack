@@ -1,0 +1,21 @@
+{
+  "id": "section/proof",
+  "title": "Proof",
+  "slots": [
+    { "name": "heading-id", "required": true, "example": "proof-title" },
+    { "name": "heading", "required": true, "example": "What customers say" },
+    { "name": "lead", "required": false, "example": "Real quotes only: the three blocks below are placeholders, each waiting for a named customer's words used with permission." },
+    { "name": "quote-1", "required": true, "example": "Replace with a real quote from one named customer — the words they actually said about working with the product, checked with them before anything goes out the door." },
+    { "name": "cite-1", "required": true, "example": "Their real name and role go here" },
+    { "name": "quote-2", "required": true, "example": "Placeholder: the second quote goes here once another customer has approved the wording. Do not write it for them, and do not paraphrase their words into marketing speak." },
+    { "name": "cite-2", "required": true, "example": "The second customer's real name and role" },
+    { "name": "quote-3", "required": true, "example": "This block stays a placeholder until you have a third verified quote with a name you may print. An empty slot is better than an invented customer, always." },
+    { "name": "cite-3", "required": true, "example": "The third customer's real name and role" }
+  ],
+  "tokens": [
+    "colors.ink", "colors.ink-muted", "colors.surface",
+    "typography.body-md", "spacing.lg", "spacing.xl"
+  ],
+  "when": "A page needs social proof and you have real, permissioned quotes from named customers — one to three of them, kept in their own words.",
+  "when_not": "Never with invented or paraphrased quotes, stock-photo faces, or star-rating widgets you cannot source; if no real quote exists yet, ship the section empty or not at all."
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Library stats — a value that settles with a spring</title>
+  <meta name="description" content="A stat that changes instantly and settles on a spring curve — one overshoot, then still — with an instant flip under reduced motion.">
+  <link rel="stylesheet" href="recipe.css">
+  <script type="module" src="recipe.js"></script>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 26rem; margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2rem; color: #4a5464; }
+    .stat {
+      padding: 1.5rem 1.25rem;
+      background: #ffffff;
+      border: 1px solid #d5d0c4;
+      border-radius: 16px;
+    }
+    .stat h2 { font-size: 0.9375rem; font-weight: 600; margin: 0 0 0.375rem; color: #4a5464; }
+    .stat .value {
+      display: inline-block;
+      font-size: 3rem;
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: #1c2330;
+    }
+    .stat p { margin: 0.5rem 0 0; color: #6b7280; font-size: 0.875rem; }
+    .roll {
+      display: block;
+      margin: 1.25rem 0 0;
+      min-height: 48px;
+      padding: 0.75rem 1.5rem;
+      font: inherit;
+      font-weight: 600;
+      color: #ffffff;
+      background: #9a4a26;
+      border: 1px solid #83401f;
+      border-radius: 8px;
+    }
+    .roll:focus-visible { outline: 2px solid #9a4a26; outline-offset: 2px; }
+    footer { margin-top: 3rem; font-size: 0.875rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Library stats</h1>
+    <p class="intro">Press the button: the number changes at once, then settles — the spring curve overshoots its rest scale once before coming still.</p>
+
+    <section class="stat" aria-label="Downloads this week">
+      <h2>Downloads this week</h2>
+      <span class="value" data-spring>4,207</span>
+      <p>Sample data, re-rolled fresh on every press. Monday resets the counter.</p>
+      <button type="button" class="roll" data-spring-trigger>Re-roll sample</button>
+    </section>
+
+    <footer>Demo content — Crate is an asset library for small game teams. The value settles with one overshoot, then holds.</footer>
+  </main>
+</body>
+</html>

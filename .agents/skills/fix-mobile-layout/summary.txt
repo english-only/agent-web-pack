@@ -1,0 +1,1 @@
+Use when a site looks wrong on a phone or breaks at mobile widths.

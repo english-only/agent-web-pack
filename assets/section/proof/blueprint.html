@@ -1,0 +1,37 @@
+<!-- section/proof — three testimonial slots, placeholders by design.
+     The section heading ships as h1 because the blueprint is demonstrated
+     standalone; in a page demote it one level (h2). Every quote slot is
+     labelled placeholder text: replace it with a real, permissioned quote
+     or cut the block. Never invent a customer. -->
+<section class="sg-band" aria-labelledby="{{heading-id}}">
+  <div class="sg-container">
+    <h1 id="{{heading-id}}" class="sg-title">{{heading}}</h1>
+    <p class="sg-lead">{{lead}}</p>
+    <ul class="sg-list sg-grid sg-quotes">
+      <li>
+        <figure class="sg-quote">
+          <blockquote>
+            <p>{{quote-1}}</p>
+          </blockquote>
+          <figcaption class="sg-cite"><cite>{{cite-1}}</cite></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="sg-quote">
+          <blockquote>
+            <p>{{quote-2}}</p>
+          </blockquote>
+          <figcaption class="sg-cite"><cite>{{cite-2}}</cite></figcaption>
+        </figure>
+      </li>
+      <li>
+        <figure class="sg-quote">
+          <blockquote>
+            <p>{{quote-3}}</p>
+          </blockquote>
+          <figcaption class="sg-cite"><cite>{{cite-3}}</cite></figcaption>
+        </figure>
+      </li>
+    </ul>
+  </div>
+</section>

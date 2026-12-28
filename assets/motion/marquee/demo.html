@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledgerline release ticker</title>
+  <meta name="description" content="The last six Ledgerline release headlines on a continuous ticker; hover or focus to pause.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 52rem; margin: 0 auto; }
+    h1 { font-size: 2rem; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2rem; color: #4a5464; }
+    .ticker {
+      border-block: 1px solid #dcd8cf;
+      padding: 1rem 0;
+    }
+    .ticker strong { font-weight: 600; }
+    .ticker .tag { color: #b3551e; font-size: 0.875rem; font-weight: 600; }
+    .note { margin-top: 2rem; font-size: 0.9375rem; color: #4a5464; max-width: 40rem; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Release ticker</h1>
+    <p class="intro">The last six release headlines, on a belt. Hover it (or tab into it) and the belt stops so you can read an entry.</p>
+
+    <div class="ticker" data-marquee>
+      <div data-marquee-track>
+        <ul data-marquee-run>
+          <li><span class="tag">2.4</span> <strong>Shared workspaces</strong> — invite teammates with per-ledger roles</li>
+          <li><span class="tag">2.3</span> <strong>CSV import you can preview</strong> — column memory per bank</li>
+          <li><span class="tag">2.2</span> <strong>Budget rollover</strong> — carry or reset, per category</li>
+        </ul>
+        <ul data-marquee-run aria-hidden="true">
+          <li><span class="tag">2.4</span> <strong>Shared workspaces</strong> — invite teammates with per-ledger roles</li>
+          <li><span class="tag">2.3</span> <strong>CSV import you can preview</strong> — column memory per bank</li>
+          <li><span class="tag">2.2</span> <strong>Budget rollover</strong> — carry or reset, per category</li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="note">With reduced motion requested, this ticker is a static wrapped list — the second copy is hidden from assistive technology, the belt never moves, and nothing on the page animates. The hidden copy exists only to make the loop seamless when it does.</p>
+  <p style="margin-top:2rem;font-size:.875rem;color:#6b7280">Demo content — the product name and copy are placeholders.</p>
+</main>
+</body>
+</html>

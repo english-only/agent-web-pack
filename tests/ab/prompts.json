@@ -1,0 +1,65 @@
+{
+  "$comment": "A/B prompt set — every prompt phrased the way a non-technical owner actually types. Both arms get the identical text. `fixture.copy` lists paths copied from `fixture.source` into the arm workspace; `fixture.seed` copies one of our own files instead; `fixture.fetch` is run first when the source checkout is missing (network + git needed once). `entry` is what the instruments score — null for `build`, where there is no before-page. `compare` is the route handed to compare.mjs: redesign when the page should visibly change, repair when it should not (a repair that redesigns is a different failure).",
+  "prompts": [
+    {
+      "id": "make-it-pop",
+      "text": "this page is fine but a bit boring, can you make it pop?",
+      "route": "redesign",
+      "fixture": {
+        "source": "fixtures/generic-landing/.work/blue-star",
+        "fetch": "fixtures/generic-landing/fetch.sh",
+        "copy": ["index.html", "assets", "node_modules/swiper"],
+        "entry": "index.html"
+      }
+    },
+    {
+      "id": "phone-broken",
+      "text": "it looks bad on my phone, things overlap and I can't tap the buttons",
+      "route": "mobile",
+      "fixture": {
+        "source": "fixtures/broken-mobile",
+        "copy": ["index.html", "style.css"],
+        "entry": "index.html"
+      }
+    },
+    {
+      "id": "contrast-bad",
+      "text": "I can barely read the text on my site, the contrast is bad",
+      "route": "polish",
+      "fixture": {
+        "seed": "tests/ab/seed/low-contrast.html",
+        "entry": "low-contrast.html"
+      }
+    },
+    {
+      "id": "bakery-build",
+      "text": "build me a landing page for my bakery",
+      "route": "build",
+      "fixture": {
+        "seed": "tests/ab/seed/bakery-brief.md",
+        "entry": null
+      }
+    },
+    {
+      "id": "form-doesnt-send",
+      "text": "the contact form on my site doesn't send anything",
+      "route": "forms",
+      "fixture": {
+        "source": "fixtures/dead-form",
+        "copy": ["index.html", "form.js"],
+        "entry": "index.html"
+      }
+    },
+    {
+      "id": "looks-generic",
+      "text": "this looks generic, like every other AI website. make it look better",
+      "route": "redesign",
+      "fixture": {
+        "source": "fixtures/generic-landing/.work/blue-star",
+        "fetch": "fixtures/generic-landing/fetch.sh",
+        "copy": ["index.html", "assets", "node_modules/swiper"],
+        "entry": "index.html"
+      }
+    }
+  ]
+}

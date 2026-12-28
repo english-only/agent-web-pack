@@ -1,0 +1,18 @@
+{
+  "id": "motion/tooltip-delay",
+  "type": "motion",
+  "title": "Tooltip delay (300ms dwell to show, instant to hide)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents two failures: instant tooltips that spawn a cluster of popups as a pointer crosses a toolbar (the 300ms dwell is the point of the asset, not a detail) and tooltips that are hover-only — the reveal is also on :focus-visible without a pointer gate, and the hide is deliberately 0s so nothing lingers. Reduced users get an instant, fully readable reveal.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/micro-interactions/tooltip-delay",
+  "files": [
+    "recipe.css",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 7926
+}

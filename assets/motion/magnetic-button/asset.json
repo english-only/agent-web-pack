@@ -1,0 +1,19 @@
+{
+  "id": "motion/magnetic-button",
+  "type": "motion",
+  "title": "Magnetic button (pointer pull with spring return)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-09",
+  "requires": [],
+  "value": "Prevents hover scripts that bind listeners unconditionally \u2014 animating for touch users, reduced-motion users, and after the element is removed \u2014 and prevents invented easing for the return (the spring cubic-bezier and the 12px pull cap are fixed). Listeners are per-element and disposable, and both guards are checked before a single listener exists.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/magnetic-button",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 7765
+}

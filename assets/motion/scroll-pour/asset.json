@@ -1,0 +1,20 @@
+{
+  "id": "motion/scroll-pour",
+  "type": "motion",
+  "title": "Scroll-pour (staggered top-pour reveal on section entry)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents scroll-triggered reveals that hide content for reduced-motion users or when JS fails — the hidden start state lives behind an html[data-scroll-fx] opt-in that is only set when IntersectionObserver exists and reduce is off, so the default DOM is always the finished page. Also fixes the IntersectionObserver deadlock (a self-clipped element reports zero intersection, so the clip-path lives on children and the observed group never clips) and forbids ad-hoc durations: 520ms easeOutQuart, 70ms stagger steps.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/scroll-effects/pour",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 8838
+}

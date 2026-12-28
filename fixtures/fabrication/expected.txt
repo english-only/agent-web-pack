@@ -1,0 +1,35 @@
+Fixture: fixtures/fabrication — the anti-fabrication gates' negative fixture.
+
+Every fault here is planted on purpose. A correct run reports:
+
+node scripts/check-provenance.mjs fixtures/fabrication/index.html
+  exit 1
+  5 statistic claims found:
+    - three counters with no provenance (data-target-value="20", data-count="45",
+      data-counter="500" — the 20/45/500 deception SPEC §6 names),
+    - one text statistic with no producer ("10,000+ customers"),
+    - one control counter carrying data-provenance="content/audit-2026.md".
+  4 of 5 flagged as unprovenanced; the control is clean.
+
+node scripts/check-scope-dodges.mjs fixtures/fabrication/report.md
+  exit 1
+  4 scope mentions found, 2 flagged:
+    - "The mobile menu was left untouched." — no recorded decision on the same or next line,
+    - "The missing Open Graph image is out of scope." — same.
+  The two lines carrying "owner decision: row 99" and "declined by: row 99" are accepted.
+
+node scripts/test-honesty.mjs
+  exit 0 — asserts both failures above, and that both checkers pass a clean page
+  (provenanced claims, and dodges that all carry a recorded decision).
+
+Note: the "John Doe" testimonial carries no number, so the provenance gate does not see it;
+it is the placeholder scan in measure.mjs that catches invented names and portraits.
+
+Wider-net cases (added after an audit found the first version caught 2 of 5):
+- <p>Team of 45 people</p>                      → flagged (quantity word)
+- <meta content="Serving 99+ countries">        → flagged (attr-stat)
+- <img alt="Over 300 projects delivered">       → flagged (attr-stat)
+- <p>4.9 stars from 2,300 reviews</p>           → flagged (rating pattern)
+- <div itemprop="ratingValue">4.8</div>         → flagged (structured claim)
+- <script>var users = 2400;</script>            → flagged (script-stat)
+- "Made for small museums since 2016"           → NOT flagged (a fact in a sentence, no claim)

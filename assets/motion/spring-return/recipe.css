@@ -1,0 +1,21 @@
+/* motion/spring-return — a value that settles instead of stopping. The script
+   sets the over-shoot scale instantly, then hands the element back to this
+   stylesheet's transition: the return from scale(1.12) to none runs on a
+   spring curve whose y2 exceeds 1, so the number dips slightly past its rest
+   scale and settles — one bounce, then still. Compositor-friendly: transform
+   only, no width, no text layout thrash beyond the one text change. The
+   transition sits inside prefers-reduced-motion: no-preference, so reduced
+   users see the number change instantly with zero computed transition time;
+   the script's inline transition:none is inert for them. */
+
+:root {
+  --spring-duration: 480ms;
+  --spring-ease: cubic-bezier(0.34, 1.56, 0.64, 1); /* y2 > 1: overshoots once */
+  --spring-overshoot: 1.12;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-spring] {
+    transition: transform var(--spring-duration) var(--spring-ease);
+  }
+}

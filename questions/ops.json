@@ -1,0 +1,155 @@
+{
+  "domain": "ops",
+  "questions": [
+    {
+      "id": "purpose-day-to-day",
+      "topic": "purpose",
+      "question": "What matters most about how the site runs day to day?",
+      "options": [
+        "It stays up even when traffic spikes",
+        "Changes go out without breaking things",
+        "Costs stay predictable and small",
+        "Somebody notices before visitors do"
+      ],
+      "default": "Changes go out without breaking things",
+      "sets": "brief.purpose",
+      "batch": 1,
+      "domains": ["ops"]
+    },
+    {
+      "id": "audience-who-maintains",
+      "topic": "audience",
+      "question": "Who looks after the site after launch?",
+      "options": [
+        "Just me, and I'm not technical",
+        "A developer we can call",
+        "The whole team, sharing the work",
+        "Nobody yet — that part is undecided"
+      ],
+      "default": "Just me, and I'm not technical",
+      "sets": "brief.audience",
+      "batch": 1,
+      "domains": ["ops"]
+    },
+    {
+      "id": "success-running-well",
+      "topic": "success",
+      "question": "A year from now, what would count as running well?",
+      "options": [
+        "No surprise outages all year",
+        "Updates ship weekly without drama",
+        "The monthly bill never surprises us",
+        "Backups proven restorable, not assumed"
+      ],
+      "default": "Updates ship weekly without drama",
+      "sets": "brief.success_criterion",
+      "batch": 1,
+      "domains": ["ops"]
+    },
+    {
+      "id": "constraints-on-principle",
+      "topic": "constraints",
+      "question": "What should the setup avoid, on principle?",
+      "options": [
+        "Anything that needs a credit card to run",
+        "Being locked to one hosting company",
+        "Manual steps only one person knows",
+        "Nothing in particular yet"
+      ],
+      "default": "Manual steps only one person knows",
+      "sets": "brief.constraints",
+      "batch": 2,
+      "domains": ["ops", "backend"]
+    },
+    {
+      "id": "scale-traffic-stride",
+      "topic": "scale",
+      "question": "How much traffic should the setup take in its stride?",
+      "options": [
+        "Mostly quiet — friends, regulars and word of mouth",
+        "A steady flow of daily visitors",
+        "Campaign spikes several times a year",
+        "A public launch and whatever follows"
+      ],
+      "default": "A steady flow of daily visitors",
+      "sets": "brief.scale",
+      "batch": 2,
+      "domains": ["ops", "backend"]
+    },
+    {
+      "id": "deadline-launch-window",
+      "topic": "deadline",
+      "question": "What is the launch window?",
+      "options": [
+        "Pick a date and hold to it",
+        "When it's ready, and not before",
+        "Before a season or campaign starts",
+        "Already tight — compress it"
+      ],
+      "default": "When it's ready, and not before",
+      "sets": "brief.deadline",
+      "batch": 2,
+      "domains": ["ops", "backend", "process"]
+    },
+    {
+      "id": "industry-what-operation",
+      "topic": "industry",
+      "question": "What kind of operation does the site sit inside?",
+      "options": [
+        "A one-person business",
+        "A small team with shared duties",
+        "A company with an IT department",
+        "A volunteer-run group"
+      ],
+      "default": "A small team with shared duties",
+      "sets": "brief.industry",
+      "batch": 1,
+      "domains": ["ops"]
+    },
+    {
+      "id": "tone-notices",
+      "topic": "tone",
+      "question": "When the site posts a notice — maintenance, downtime, a change — how should it read?",
+      "options": [
+        "Short and matter-of-fact",
+        "Reassuring, with times and a contact",
+        "Technical, for people who run servers",
+        "Light-hearted where honesty allows"
+      ],
+      "default": "Short and matter-of-fact",
+      "sets": "brief.tone",
+      "batch": 1,
+      "domains": ["ops"]
+    },
+    {
+      "id": "integrations-connections",
+      "topic": "integrations",
+      "question": "What else does the setup need to talk to?",
+      "options": [
+        "Email, for notifications",
+        "A payment or booking service",
+        "Analytics and uptime monitors",
+        "Nothing — keep it self-contained"
+      ],
+      "default": "Email, for notifications",
+      "sets": "brief.integrations",
+      "batch": 2,
+      "domains": ["ops"]
+    },
+    {
+      "id": "must-keep-infra",
+      "topic": "must_keep",
+      "question": "What about the current setup must not change?",
+      "options": [
+        "The domain and its email keep working",
+        "The hosting bill stays where it is",
+        "Existing URLs and links survive",
+        "Nothing — it can all be rebuilt"
+      ],
+      "default": "The domain and its email keep working",
+      "sets": "brief.must_keep",
+      "batch": 2,
+      "domains": ["ops"]
+    }
+  ]
+}

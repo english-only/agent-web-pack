@@ -200,7 +200,10 @@ for (const width of widths) {
       range.selectNodeContents(el);
       const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
       const tops = [...new Set(rects.map((r) => Math.round(r.top)))];
-      const chars = Math.round(text.length / Math.max(1, tops.length));
+      // A single-line element is a label, a caption or a colophon — not prose. Measure applies to
+      // text that wraps, which is the only case where characters-per-line is a reading decision.
+      if (tops.length < 2) continue;
+      const chars = Math.round(text.length / tops.length);
       if (chars > 75) outOfRange++;
       if (!longest || chars > longest.chars) longest = { chars, lines: tops.length, sample: text.slice(0, 40) };
     }

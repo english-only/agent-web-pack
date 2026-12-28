@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>State kit — markup for loading, empty, error and success</title>
+  <meta name="description" content="Sixteen templates covering loading, empty, error and success states for a list, a table, a form and a card.">
+  <link rel="stylesheet" href="states.css">
+</head>
+<body>
+  <main>
+    <h1>State kit</h1>
+    <p>Sixteen templates: loading, empty, error and success for a list, a table, a form and a card. Clone a template into the surface's container whenever its state changes; <code>demo.html</code> wires the same markup to buttons.</p>
+
+    <section data-container="list" aria-labelledby="st-list-h">
+      <h2 id="st-list-h">List</h2>
+
+      <code class="st-ref">loading</code>
+      <template data-state="loading">
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading invoices…</span>
+          <span class="st-skeleton st-skeleton--title"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w80"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w60"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w40"></span>
+        </div>
+      </template>
+
+      <code class="st-ref">empty</code>
+      <template data-state="empty">
+        <div class="st-empty" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+            <path d="M3 13h5l2 3h4l2-3h5"/>
+          </svg>
+          <p class="st-title">No invoices yet</p>
+          <p class="st-hint">Create your first invoice to start tracking what you're owed.</p>
+          <div class="st-actions">
+            <button type="button" class="st-btn st-btn--primary">New invoice</button>
+          </div>
+        </div>
+      </template>
+
+      <code class="st-ref">error</code>
+      <template data-state="error">
+        <div class="st-error" role="alert">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7.5v5.5"/>
+            <path d="M12 16.5h.01"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Couldn't load invoices</p>
+            <p class="st-hint">We couldn't load your invoices. Check your connection, then retry.</p>
+            <div class="st-actions">
+              <button type="button" class="st-btn st-btn--danger">Try again</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <code class="st-ref">success</code>
+      <template data-state="success">
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Invoices loaded</p>
+            <p class="st-hint">New ones appear at the top as they're issued.</p>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <section data-container="table" aria-labelledby="st-table-h">
+      <h2 id="st-table-h">Table</h2>
+
+      <code class="st-ref">loading</code>
+      <template data-state="loading">
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading timesheets…</span>
+          <table>
+            <thead>
+              <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w80"></span></td>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+              </tr>
+              <tr>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w60"></span></td>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w60"></span></td>
+              </tr>
+              <tr>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w60"></span></td>
+                <td><span class="st-skeleton st-skeleton--line st-skeleton--w40"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <code class="st-ref">empty</code>
+      <template data-state="empty">
+        <table>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="3">
+                <div class="st-empty" role="status">
+                  <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+                    <path d="M3 13h5l2 3h4l2-3h5"/>
+                  </svg>
+                  <p class="st-title">No timesheets in December</p>
+                  <p class="st-hint">Log your first entry and it will show up here.</p>
+                  <div class="st-actions">
+                    <button type="button" class="st-btn st-btn--primary">Log time</button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </template>
+
+      <code class="st-ref">error</code>
+      <template data-state="error">
+        <table>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="3">
+                <div class="st-error" role="alert">
+                  <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7.5v5.5"/>
+                    <path d="M12 16.5h.01"/>
+                  </svg>
+                  <div class="st-body">
+                    <p class="st-title">Couldn't load timesheets</p>
+                    <p class="st-hint">We couldn't load your timesheets. Check your connection, then retry.</p>
+                    <div class="st-actions">
+                      <button type="button" class="st-btn st-btn--danger">Try again</button>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </template>
+
+      <code class="st-ref">success</code>
+      <template data-state="success">
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Timesheets loaded</p>
+            <p class="st-hint">2 entries for December are showing.</p>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Work</th><th scope="col">Time</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mon 15 Dec</td><td>Brand page</td><td>3.5 h</td></tr>
+            <tr><td>Tue 16 Dec</td><td>Client call notes</td><td>1 h</td></tr>
+          </tbody>
+        </table>
+      </template>
+    </section>
+
+    <section data-container="form" aria-labelledby="st-form-h">
+      <h2 id="st-form-h">Form</h2>
+
+      <code class="st-ref">loading</code>
+      <template data-state="loading">
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading your saved draft…</span>
+          <span class="st-skeleton st-skeleton--title"></span>
+          <span class="st-skeleton st-skeleton--block"></span>
+          <span class="st-skeleton st-skeleton--block"></span>
+          <span class="st-skeleton st-skeleton--btn"></span>
+        </div>
+      </template>
+
+      <code class="st-ref">empty</code>
+      <template data-state="empty">
+        <div class="st-empty" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+            <path d="M3 13h5l2 3h4l2-3h5"/>
+          </svg>
+          <p class="st-title">No saved draft yet</p>
+          <p class="st-hint">Everything you type is kept as you go.</p>
+        </div>
+      </template>
+
+      <code class="st-ref">error</code>
+      <template data-state="error">
+        <div class="st-error" role="alert">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7.5v5.5"/>
+            <path d="M12 16.5h.01"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">The draft didn't save</p>
+            <p class="st-hint">Your entries are still on the page — try again.</p>
+            <div class="st-actions">
+              <button type="button" class="st-btn st-btn--danger">Try again</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <code class="st-ref">success</code>
+      <template data-state="success">
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Client saved</p>
+            <p class="st-hint">Add another client or head back to the list.</p>
+          </div>
+        </div>
+      </template>
+    </section>
+
+    <section data-container="card" aria-labelledby="st-card-h">
+      <h2 id="st-card-h">Card</h2>
+
+      <code class="st-ref">loading</code>
+      <template data-state="loading">
+        <div class="st-loading" role="status" aria-busy="true">
+          <span class="st-sr-only">Loading payment methods…</span>
+          <span class="st-skeleton st-skeleton--title"></span>
+          <span class="st-skeleton st-skeleton--block"></span>
+          <span class="st-skeleton st-skeleton--line st-skeleton--w60"></span>
+        </div>
+      </template>
+
+      <code class="st-ref">empty</code>
+      <template data-state="empty">
+        <div class="st-empty" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M5 5h14l2 8v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5l2-8z"/>
+            <path d="M3 13h5l2 3h4l2-3h5"/>
+          </svg>
+          <p class="st-title">No payment method on file</p>
+          <p class="st-hint">Add a card to start billing.</p>
+          <div class="st-actions">
+            <button type="button" class="st-btn st-btn--primary">Add card</button>
+          </div>
+        </div>
+      </template>
+
+      <code class="st-ref">error</code>
+      <template data-state="error">
+        <div class="st-error" role="alert">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7.5v5.5"/>
+            <path d="M12 16.5h.01"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">That card couldn't be verified</p>
+            <p class="st-hint">Check the number and expiry, then try again.</p>
+            <div class="st-actions">
+              <button type="button" class="st-btn st-btn--danger">Try again</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+      <code class="st-ref">success</code>
+      <template data-state="success">
+        <div class="st-success" role="status">
+          <svg class="st-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>
+          </svg>
+          <div class="st-body">
+            <p class="st-title">Card saved</p>
+            <p class="st-hint">The next invoice bills to it automatically.</p>
+          </div>
+        </div>
+      </template>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "id": "buttons/pill-toggle",
+  "type": "buttons",
+  "title": "Pill toggle (aria-pressed toggle with swapped labels and sliding knob)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the div-based toggle that screen readers cannot read and the checkbox-hack toggle that has no name: it is a real button with aria-pressed, two stacked labels where only the visible one is in the tree, and a knob whose pressed position applies instantly under reduced motion because it is state, not decoration. Labels share one grid cell, so the pill never changes size.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/pill-toggle",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css",
+    "recipe.js"
+  ],
+  "cost": 7369
+}

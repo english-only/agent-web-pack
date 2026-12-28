@@ -1,0 +1,65 @@
+/* theme/studio — Studio / agency theme tokens.
+ * Custom properties only: load after a reset, consume in your own rules.
+ * Contrast pairs verified ≥ 4.5:1 (see theme.json rationale). */
+:root {
+  /* colors */
+  --color-surface: #FAFAF8;
+  --color-surface-raised: #FFFFFF;
+  --color-ink: #131313;
+  --color-ink-muted: #55555C;
+  --color-border: #E4E4E2;
+  --color-accent: #D0340E;
+  --color-accent-ink: #FFFFFF;
+
+  /* typography */
+  /* display */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --text-display-size: 42px;
+  --text-display-weight: 700;
+  --text-display-line-height: 1.05;
+  --text-display-letter-spacing: -1px;
+  /* title */
+  --font-title: "Space Grotesk", system-ui, sans-serif;
+  --text-title-size: 20px;
+  --text-title-weight: 500;
+  --text-title-line-height: 1.25;
+  --text-title-letter-spacing: -0.25px;
+  /* body */
+  --font-body: Inter, system-ui, sans-serif;
+  --text-body-size: 16px;
+  --text-body-weight: 400;
+  --text-body-line-height: 1.6;
+  --text-body-letter-spacing: 0px;
+  /* meta */
+  --font-meta: "Space Grotesk", system-ui, sans-serif;
+  --text-meta-size: 12px;
+  --text-meta-weight: 500;
+  --text-meta-line-height: 1;
+  --text-meta-letter-spacing: 1.5px;
+
+  /* spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 40px;
+  --space-xl: 80px;
+
+  /* rounded */
+  --radius-sm: 0px;
+  --radius-md: 2px;
+  --radius-lg: 4px;
+  --radius-full: 9999px;
+
+  /* motion (fast = state feedback, reveal = entrances) */
+  --motion-fast-duration: 100ms;
+  --motion-fast-easing: cubic-bezier(0.2, 0, 0, 1);
+  --motion-reveal-duration: 220ms;
+  --motion-reveal-easing: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast-duration: 0ms;
+    --motion-reveal-duration: 0ms;
+  }
+}

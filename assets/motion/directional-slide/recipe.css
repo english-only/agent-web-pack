@@ -1,0 +1,58 @@
+/* motion/directional-slide — a popover slides in from the side its trigger
+   sits on: a trigger on the left edge gets a panel that enters from the left
+   (--slide-direction: -1), a right-edge trigger gets one entering from the
+   right. The cue is small (12px) and rides on transform + opacity, so it is
+   compositor-friendly and cannot push layout. The open/closed states and the
+   visibility hand-off live outside the motion query (they are state, not
+   movement); only the transition timings sit inside
+   prefers-reduced-motion: no-preference, where reduced users get instant
+   open/close with zero computed transition time. */
+
+:root {
+  --slide-duration: 200ms;
+  --slide-distance: 12px;
+  --slide-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-panel {
+  --slide-direction: 1; /* default: enters from the right */
+  position: absolute;
+  top: 3.25rem;
+  width: min(15rem, calc(100% - 0.5rem));
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid #d5d0c4;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgb(28 35 48 / 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(var(--slide-direction) * var(--slide-distance)));
+}
+
+.slide-panel[data-slide-from="left"] {
+  --slide-direction: -1;
+  left: 0;
+}
+
+.slide-panel[data-slide-from="right"] {
+  right: 0;
+}
+
+.slide-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide-panel {
+    transition:
+      transform var(--slide-duration) var(--slide-ease-out),
+      opacity var(--slide-duration) var(--slide-ease-out),
+      visibility 0s linear var(--slide-duration); /* hide only after closing */
+  }
+
+  .slide-panel.is-open {
+    transition-delay: 0s; /* show immediately on the way in */
+  }
+}

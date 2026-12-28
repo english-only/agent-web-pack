@@ -104,7 +104,12 @@ for (const name of skills) {
   }
   const { front, body } = fm;
   const frontText = front.join('\n');
-  const vendored = hasField(front, 'upstream');
+  // `upstream:` means the skill was copied from elsewhere and owes a licence notice — unless
+  // the value is `pack`, which the metadata block uses to mark an authored in-pack skill.
+  // Only a real upstream value triggers the vendored requirements (LICENSE, THIRD-PARTY.md).
+  const vendored = front.some(
+    (l) => /^\s*upstream:/.test(l) && !/^\s*upstream:\s*pack\s*$/.test(l),
+  );
 
   // A vendored skill must carry its own licence, or attribution is lost the moment it is copied.
   if (!/^license:/m.test(frontText)) {

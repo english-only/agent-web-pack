@@ -9,7 +9,7 @@ It advises. It has no hooks and cannot block an edit.
 
 ## What it covers
 
-Thirteen routes, in the user's words rather than ours:
+Fifteen routes, in the user's words rather than ours:
 
 | Someone says | The agent loads |
 |---|---|
@@ -26,6 +26,7 @@ Thirteen routes, in the user's words rather than ours:
 | "pick a font", "text is cramped" | `wensity-typography` (borrowed) |
 | "write the copy", "sounds like an AI wrote it" | `wensity-ui-copy` (borrowed) |
 | "add a feature", "fix the bug", "refactor this" | `karpathy-guidelines` (borrowed) |
+| "is this done", "did you verify", "fake testimonials", "out of scope" | `content-honesty` (ours), with the vendored `content-trust` and `launch-verification` alongside it, plus the provenance and scope-dodge checkers |
 
 Anything else — authentication, payments, CMS wiring, deployment, databases — the agent is told
 to say it isn't covered and fall back to the project's own conventions.
@@ -37,15 +38,20 @@ Wensity trio for layout, type and copy, `form-ux-skill` for forms, `seo` and `ac
 `performance` for the plumbing, `karpathy-guidelines` for how to change code. A **guardrail** is
 ours and decides whether the result holds: the content check, the standards, and the measurement.
 
-Fourteen skills: eleven borrowed and pinned in `THIRD-PARTY.md`, three written here —
-`visual-polish`, `fix-mobile-layout`, `wire-a-form` — because no permissive upstream states those
-policies.
+Sixteen skills: eleven borrowed and pinned in `THIRD-PARTY.md`, four written here —
+`visual-polish`, `fix-mobile-layout`, `wire-a-form` and `content-honesty` — because no permissive
+upstream states those policies, plus `agent-web-pack` for adoption.
 
 ## Install
 
 ```sh
-./install.sh /path/to/your/project     # or ./install.sh .
+./install.sh /path/to/your/project                      # full profile
+./install.sh /path/to/your/project --profile=core       # map + skills only
+./install.sh /path/to/your/project --dry-run            # show what would change
 ```
+
+Profiles are `core`, `design`, `engineering` and `full`. The installer merges rather than overwrites,
+never deletes a directory holding your files, and refuses system paths and `$HOME`.
 
 Links `AGENTS.md`, `CLAUDE.md`, `.claude/skills`, `.agents/skills`, `standards/`, `tokens/`,
 `rulesets/`, `scripts/` and `schemas/` into the project, and writes a Cursor rule. Real files are
@@ -58,8 +64,10 @@ one line in `.aider.conf.yml`: `read: AGENTS.md`.
 ## Layout
 
 ```
-AGENTS.md        the map: what people say → what to load, plus the rules that always apply
-index.json       the same map, machine-readable
+AGENTS.md        the map: what people say → domain card + what to load (59 lines, read every turn)
+index.json       the same map, machine-readable, with a domain on every route
+DOMAINS/         one card per domain, ≤80 lines, loaded one per task
+assets/          tokens, sections, motion, gates and data, each with a licence notice and a lockfile
 standards/       the opinion: constraints and reasoning, per domain
 .agents/skills/  engines and guardrails, one folder each
 tokens/          the default scale to propose when a project has none
@@ -135,8 +143,7 @@ node scripts/perf.mjs <url|file> [--width 390]
 ```
 
 Cold-cache lab measurement: TTFB, FCP, LCP, CLS, transfer weight split by type, JS weight and DOM
-size, against the budgets in `rulesets/thresholds.json`. INP is reported as unmeasured, because it
-needs real interaction and a guess would be worse than a gap.
+size, against the budgets in `rulesets/thresholds.json`. INP is measured via an interaction script using the Event Timing API, with its budget in rulesets/thresholds.json.
 
 On the original landing fixture it reports 17.4MB of images and 332KB of JavaScript — a real
 finding that no design review would have surfaced.
@@ -155,5 +162,8 @@ alternatives rather than assets this repo ships.
 
 ## Status
 
-Version 1.2.0. Thirteen routes, fourteen skills, three measuring instruments, two passing samples,
-and a CI gate. Known gap: INP is not measured, because it needs real interaction.
+Version 1.2.0 plus the v2 foundation on `v2-build`. Fifteen routes over seven domain cards,
+fifteen skills, 42 assets, five instruments (measure, compare, perf, triage, design-score), two passing samples and a CI gate. The gate also
+enforces the asset contract, the per-route context budget, the design manifest and the
+anti-fabrication checks. Known gaps: the provenance check accepts a URL it cannot fetch; and weak-model behaviour is measured but not yet
+scored against a rubric.

@@ -1,0 +1,45 @@
+/* motion/shake-on-error — a field that shakes horizontally when the submit is
+   invalid. The movement is a keyframes animation on a class the script adds;
+   the class and the animation are useless without each other, and the
+   animation lives inside prefers-reduced-motion: no-preference, so reduced
+   users get the error state (message, border, focus) with zero computed
+   animation time. The message must never depend on the shake: the border,
+   the text and role="alert" carry the failure; the shake only points at the
+   field. */
+
+:root {
+  --shake-distance: 6px;      /* small: the field should not leave its column */
+  --shake-duration: 400ms;
+  --shake-ease: cubic-bezier(0.36, 0.07, 0.19, 0.97); /* ease-out feel, damped */
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #b3362c;
+}
+
+.field .error {
+  margin: 0.375rem 0 0;
+  font-size: 0.875rem;
+  color: #b3362c;
+}
+
+/* Second signal beyond colour: a marker glyph before the message. */
+.field .error::before {
+  content: "▲";
+  font-size: 0.625rem;
+  vertical-align: 0.1em;
+  margin-right: 0.375rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .field .is-shaking {
+    animation: motion-shake var(--shake-duration) var(--shake-ease);
+  }
+
+  @keyframes motion-shake {
+    10%, 90% { transform: translateX(calc(-1 * var(--shake-distance))); }
+    20%, 80% { transform: translateX(var(--shake-distance)); }
+    30%, 50%, 70% { transform: translateX(calc(-2 * var(--shake-distance))); }
+    40%, 60% { transform: translateX(calc(2 * var(--shake-distance))); }
+  }
+}

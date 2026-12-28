@@ -1,0 +1,106 @@
+{
+  "title": {
+    "text": "Ledgerline: trial starts vs paid conversions by channel, Q4 2026",
+    "left": 0,
+    "top": 0,
+    "textStyle": {
+      "color": "#0F172A",
+      "fontSize": 16,
+      "fontWeight": 600,
+      "fontFamily": "Inter, system-ui, sans-serif"
+    }
+  },
+  "aria": {
+    "enabled": true,
+    "decal": {
+      "show": true
+    }
+  },
+  "textStyle": {
+    "color": "#475569",
+    "fontFamily": "Inter, system-ui, sans-serif"
+  },
+  "tooltip": {
+    "trigger": "axis",
+    "axisPointer": {
+      "type": "shadow",
+      "shadowStyle": {
+        "color": "rgba(15, 23, 42, 0.04)"
+      }
+    },
+    "backgroundColor": "#FFFFFF",
+    "borderColor": "#E2E8F0",
+    "textStyle": {
+      "color": "#0F172A"
+    }
+  },
+  "legend": {
+    "bottom": 0,
+    "itemWidth": 14,
+    "itemHeight": 10,
+    "textStyle": {
+      "color": "#475569"
+    }
+  },
+  "grid": {
+    "left": 8,
+    "right": 16,
+    "top": 56,
+    "bottom": 44,
+    "containLabel": true
+  },
+  "xAxis": {
+    "type": "category",
+    "name": "Channel",
+    "data": ["Referral", "Organic search", "Paid search", "Social", "Partners", "Direct"],
+    "axisLine": {
+      "lineStyle": {
+        "color": "#E2E8F0"
+      }
+    },
+    "axisTick": {
+      "show": false
+    },
+    "axisLabel": {
+      "color": "#475569"
+    }
+  },
+  "yAxis": {
+    "type": "value",
+    "name": "Accounts",
+    "nameTextStyle": {
+      "color": "#475569",
+      "align": "left"
+    },
+    "axisLabel": {
+      "color": "#475569"
+    },
+    "splitLine": {
+      "lineStyle": {
+        "color": "#E2E8F0"
+      }
+    }
+  },
+  "series": [
+    {
+      "name": "Trial starts",
+      "type": "bar",
+      "barMaxWidth": 28,
+      "itemStyle": {
+        "color": "#2563EB",
+        "borderRadius": [4, 4, 0, 0]
+      },
+      "data": [890, 640, 530, 410, 300, 209]
+    },
+    {
+      "name": "Paid conversions",
+      "type": "bar",
+      "barMaxWidth": 28,
+      "itemStyle": {
+        "color": "#0F766E",
+        "borderRadius": [4, 4, 0, 0]
+      },
+      "data": [187, 115, 71, 59, 45, 27]
+    }
+  ]
+}

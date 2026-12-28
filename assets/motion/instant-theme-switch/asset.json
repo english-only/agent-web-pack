@@ -1,0 +1,19 @@
+{
+  "id": "motion/instant-theme-switch",
+  "type": "motion",
+  "title": "Instant theme switch (theme toggle repaints in one frame)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents the fashionable defect of animating a theme switch: the recipe is a one-attribute flip through custom properties with zero transitions on any theme property, so the page never flashes in-between colours over text mid-read. The README carries the argument agents need to push back with, and the pre-paint inline script prevents the first-paint flash from prefers-color-scheme.",
+  "verify": "node scripts/verify-motion.mjs assets/motion/micro-interactions/instant-theme-switch",
+  "files": [
+    "recipe.css",
+    "recipe.js",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "cost": 8397
+}

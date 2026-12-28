@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Draftboard quick actions — press feedback on buttons and cards</title>
+  <meta name="description" content="Buttons and cards that compress while pressed and spring back on release, with a reduced-motion static fallback.">
+  <link rel="stylesheet" href="recipe.css">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      padding: 3rem 1.25rem 4rem;
+      font: 16px/1.6 system-ui, sans-serif;
+      color: #1c2330;
+      background: #f7f6f3;
+    }
+    .page { max-width: 26rem; margin: 0 auto; }
+    h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 0.5rem; }
+    .intro { margin: 0 0 2rem; color: #4a5464; }
+    .actions { display: grid; gap: 0.75rem; }
+    button[data-press] {
+      min-height: 48px;
+      padding: 0.75rem 1.25rem;
+      font: inherit;
+      font-weight: 600;
+      color: #ffffff;
+      background: #9a4a26;
+      border: 1px solid #83401f;
+      border-radius: 8px;
+    }
+    button[data-press]:focus-visible {
+      outline: 2px solid #9a4a26;
+      outline-offset: 2px;
+    }
+    .secondary { background: #ffffff; color: #1c2330; border-color: #d5d0c4; }
+    .plan {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      background: #ffffff;
+      border: 1px solid #d5d0c4;
+      border-radius: 16px;
+    }
+    .plan h2 { font-size: 1.125rem; margin: 0 0 0.25rem; }
+    .plan p { margin: 0; color: #4a5464; }
+    .plan strong { color: #1c2330; }
+    footer { margin-top: 3rem; font-size: 0.875rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Quick actions</h1>
+    <p class="intro">Press any control: it compresses to 97% while held and springs back on release. Try holding one down.</p>
+
+    <div class="actions">
+      <button type="button" data-press>New invoice</button>
+      <button type="button" class="secondary" data-press>Save draft</button>
+    </div>
+
+    <button type="button" class="plan" data-press aria-label="Studio plan, 2 seats, renews 1 February">
+      <h2>Studio plan</h2>
+      <p><strong>2 seats</strong> · renews 1 February · 14 invoices this month</p>
+    </button>
+
+    <footer>Demo content — Draftboard is an invoicing tool for two-person studios. The plan card is pressable like the buttons.</footer>
+  </main>
+</body>
+</html>

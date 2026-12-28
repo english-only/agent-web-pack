@@ -1,0 +1,57 @@
+/* buttons/arrow-slide — hover slides the label left while an arrow slides in
+   from the right edge of the button. Mechanism: two layers (label + arrow
+   glyph) move on transform/opacity inside a clipped shell; the button's box is
+   fixed by its padding, so the swap never reflows. Under
+   prefers-reduced-motion: reduce this stylesheet animates nothing at all —
+   computed durations are all 0s, and hover swaps the layers instantly. */
+
+:root {
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 280ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* easeOutQuart */
+}
+
+.btn-arrow {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 3rem 0.75rem 1.5rem; /* the right gutter is the arrow's slot */
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff; /* on #1a1a1a: 17.40:1 */
+  background: #1a1a1a;
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-arrow__icon {
+  position: absolute;
+  right: 1.25rem;
+  opacity: 0;
+  transform: translateX(0.75rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-arrow__label,
+  .btn-arrow__icon {
+    transition:
+      transform var(--motion-duration-base) var(--motion-ease-out),
+      opacity var(--motion-duration-fast) ease-out;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .btn-arrow:hover .btn-arrow__label { transform: translateX(-0.875rem); }
+  .btn-arrow:hover .btn-arrow__icon { opacity: 1; transform: none; }
+}
+
+.btn-arrow:focus-visible {
+  outline: 2px solid #0b5fe6; /* vs #1a1a1a: 3.14:1 — a visible, distinct focus ring */
+  outline-offset: 2px;
+}

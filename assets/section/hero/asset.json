@@ -1,0 +1,20 @@
+{
+  "id": "section/hero",
+  "type": "section",
+  "title": "Hero — opening band with one primary action",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "value": "Prevents the opening band from failing its one job: a second competing accent behind the primary action, lead copy under 16px, tap targets under 44px, and a headline nobody measured. Band padding, type ladder and the button contract are fixed here and measured by the gate at 390px and 1440px.",
+  "verify": "node scripts/test-sections.mjs",
+  "files": [
+    "blueprint.html",
+    "section.json",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md",
+    "../sections.css"
+  ],
+  "cost": 5047
+}

@@ -1,0 +1,37 @@
+{
+  "id": "section/pricing",
+  "title": "Pricing",
+  "slots": [
+    { "name": "heading-id", "required": true, "example": "pricing-title" },
+    { "name": "heading", "required": true, "example": "Pricing that fits the practice" },
+    { "name": "lead", "required": false, "example": "One price per plan and no per-transaction fees; every plan includes unlimited reports and the 30-day trial." },
+    { "name": "table-label", "required": true, "example": "Ledgerline plan comparison" },
+    { "name": "caption", "required": true, "example": "Comparison of the three Ledgerline plans; prices are sample content for this demo." },
+    { "name": "plan-1-name", "required": true, "example": "Solo" },
+    { "name": "plan-1-price", "required": true, "example": "$19" },
+    { "name": "plan-2-name", "required": true, "example": "Studio" },
+    { "name": "plan-2-price", "required": true, "example": "$49" },
+    { "name": "plan-3-name", "required": true, "example": "Firm" },
+    { "name": "plan-3-price", "required": true, "example": "$129" },
+    { "name": "row-2-name", "required": true, "example": "Bank accounts" },
+    { "name": "row-2-plan-1", "required": true, "example": "1" },
+    { "name": "row-2-plan-2", "required": true, "example": "10" },
+    { "name": "row-2-plan-3", "required": true, "example": "Unlimited" },
+    { "name": "row-3-name", "required": true, "example": "Shared workspaces" },
+    { "name": "row-3-plan-1", "required": true, "example": "Not yet" },
+    { "name": "row-3-plan-2", "required": true, "example": "Up to 4 people" },
+    { "name": "row-3-plan-3", "required": true, "example": "Unlimited seats" },
+    { "name": "row-4-name", "required": true, "example": "Support" },
+    { "name": "row-4-plan-1", "required": true, "example": "Email, next day" },
+    { "name": "row-4-plan-2", "required": true, "example": "Email, same day" },
+    { "name": "row-4-plan-3", "required": true, "example": "Priority, same day" },
+    { "name": "fineprint", "required": false, "example": "Prices are sample content for this demo; cancel any plan from Settings." }
+  ],
+  "tokens": [
+    "colors.ink", "colors.ink-muted", "colors.surface",
+    "typography.body-md", "typography.label-caps",
+    "spacing.md", "spacing.lg", "spacing.xl"
+  ],
+  "when": "Two to four plans must be compared attribute by attribute, and the reader needs to scan one attribute across all plans or one plan down the table.",
+  "when_not": "Not for a single plan (that is a card and a button), not for enterprise quote-calls, and never as a layout trick of positioned divs that a screen reader cannot read row by row."
+}

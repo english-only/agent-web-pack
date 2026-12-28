@@ -1,0 +1,20 @@
+{
+  "id": "theme/studio",
+  "type": "theme",
+  "title": "Studio / agency",
+  "licence": "MIT",
+  "notice": "LICENSE-NOTICE.md",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "verify": "node scripts/test-themes.mjs",
+  "value": "Prevents the default purple gradient for portfolio/agency sites: an agent given a studio brief starts from signal tokens (off-white, carbon ink, sharp corners, one vermillion accent) with lint-verified WCAG AA contrast, instead of generic palette defaults.",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "demo.html",
+    "theme.css",
+    "theme.json",
+    "theme.md"
+  ],
+  "cost": 16111
+}

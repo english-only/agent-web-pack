@@ -1,0 +1,20 @@
+{
+  "id": "buttons/loading-state",
+  "type": "buttons",
+  "title": "Loading state (disabled busy, status-region success, timed reset)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the fake loading button that never disables and never announces: click disables the element, sets aria-busy, swaps to spinner plus 'Sending\u2026', confirms through a visually-hidden role=status region, and resets after 2s \u2014 CSS owns the visual states, JS owns attribute flips with per-element disposable timers, and no dependencies.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/loading-state",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css",
+    "recipe.js"
+  ],
+  "cost": 8744
+}

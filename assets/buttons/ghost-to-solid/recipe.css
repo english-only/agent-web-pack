@@ -1,0 +1,50 @@
+/* buttons/ghost-to-solid — a ghost button (transparent, 2px accent border,
+   accent text) that fills to solid accent on hover, with the label flipping to
+   white. Colour only changes between two already-checked pairs: accent on
+   white (5.54:1) and white on accent (5.54:1), so the flip never crosses a
+   mid-tone where contrast dips. Under prefers-reduced-motion: reduce this
+   stylesheet animates nothing at all — computed durations are all 0s, and the
+   colour swap stays instant. */
+
+:root {
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 280ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1); /* easeOutQuart */
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0b5fe6; /* on #ffffff: 5.54:1 */
+  background: transparent;
+  border: 2px solid #0b5fe6; /* boundary vs #ffffff: 5.54:1 (non-text ≥3:1) */
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn-ghost {
+    transition:
+      background-color var(--motion-duration-base) var(--motion-ease-out),
+      color var(--motion-duration-fast) var(--motion-ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    color: #ffffff; /* on #0b5fe6: 5.54:1 */
+    background-color: #0b5fe6;
+  }
+}
+
+.btn-ghost:focus-visible {
+  outline: 2px solid #1a1a1a; /* vs #ffffff: 17.40:1 — distinct from hover */
+  outline-offset: 2px;
+}

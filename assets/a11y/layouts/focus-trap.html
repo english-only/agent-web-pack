@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  Pattern 3 — modal dialog with focus trap
+  WCAG 2.2 AA: 2.4.3 Focus Order, 2.1.1 Keyboard, 2.4.7 Focus Visible.
+
+  The rule: opening a dialog moves focus INTO it, keeps it there while open,
+  closes on Escape, and returns focus to what opened it. The failure agents
+  ship most: focus stays on the trigger, Tab walks into the dead background
+  page, and closing leaves focus nowhere.
+
+  Build it on the native <dialog> element opened with showModal(). Verified
+  against MDN (Dec 2026, both marked "Baseline Widely available"): the `inert`
+  attribute is baseline (Chrome 102+, Firefox 112+, Safari 15.5+) and
+  showModal() applies it to everything behind the dialog itself, provides the
+  focus trap, Escape-to-close and focus restoration. The <dialog> element is
+  exposed with implicit role="dialog" and implicit aria-modal="true" while
+  modal — the explicit attribute below documents intent and keeps a fork to a
+  custom overlay honest. Do not put tabindex on <dialog>; mark the element the
+  user should act on first with autofocus (here: the safe action, Cancel).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus trap pattern</title>
+<style>
+  dialog { border: 1px solid #dcd8cf; border-radius: 8px; padding: 24px; max-width: 26rem; }
+  dialog::backdrop { background: rgb(28 35 48 / 0.5); }
+</style>
+</head>
+<body>
+  <button type="button" id="delete-open">Delete invoice…</button>
+
+  <dialog id="delete-invoice" aria-labelledby="delete-invoice-title" aria-modal="true">
+    <h2 id="delete-invoice-title">Delete this invoice?</h2>
+    <p>Invoice #2043 and its payment history are removed permanently. This cannot be undone.</p>
+    <button type="button" autofocus data-close>Cancel</button>
+    <button type="button" data-close>Delete</button>
+  </dialog>
+
+<script>
+  const dialog = document.getElementById('delete-invoice');
+  const openTrigger = document.getElementById('delete-open');
+
+  openTrigger.addEventListener('click', () => dialog.showModal());
+
+  dialog.querySelectorAll('[data-close]').forEach((btn) =>
+    btn.addEventListener('click', () => dialog.close()));
+
+  // Native showModal() already restores focus to the trigger on close
+  // (HTML spec). This listener is the fallback for the day this dialog is
+  // forked into a custom overlay — delete it only if you delete <dialog>.
+  dialog.addEventListener('close', () => openTrigger.focus());
+</script>
+</body>
+</html>

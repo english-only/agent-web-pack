@@ -1,0 +1,19 @@
+{
+  "id": "font/pairings",
+  "type": "font",
+  "title": "Type pairings",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "cost": 14512,
+  "files": [
+    "pairings.json",
+    "demo.html",
+    "README.md",
+    "LICENSE-NOTICE.md"
+  ],
+  "notice": "LICENSE-NOTICE.md",
+  "requires": [],
+  "value": "a page that uses two random fonts, or none at all",
+  "verify": "node scripts/check-fonts.mjs && node scripts/measure.mjs assets/font/pairings/demo.html"
+}

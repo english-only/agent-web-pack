@@ -1,0 +1,19 @@
+{
+  "id": "buttons/bg-fill-rise",
+  "type": "buttons",
+  "title": "Background fill rise (accent pours up, label flips via duplicated layer)",
+  "licence": "MIT",
+  "maintainer": "pack",
+  "reviewed": "2026-12-17",
+  "requires": [],
+  "notice": "LICENSE-NOTICE.md",
+  "value": "Prevents the colour-morph fill where text sits on a mid-tone while the background animates under it: the fill is one pseudo panel that carries the white label copy with it, so the resting accent label never crosses a mixed background and contrast is two checked pairs (5.54:1 both ways), not a gradient flip.",
+  "verify": "node scripts/verify-motion.mjs assets/buttons/primitives/bg-fill-rise",
+  "files": [
+    "LICENSE-NOTICE.md",
+    "README.md",
+    "demo.html",
+    "recipe.css"
+  ],
+  "cost": 5408
+}

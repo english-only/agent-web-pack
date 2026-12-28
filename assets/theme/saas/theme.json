@@ -1,0 +1,91 @@
+{
+  "id": "theme/saas",
+  "industry": "B2B software — product-led tools sold on a pricing page.",
+  "personality": [
+    "crisp",
+    "data-forward",
+    "efficient",
+    "confident"
+  ],
+  "colors": {
+    "surface": "#F8FAFC",
+    "surfaceRaised": "#FFFFFF",
+    "ink": "#0F172A",
+    "inkMuted": "#475569",
+    "border": "#E2E8F0",
+    "accent": "#2563EB",
+    "accentInk": "#FFFFFF"
+  },
+  "typography": {
+    "display": {
+      "fontFamily": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "36px",
+      "fontWeight": 700,
+      "lineHeight": 1.15,
+      "letterSpacing": "-0.5px"
+    },
+    "title": {
+      "fontFamily": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "20px",
+      "fontWeight": 600,
+      "lineHeight": 1.3,
+      "letterSpacing": "0px"
+    },
+    "body": {
+      "fontFamily": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "fontSize": "16px",
+      "fontWeight": 400,
+      "lineHeight": 1.6,
+      "letterSpacing": "0px"
+    },
+    "meta": {
+      "fontFamily": [
+        "IBM Plex Mono",
+        "ui-monospace",
+        "monospace"
+      ],
+      "fontSize": "12px",
+      "fontWeight": 500,
+      "lineHeight": 1,
+      "letterSpacing": "0px"
+    }
+  },
+  "spacing": {
+    "xs": "4px",
+    "sm": "8px",
+    "md": "16px",
+    "lg": "32px",
+    "xl": "64px"
+  },
+  "rounded": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "16px",
+    "full": "9999px"
+  },
+  "motion": {
+    "fast": {
+      "duration": "120ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "reveal": {
+      "duration": "200ms",
+      "delay": "0ms",
+      "timingFunction": "cubic-bezier(0.22, 1, 0.36, 1)"
+    }
+  },
+  "rationale": "Blueprint: B2B software — product-led tools sold on a pricing page. calls for tokens that read as crisp, data-forward, efficient, confident — the surfaces stay within one material (cool ground), typography pairs a display face with a work face, and exactly one accent does the interactive work. Corners and motion are tuned to the industry's pace, not the platform's default. WCAG AA contrast, computed with the pack's lint formula: ink #0F172A on surface #F8FAFC = 17.06:1; inkMuted #475569 on surface = 7.24:1; ink on surfaceRaised #FFFFFF = 17.85:1; accentInk #FFFFFF on accent #2563EB = 5.17:1 — every pair ≥ 4.5:1."
+}
